@@ -120,6 +120,30 @@ p{margin:0;max-width:65ch}
 .log .sub{padding-left:18px;font-size:14px}
 @media (max-width:620px){ .demo{grid-template-columns:1fr} }
 @media (prefers-reduced-motion:reduce){ .mono path,.mono circle{animation:none} .task{transition:none} }
+/* Bilder (Beispieldaten) */
+.shot{margin:0;display:grid;gap:10px}
+.shot img{display:block;width:100%;height:auto;border:1px solid var(--line);box-shadow:0 10px 30px -18px rgba(23,23,26,.45)}
+.shot figcaption{font-size:14px;color:var(--muted);max-width:65ch}
+.shot.hero-shot{margin-top:40px}
+.flow .shot{margin-top:16px;max-width:520px}
+/* Handy: Bahnen als senkrechte Schrittfolge statt seitlich wischen */
+@media (max-width:620px){
+  .lanes-wrap{overflow:visible;border:0;background:none}
+  .lanes{display:flex;flex-direction:column;min-width:0}
+  .lane-name{display:none}
+  .row-a>*,.row-b>*{background:none}
+  .cell{min-height:0;padding:0 0 30px;justify-content:stretch}
+  .cell:not(:has(.task)){display:none}
+  .cell::before,.cell::after{content:none!important}
+  .cell:has(.task)::after{content:"↓"!important;position:absolute;left:50%;right:auto;top:auto;bottom:4px;transform:translateX(-50%);color:var(--gold);font-size:18px}
+  .cell:has([data-s="senden"])::after{content:none!important}
+  .task{text-align:left;padding:10px 14px}
+  .task::before{content:"Claude · automatisch";display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+  .task.lisa::before{content:"Lisa · Entscheidung"}
+  .task b{display:inline;margin-right:6px}
+  .cell:has([data-s="such"]){order:1} .cell:has([data-s="pruef"]){order:2} .cell:has([data-s="sichten"]){order:3} .cell:has([data-s="anstoss"]){order:4}
+  .cell:has([data-s="lesen"]){order:5} .cell:has([data-s="entwurf"]){order:6} .cell:has([data-s="ablage"]){order:7} .cell:has([data-s="senden"]){order:8}
+}
 footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
 @media (max-width:620px){ .flow,.learn li{grid-template-columns:1fr} }
 </style>
@@ -140,6 +164,10 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-si
 </div></header>
 
 <main class="wrap">
+  <figure class="shot hero-shot">
+    <img src="bilder/zimmer.webp" width="1800" height="1125" alt="Das Cockpit im Lofi-Design: ein gezeichneter Schreibtisch am Fenster mit Laptop, Briefstapel, Notizbuch, Bücherregal, Globus und einer schlafenden Katze auf dem Fensterbrett.">
+    <figcaption>Das Cockpit im Lofi-Design. Die Gegenstände öffnen die Bereiche: der Briefstapel das Stellenbrett, das Bücherregal das Lernheft, der Laptop den Posteingang.</figcaption>
+  </figure>
 
   <section>
     <h2>Ausgangslage</h2>
@@ -189,9 +217,12 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-si
     <div class="flows">
       <div class="flow"><div class="when">täglich 06:50<br>Claude Sonnet</div><div><h3>Stellensuche</h3><p>Durchsucht Portale und Karriereseiten nach Stellen im Kundenservice und im UX/UI-Design mit KI- oder Automatisierungsbezug, auf Deutsch und Englisch, regional und remote und legt Kandidaten ab.</p></div></div>
       <div class="flow"><div class="when">täglich 07:50<br>Claude Opus</div><div><h3>Stellenprüfung</h3><p>Prüft jeden Kandidaten nach sechs Kriterien in fester Reihenfolge und verwirft beim ersten Ausschluss. Passende Stellen bekommen eine Gehaltsspanne mit Quelle und das Arbeitsmodell. Bestehende Stellen werden täglich neu geprüft und verschwinden, sobald sie nicht mehr ausgeschrieben sind. Ein Bericht zählt die Gründe jeder Ablehnung.</p>
-        <ul class="steps"><li>Link erreichbar</li><li>Anstellungsart</li><li>Stufe</li><li>Thema + KI-Bezug</li><li>Ort ≤ 20 km oder Remote-Region</li><li>Duplikat</li></ul></div></div>
-      <div class="flow"><div class="when">auf Klick</div><div><h3>Bewerbung vorbereiten</h3><p>Liest die Anzeige, gleicht sie mit Zeugnissen und Lebenslauf ab und erzeugt Anschreiben und Lebenslauf als PDF im eigenen Design. Dazu kommen Notizen: Passung je Muss-Anforderung (erfüllt, teilweise, fehlt), offene Punkte, Startdatum. Die Dateien landen in einem Ordner auf meinem Rechner.</p></div></div>
-      <div class="flow"><div class="when">wöchentlich, Sonntag</div><div><h3>Lernstoff aktualisieren</h3><p>Erkennt neue Kursunterlagen der Weiterbildung, fasst sie zu Lernkarten, Quizfragen, Praxisfällen und Glossarbegriffen zusammen und prüft zeitkritische Angaben wie Gesetze und Fristen gegen aktuelle Quellen.</p></div></div>
+        <ul class="steps"><li>Link erreichbar</li><li>Anstellungsart</li><li>Stufe</li><li>Thema + KI-Bezug</li><li>Ort ≤ 20 km oder Remote-Region</li><li>Duplikat</li></ul>
+        <figure class="shot"><img src="bilder/stelle-firmencheck.webp" width="1100" height="1251" loading="lazy" alt="Stellenkarte mit Arbeitsmodell Hybrid, geschätzter Gehaltsspanne und aufgeklapptem Firmen-Check mit kununu-Bewertung."><figcaption>Eine Stelle im Stellenbrett mit Arbeitsmodell, Gehaltsspanne und Firmen-Check. Beispieldaten.</figcaption></figure></div></div>
+      <div class="flow"><div class="when">auf Klick</div><div><h3>Bewerbung vorbereiten</h3><p>Liest die Anzeige, gleicht sie mit Zeugnissen und Lebenslauf ab und erzeugt Anschreiben und Lebenslauf als PDF im eigenen Design. Dazu kommen Notizen: Passung je Muss-Anforderung (erfüllt, teilweise, fehlt), offene Punkte, Startdatum. Die Dateien landen in einem Ordner auf meinem Rechner.</p>
+        <figure class="shot"><img src="bilder/stelle-bewerbung.webp" width="1088" height="836" loading="lazy" alt="Stellenkarte mit fertiger Bewerbung: Knopf Bewerbung als PDF und eine Notiz zur Passung mit einem offenen Punkt vor dem Absenden."><figcaption>Fertig vorbereitet: PDF zum Herunterladen und eine Notiz zur Passung mit dem offenen Punkt, der vor dem Absenden fehlt. Beispieldaten.</figcaption></figure></div></div>
+      <div class="flow"><div class="when">wöchentlich, Sonntag</div><div><h3>Lernstoff aktualisieren</h3><p>Erkennt neue Kursunterlagen der Weiterbildung, fasst sie zu Lernkarten, Quizfragen, Praxisfällen und Glossarbegriffen zusammen und prüft zeitkritische Angaben wie Gesetze und Fristen gegen aktuelle Quellen.</p>
+        <figure class="shot"><img src="bilder/lernheft-quiz.webp" width="1100" height="1477" loading="lazy" alt="Lernheft mit Lernpfad, Wochenübersicht und einer Quizfrage zur Pseudonymisierung, die richtige Antwort eingekreist."><figcaption>Das Lernheft mit Lernpfad und Quiz aus den Kursunterlagen.</figcaption></figure></div></div>
       <div class="flow"><div class="when">täglich 10:00<br>Claude Haiku</div><div><h3>KI-News und Termine</h3><p>Sammelt KI-Meldungen in fünf Rubriken, jede mit Primärquelle oder zwei unabhängigen Quellen, dazu einen Praxistipp und KI-Veranstaltungen im Umkreis von 30 km.</p></div></div>
     </div>
   </section>
