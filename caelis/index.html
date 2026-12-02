@@ -124,7 +124,7 @@ p{margin:0;max-width:65ch}
 .shot{margin:0;display:grid;gap:10px}
 .shot img{display:block;width:100%;height:auto;border:1px solid var(--line);box-shadow:0 10px 30px -18px rgba(23,23,26,.45)}
 .shot figcaption{font-size:14px;color:var(--muted);max-width:65ch}
-.shot.hero-shot{margin-top:40px}
+.shot.ui-shot{max-width:760px}
 .flow .shot{margin-top:16px;max-width:520px}
 /* Handy: Bahnen als senkrechte Schrittfolge statt seitlich wischen */
 @media (max-width:620px){
@@ -164,10 +164,6 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-si
 </div></header>
 
 <main class="wrap">
-  <figure class="shot hero-shot">
-    <img src="bilder/zimmer.webp" width="1800" height="1125" alt="Das Cockpit im Lofi-Design: ein gezeichneter Schreibtisch am Fenster mit Laptop, Briefstapel, Notizbuch, Bücherregal, Globus und einer schlafenden Katze auf dem Fensterbrett.">
-    <figcaption>Das Cockpit im Lofi-Design. Die Gegenstände öffnen die Bereiche: der Briefstapel das Stellenbrett, das Bücherregal das Lernheft, der Laptop den Posteingang.</figcaption>
-  </figure>
 
   <section>
     <h2>Ausgangslage</h2>
@@ -225,6 +221,15 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-si
         <figure class="shot"><img src="bilder/lernheft-quiz.webp" width="1100" height="1477" loading="lazy" alt="Lernheft mit Lernpfad, Wochenübersicht und einer Quizfrage zur Pseudonymisierung, die richtige Antwort eingekreist."><figcaption>Das Lernheft mit Lernpfad und Quiz aus den Kursunterlagen.</figcaption></figure></div></div>
       <div class="flow"><div class="when">täglich 10:00<br>Claude Haiku</div><div><h3>KI-News und Termine</h3><p>Sammelt KI-Meldungen in fünf Rubriken, jede mit Primärquelle oder zwei unabhängigen Quellen, dazu einen Praxistipp und KI-Veranstaltungen im Umkreis von 30 km.</p></div></div>
     </div>
+  </section>
+
+  <section>
+    <h2>Oberfläche</h2>
+    <p>Die Oberfläche habe ich bewusst gemütlich gestaltet, weil ich täglich darin arbeite. Ein Werkzeug, das man gern öffnet, wird auch genutzt. Bei jeder KI-Einführung entscheidet genau diese Akzeptanz, ob das neue System im Alltag ankommt.</p>
+    <figure class="shot ui-shot">
+      <img loading="lazy" src="bilder/zimmer.webp" width="1800" height="1125" alt="Das Cockpit im Lofi-Design: ein gezeichneter Schreibtisch am Fenster mit Laptop, Briefstapel, Notizbuch, Bücherregal, Globus und einer schlafenden Katze auf dem Fensterbrett.">
+      <figcaption>Die Gegenstände öffnen die Bereiche: der Briefstapel das Stellenbrett, das Bücherregal das Lernheft, der Laptop den Posteingang.</figcaption>
+    </figure>
   </section>
 
   <section>
