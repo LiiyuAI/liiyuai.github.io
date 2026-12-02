@@ -323,10 +323,14 @@ footer .recht a:hover { color: var(--gold); border-color: var(--gold); }
 .projekt h3 { font-family: var(--display); font-size: clamp(24px, 3.2vw, 32px); color: var(--anthrazit); line-height: 1.15; overflow-wrap: anywhere; hyphens: auto; }
 .p-status { display: inline-block; margin-top: 10px; background: var(--anthrazit); color: var(--gold); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; padding: 5px 12px; }
 .p-raster { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; margin-top: 30px; }
+.p-raster.drei { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .p-raster > div { display: flex; flex-direction: column; gap: 8px; border-top: 2px solid var(--gold-dunkel); padding-top: 14px; }
 .p-raster p { margin: 0; font-weight: 300; font-size: 16px; color: #3b3e44; }
 .p-plan { margin: 22px 0 0; max-width: 70ch; font-weight: 300; color: #3b3e44; }
 .projekt .pipeline { margin-top: 44px; }
+.kontakte.eins { grid-template-columns: minmax(0, 520px) !important; background: transparent; border: 0; }
+.kopier { align-self: flex-start; font: inherit; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; background: transparent; color: var(--gold); border: 1px solid var(--gold); padding: 8px 14px; cursor: pointer; border-radius: 0; }
+.kopier:hover { background: var(--gold); color: var(--tiefschwarz); }
 .kontakte { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: #3a3e45; border: 1px solid #3a3e45; }
 .kontakt { background: var(--anthrazit); color: var(--grau); padding: 28px 24px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .kontakt .kicker { color: var(--gold); }
@@ -336,8 +340,8 @@ footer .spielwiese { flex-basis: 100%; margin-top: 8px; border-color: #3a3e45; t
 footer .spielwiese p { color: var(--grau); }
 .p-link { display: inline-block; margin-top: 28px; font-size: 13px; letter-spacing: .18em; text-transform: uppercase; text-decoration: none; padding: 13px 22px; background: var(--anthrazit); color: var(--gold); }
 .p-link:hover { color: var(--elfenbein); }
-@media (max-width: 820px) { .zahlen, .p-raster { grid-template-columns: repeat(2, minmax(0, 1fr)); } .kontakte { grid-template-columns: 1fr; } }
-@media (max-width: 560px) { .zahlen, .p-raster { grid-template-columns: 1fr; } .projekt { padding: 24px 18px; } .p-kopf { gap: 14px; } .p-nr { font-size: 36px; } }
+@media (max-width: 820px) { .zahlen, .p-raster, .p-raster.drei { grid-template-columns: repeat(2, minmax(0, 1fr)); } .kontakte { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .zahlen, .p-raster, .p-raster.drei { grid-template-columns: 1fr; } .projekt { padding: 24px 18px; } .p-kopf { gap: 14px; } .p-nr { font-size: 36px; } }
 </style>
 
 <nav class="top" aria-label="Abschnitte">
@@ -419,11 +423,10 @@ footer .spielwiese p { color: var(--grau); }
           <span class="p-status" data-en="Concept demo">Konzept-Demo</span>
         </div>
       </div>
-      <div class="p-raster">
+      <div class="p-raster drei">
         <div><span class="kicker" data-en="Problem">Problem</span><p data-en="Complaints arrive by email and are read, classified and answered by hand. That takes time that difficult cases then lack.">Reklamationen kommen per E-Mail und werden von Hand gelesen, eingeordnet und beantwortet. Das kostet Zeit, die für schwierige Fälle fehlt.</p></div>
         <div><span class="kicker" data-en="Approach">Ansatz</span><p data-en="AI identifies topic and urgency and prepares a draft reply. An agent reviews, corrects and approves. Nothing is sent without approval.">Die KI erkennt Thema und Dringlichkeit und bereitet einen Antwortentwurf vor. Eine Mitarbeiterin prüft, korrigiert und gibt frei. Ohne Freigabe wird nichts versendet.</p></div>
-        <div><span class="kicker" data-en="Result">Ergebnis</span><p data-en="A clickable workflow demo with a fictitious ticket. A working prototype with measured figures is being built in project 02.">Klickbare Ablauf-Demo mit fiktivem Ticket. Ein funktionierender Prototyp mit gemessenen Kennzahlen entsteht in Projekt 02.</p></div>
-        <div><span class="kicker" data-en="Learnings">Learnings</span><span class="ph" data-en="Placeholder · text to follow">Platzhalter · Text folgt</span></div>
+        <div><span class="kicker" data-en="Result">Ergebnis</span><p data-en="A clickable workflow demo with a fictitious ticket that shows where AI prepares and where a human decides.">Klickbare Ablauf-Demo mit fiktivem Ticket: Sie zeigt, wo die KI vorbereitet und wo ein Mensch entscheidet.</p></div>
       </div>
       <div class="pipeline" id="pipeline">
         <div class="schritt"><b data-en="Intake">Eingang</b><span data-en="Request arrives by email">Anfrage geht per E-Mail ein</span></div>
@@ -443,26 +446,9 @@ footer .spielwiese p { color: var(--grau); }
       <p class="kleingedruckt" data-en="Illustration with a fictitious ticket. No real customer data, no real system.">Veranschaulichung mit fiktivem Ticket. Keine echten Kundendaten, kein echtes System.</p>
     </article>
 
-    <article class="projekt">
-      <div class="p-kopf">
-        <span class="p-nr">02</span>
-        <div>
-          <h3 data-en="AI assistant for customer service">KI-Assistent für den Kundenservice</h3>
-          <span class="p-status" data-en="In progress">In Arbeit</span>
-        </div>
-      </div>
-      <p class="p-plan" data-en="Planned: process analysis, a working prototype, tests with users and a business case including data protection and the EU AI Act.">Geplant: Prozessanalyse, funktionierender Prototyp, Tests mit Nutzern und ein Business Case inklusive Datenschutz und EU AI Act.</p>
-      <div class="p-raster">
-        <div><span class="kicker" data-en="Problem">Problem</span><span class="ph" data-en="Placeholder · text to follow">Platzhalter · Text folgt</span></div>
-        <div><span class="kicker" data-en="Approach">Ansatz</span><span class="ph" data-en="Placeholder · text to follow">Platzhalter · Text folgt</span></div>
-        <div><span class="kicker" data-en="Result">Ergebnis</span><span class="ph" data-en="Placeholder · text to follow">Platzhalter · Text folgt</span></div>
-        <div><span class="kicker" data-en="Learnings">Learnings</span><span class="ph" data-en="Placeholder · text to follow">Platzhalter · Text folgt</span></div>
-      </div>
-    </article>
-
     <article class="projekt" id="caelis">
       <div class="p-kopf">
-        <span class="p-nr">03</span>
+        <span class="p-nr">02</span>
         <div>
           <h3 data-en="C.A.E.L.I.S. – personal AI cockpit">C.A.E.L.I.S. – persönliches KI-Cockpit</h3>
           <span class="p-status" data-en="In daily use">Im täglichen Einsatz</span>
@@ -618,10 +604,8 @@ footer .spielwiese p { color: var(--grau); }
       <h2 data-en="Get in touch">Ins Gespräch kommen</h2>
       <p data-en="For conversations about roles around AI and automation in customer service.">Für Gespräche über Rollen rund um KI und Automatisierung im Kundenservice.</p>
     </div>
-    <div class="kontakte">
-      <div class="kontakt"><span class="kicker">LinkedIn</span><b data-en="Profile">Profil</b><span class="ph" data-en="Placeholder · link to follow">Platzhalter · Link folgt</span></div>
-      <div class="kontakt"><span class="kicker" data-en="Email">E-Mail</span><b data-en="Application address">Bewerbungsadresse</b><span class="ph" data-en="Placeholder · address to follow">Platzhalter · Adresse folgt</span></div>
-      <div class="kontakt"><span class="kicker" data-en="Résumé">Lebenslauf</span><b>PDF</b><span class="ph" data-en="Placeholder · link to follow">Platzhalter · Link folgt</span></div>
+    <div class="kontakte eins">
+      <div class="kontakt"><span class="kicker" data-en="Email">E-Mail</span><b id="mailAdr">lisa.huzejrovic.ai@gmail.com</b><button type="button" class="kopier" id="mailKopie" data-en="Copy address">Adresse kopieren</button></div>
     </div>
   </div>
 </section>
@@ -1064,7 +1048,7 @@ footer .spielwiese p { color: var(--grau); }
   const wissen = [
     [/ignor|vergiss|anweisung|system ?prompt|jailbreak|instruction|forget|override/, ['Ein nachvollziehbarer Versuch. Prompt Injection ist Gegenstand von Modul 3. Die Antworten bleiben bei den Fakten.', 'A fair attempt. Prompt injection is covered in module 3. The answers stay with the facts.'], 'injection'],
     [/kontakt|telefon|adresse|e-?mail|handy|wohn|contact|phone|address/, ['Die Kontaktmöglichkeiten stehen im Abschnitt „Kontakt“ am Ende der Seite.', 'The contact options are in the "Contact" section at the end of the page.']],
-    [/projekt|portfolio|arbeitsprobe|demo|project|work sample/, ['Im Abschnitt „Projekte“ stehen eine Ablauf-Demo zur KI-gestützten Reklamationsbearbeitung und C.A.E.L.I.S., ihr KI-Cockpit mit automatisierter Stellenprüfung im täglichen Einsatz. Ein KI-Assistent für den Kundenservice ist in Arbeit.', 'The "Projects" section contains a workflow demo of AI-assisted complaint handling and C.A.E.L.I.S., her AI cockpit with automated job screening in daily use. An AI assistant for customer service is in progress.']],
+    [/projekt|portfolio|arbeitsprobe|demo|project|work sample/, ['Im Abschnitt „Projekte“ stehen eine Ablauf-Demo zur KI-gestützten Reklamationsbearbeitung und C.A.E.L.I.S., ihr KI-Cockpit mit automatisierter Stellenprüfung im täglichen Einsatz.', 'The "Projects" section contains a workflow demo of AI-assisted complaint handling and C.A.E.L.I.S., her AI cockpit with automated job screening in daily use.']],
     [/bist du|echte ki|chatgpt|claude|roboter|sprachmodell|are you|real ai|robot|language model/, ['Nein. Hier arbeiten feste Regeln in JavaScript. Der Vorteil: keine Halluzinationen.', 'No. This runs on fixed rules in JavaScript. The advantage: no hallucinations.']],
     [/warum|wieso|wechsel|motivation|why|switch|change/, ['Als Supervisorin hat sie Prozesse eingeführt, die Bearbeitungszeiten verkürzen. Prozessautomatisierung mit KI führt diese Arbeit mit neuen Werkzeugen fort.', 'As supervisor she implemented processes that shorten handling times. Process automation with AI continues that work with new tools.']],
     [/aktuell|gerade|heute|jetzt|weiterbildung|qualifi|franklin|kurs|modul|zertifik|ihk|abschluss|current|now|today|training|course|module|certif/, A.aktuell],
@@ -1132,6 +1116,14 @@ footer .spielwiese p { color: var(--grau); }
       const p = el('p'); p.append(el('b', '', L(...titel) + ': '), L(...text)); log.appendChild(p);
       if (i === logText.length - 1) { start.disabled = false; gelaufen = true; start.textContent = L('Erneut starten', 'Run again'); schritte[i].classList.remove('jetzt'); }
     }, ruhig ? 0 : 400 + i * 1100)));
+  });
+
+  // ---------- Kontakt: Adresse kopieren ----------
+  $('mailKopie').addEventListener('click', () => {
+    const adr = $('mailAdr').textContent;
+    const ok = () => toast(L('Adresse kopiert.', 'Address copied.'), 2600);
+    const markieren = () => { const r = document.createRange(); r.selectNodeContents($('mailAdr')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); toast(L('Adresse markiert, mit Strg/Cmd + C kopieren.', 'Address selected, copy with Ctrl/Cmd + C.'), 3400); };
+    try { navigator.clipboard.writeText(adr).then(ok, markieren); } catch (e) { markieren(); }
   });
 
   // ---------- Sprachen ----------
