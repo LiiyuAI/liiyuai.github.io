@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Projekt C.A.E.L.I.S. · Lisa Huzejrovic</title>
+<meta name="robots" content="index,follow">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+/* Layout: Steckbrief im Stil von Lisas Lebenslauf-Website – schmale Lesespalte, Prozess als Swimlane (Lisa / Claude), Regeln als Liste */
+:root{
+  --bg:#F4F0E7; --paper:#FBF8F1; --ink:#25282D; --muted:#5E6168; --line:#DDD5C4;
+  --gold:#A8822F; --gold-soft:#D4B062; --wine:#4E1120; --lane:#EFE8DA; --lane2:#F7F2E8;
+  --stage:#25282D; --stage-ink:#F4F0E7; --stage-muted:#A3A7AE; --stage-gold:#D4B062; --stage-line:#3a3e45;
+  --display:"Federo","Poppins",system-ui,sans-serif; --text:"Jost","Poppins",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#17171A; --paper:#1F2126; --ink:#ECE7DC; --muted:#A3A7AE; --line:#34363C;
+  --gold:#D4B062; --gold-soft:#A8822F; --wine:#C98A97; --lane:#25282D; --lane2:#1F2126; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#17171A; --paper:#1F2126; --ink:#ECE7DC; --muted:#A3A7AE; --line:#34363C;
+  --gold:#D4B062; --gold-soft:#A8822F; --wine:#C98A97; --lane:#25282D; --lane2:#1F2126; color-scheme:dark }
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--text)}
+.wrap{max-width:920px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main.wrap{padding-block:8px 72px}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance;margin:0}
+a{color:var(--gold)}
+.eyebrow{font:500 12px/1 var(--text);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+header.stage{background:var(--stage);color:var(--stage-muted);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)}
+header.stage .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:center;padding-block:64px 52px}
+header.stage .eyebrow{color:var(--stage-gold)}
+.zurueck{grid-column:1/-1;justify-self:start;font:500 12px/1 var(--text);letter-spacing:.16em;text-transform:uppercase;color:var(--stage-muted);text-decoration:none;border-bottom:1px solid var(--stage-line);padding-bottom:4px}
+.zurueck:hover{color:var(--stage-gold);border-color:var(--stage-gold)}
+footer .recht{display:flex;gap:18px;margin-top:8px}
+footer .recht a{color:var(--muted)}
+header.stage h1{font-size:clamp(40px,7vw,68px);line-height:1;letter-spacing:.04em;color:var(--stage-ink);margin-top:14px}
+header.stage h1 small{display:block;font:300 clamp(17px,2.4vw,21px)/1.45 var(--text);letter-spacing:0;color:var(--stage-muted);margin-top:16px;max-width:40em}
+.mono{width:min(150px,28vw);height:auto}
+.mono path,.mono circle{stroke-dasharray:400;animation:zeichnen 1.8s ease-out both}
+.mono circle{animation-delay:.9s}
+@keyframes zeichnen{from{stroke-dashoffset:400}to{stroke-dashoffset:0}}
+header.stage .facts{grid-column:1/-1;border-top:1px solid var(--stage-line);padding-top:24px;margin-top:8px}
+header.stage .facts dt{color:var(--stage-gold)}
+header.stage .facts dd{color:var(--stage-ink)}
+@media (max-width:620px){ header.stage .wrap{grid-template-columns:1fr} .mono{order:-1;width:72px} }
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px 28px;margin-top:10px}
+.facts div{min-width:0}
+.facts dt{font:500 12px/1.2 var(--text);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.facts dd{margin:4px 0 0;font-weight:500}
+section{padding-block:44px 8px;display:grid;gap:18px}
+section>h2{font-size:clamp(26px,3.6vw,34px);display:flex;align-items:baseline;gap:14px}
+section>h2::after{content:"";flex:1;height:1px;background:var(--line);transform:translateY(-6px)}
+p{margin:0;max-width:65ch}
+.lead{font-size:19px;font-weight:300}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.two>div{min-width:0;display:grid;gap:8px;align-content:start}
+.two h3{font-size:20px}
+/* Swimlane */
+.lanes-wrap{overflow-x:auto;border:1px solid var(--line);background:var(--paper)}
+.lanes{display:grid;grid-template-columns:140px repeat(5,minmax(130px,1fr));min-width:800px}
+.lane-name{font:500 11.5px/1.35 var(--text);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:14px 12px;border-right:1px solid var(--line);display:flex;align-items:center}
+.row-a>*{background:var(--lane)} .row-b>*{background:var(--lane2)}
+.row-a,.row-b{display:contents}
+.cell{padding:14px 10px;position:relative;display:flex;align-items:center;justify-content:center;min-height:96px}
+.task{width:100%;border:1.5px solid var(--ink);border-radius:10px;background:var(--paper);padding:8px 9px;font-size:14px;line-height:1.3;text-align:center}
+.task b{display:block;font-weight:600}
+.task.lisa{border-color:var(--wine)}
+.task.gate{border-style:dashed;border-color:var(--gold)}
+.arrow-r::after{content:"→";position:absolute;right:-9px;top:50%;transform:translateY(-50%);color:var(--gold);font-size:18px;z-index:1}
+.arrow-d::before{content:"↓";position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);color:var(--gold);font-size:18px;z-index:1}
+.arrow-u::before{content:"↑";position:absolute;top:-4px;left:50%;transform:translateX(-50%);color:var(--gold);font-size:18px;z-index:1}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{display:inline-block;width:22px;height:14px;border:1.5px solid var(--ink);border-radius:4px}
+.legend i.l{border-color:var(--wine)} .legend i.g{border-style:dashed;border-color:var(--gold)}
+/* Abläufe */
+.flows{display:grid;gap:0;border-top:1px solid var(--line)}
+.flow{display:grid;grid-template-columns:150px 1fr;gap:6px 24px;padding:18px 0;border-bottom:1px solid var(--line)}
+.flow .when{font:500 14px/1.4 var(--text);color:var(--gold);font-variant-numeric:tabular-nums}
+.flow h3{font-size:21px;margin-bottom:4px}
+.flow>div{min-width:0}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;padding:0;list-style:none}
+.steps li{font-size:13.5px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;background:var(--paper)}
+/* Regeln */
+.rules{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:22px 32px}
+.rules li{display:grid;gap:4px;align-content:start;padding-left:16px;border-left:2px solid var(--gold-soft);min-width:0}
+.rules b{font-weight:600}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 32px;margin:0}
+.tools div{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;padding:10px 0;border-bottom:1px dotted var(--line);min-width:0}
+.tools dt{font-weight:600} .tools dd{margin:0;color:var(--muted);grid-column:1/-1;font-size:15px}
+.nums{display:flex;flex-wrap:wrap;gap:16px 44px}
+.nums div{display:grid}
+.nums b{font:400 40px/1 var(--display);color:var(--gold);font-variant-numeric:tabular-nums}
+.nums span{font-size:14px;color:var(--muted);max-width:16em}
+.learn{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.learn li{display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:4px 20px}
+.learn li>*{min-width:0}
+.learn span{font-weight:600}
+/* Ablauf-Demo */
+.task{transition:background .3s,border-color .3s,box-shadow .3s,opacity .3s}
+.lanes.spielt .task{opacity:.45}
+.lanes.spielt .task.an{opacity:1}
+.lanes .task.jetzt{background:var(--gold-soft);box-shadow:0 0 0 4px color-mix(in srgb,var(--gold-soft) 35%,transparent);opacity:1}
+.lanes .task.fail{border-color:var(--wine);border-style:solid;background:color-mix(in srgb,var(--wine) 18%,var(--paper));opacity:1}
+.demo{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:20px 28px;align-items:start}
+.demo-ctrl{display:grid;gap:10px;align-content:start}
+.btn{font:500 13px/1 var(--text);letter-spacing:.14em;text-transform:uppercase;padding:13px 16px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;text-align:left}
+.btn.zweit{background:transparent;color:var(--ink)}
+.btn:hover{border-color:var(--gold);color:var(--gold)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.demo-hint{font-size:13px;color:var(--muted)}
+.log{min-height:360px;padding:16px 18px;border:1px solid var(--line);background:var(--paper);display:grid;gap:6px;align-content:start;font-size:15px}
+.log p{margin:0;max-width:none}
+.log .leer{color:var(--muted)}
+.log b{font-weight:600;color:var(--gold)}
+.log .ok::before{content:"✓ ";color:#5d8a4e;font-weight:600}
+.log .no{color:var(--wine)} .log .no::before{content:"✗ ";font-weight:600}
+.log .sub{padding-left:18px;font-size:14px}
+@media (max-width:620px){ .demo{grid-template-columns:1fr} }
+@media (prefers-reduced-motion:reduce){ .mono path,.mono circle{animation:none} .task{transition:none} }
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:620px){ .flow,.learn li{grid-template-columns:1fr} }
+</style>
+
+<header class="stage"><div class="wrap">
+  <a class="zurueck" href="../">← Portfolio Lisa Huzejrovic</a>
+  <div>
+    <span class="eyebrow">Projektsteckbrief · Prozessautomatisierung &amp; KI-Integration</span>
+    <h1>C.A.E.L.I.S.<small>Mein persönliches KI-Cockpit: Es sucht täglich passende Stellen, prüft sie nach festen Kriterien, bereitet Bewerbungen faktentreu vor und hält meinen Lernstoff aktuell. Entscheidungen und Absenden bleiben bei mir.</small></h1>
+  </div>
+  <svg class="mono" viewBox="44 24 112 152" role="img" aria-label="Monogramm LH"><g fill="none" stroke="#D4B062" stroke-width="6.5"><path d="M56 36V164H98"/><path d="M98 36V167.25"/><path d="M144 36V167.25"/><path d="M98 100H110"/><path d="M132 100H144"/></g><circle cx="121" cy="100" r="9.5" fill="none" stroke="#D4B062" stroke-width="5"/></svg>
+    <dl class="facts">
+      <div><dt>Rolle</dt><dd>Lisa Huzejrovic · Idee, Anforderungen, Prozessdesign, Regeln, Test und Abnahme</dd></div>
+      <div><dt>Umsetzung</dt><dd>KI-gestützt mit Claude (Anthropic) als Entwicklungs- und Automatisierungspartner</dd></div>
+      <div><dt>Zeitraum</dt><dd>seit Oktober 2026, laufend im Einsatz</dd></div>
+      <div><dt>Plattform</dt><dd>claude.ai-Artifact mit eigener Datenbank und geplanten Abläufen</dd></div>
+    </dl>
+</div></header>
+
+<main class="wrap">
+
+  <section>
+    <h2>Ausgangslage</h2>
+    <div class="two">
+      <div><h3>Problem</h3><p>Neben einer Vollzeit-Weiterbildung kosten Stellensuche, Bewerbungen und das Sortieren von Kursunterlagen täglich Zeit. Stellenportale liefern viele Treffer, die nicht passen: falsche Stufe, zu weit weg, ohne Bezug zu KI. Bewerbungen sollen trotzdem individuell und belegbar sein.</p></div>
+      <div><h3>Ziel</h3><p>Wiederkehrende Arbeit automatisieren, ohne die Kontrolle abzugeben. Die KI filtert, recherchiert und entwirft; ich entscheide, prüfe und sende. Jede automatische Aussage muss nachvollziehbar sein.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Prozess: von der Stelle zur Bewerbung</h2>
+    <p>Modelliert in Anlehnung an BPMN: zwei Bahnen, wer welchen Schritt verantwortet. Die gestrichelten Schritte sind Prüfpunkte, an denen ein Ergebnis verworfen oder zurückgegeben wird.</p>
+    <div class="lanes-wrap" role="img" aria-label="Ablauf in zwei Bahnen. Claude: täglich Stellen suchen und nach sechs Ausschlusskriterien prüfen. Lisa: Stellen sichten und eine Bewerbung anstoßen. Claude: Anzeige und Unterlagen lesen, Anschreiben und Lebenslauf entwerfen, PDF und Notizen ablegen. Lisa: Entwurf prüfen, anpassen und selbst absenden.">
+      <div class="lanes">
+        <div class="row-a">
+          <div class="lane-name">Claude<br>(automatisiert)</div>
+          <div class="cell arrow-r"><div class="task" data-s="such"><b>Stellen suchen</b>täglich 06:50</div></div>
+          <div class="cell arrow-d"><div class="task gate" data-s="pruef"><b>Prüfen</b>6 Kriterien, täglich 07:50</div></div>
+          <div class="cell arrow-r"><div class="task" data-s="lesen"><b>Anzeige lesen</b>Muss-Anforderungen, Anschrift</div></div>
+          <div class="cell arrow-r"><div class="task gate" data-s="entwurf"><b>Entwurf</b>nur belegte Fakten, sonst Platzhalter</div></div>
+          <div class="cell arrow-d"><div class="task" data-s="ablage"><b>Ablage</b>PDF, Notizen zur Passung</div></div>
+        </div>
+        <div class="row-b">
+          <div class="lane-name">Lisa</div>
+          <div class="cell"></div>
+          <div class="cell arrow-r"><div class="task lisa" data-s="sichten"><b>Sichten</b>Stellenbrett, Firmen-Check</div></div>
+          <div class="cell arrow-u"><div class="task lisa" data-s="anstoss"><b>Anstoßen</b>„Bewerbung vorbereiten“</div></div>
+          <div class="cell"></div>
+          <div class="cell"><div class="task lisa gate" data-s="senden"><b>Prüfen &amp; senden</b>immer manuell</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="legend"><span><i></i>automatischer Schritt</span><span><i class="l"></i>meine Entscheidung</span><span><i class="g"></i>Prüfpunkt</span></div>
+    <div class="demo">
+      <div class="demo-ctrl">
+        <span class="eyebrow">Ablauf abspielen</span>
+        <button type="button" class="btn" id="runOk">Stelle passt</button>
+        <button type="button" class="btn zweit" id="runNo">Stelle fällt durch</button>
+        <p class="demo-hint">Beispiel mit erfundenen Stellen. Die Prüfschritte und Regeln sind die echten.</p>
+      </div>
+      <div class="log" id="log" aria-live="polite"><p class="leer">Wähle oben einen Fall. Die Schritte leuchten im Diagramm auf, hier steht, was in jedem Schritt passiert.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Abläufe im Betrieb</h2>
+    <div class="flows">
+      <div class="flow"><div class="when">täglich 06:50<br>Claude Sonnet</div><div><h3>Stellensuche</h3><p>Durchsucht Portale und Karriereseiten nach Stellen im Kundenservice und im UX/UI-Design mit KI- oder Automatisierungsbezug, auf Deutsch und Englisch, regional und remote und legt Kandidaten ab.</p></div></div>
+      <div class="flow"><div class="when">täglich 07:50<br>Claude Opus</div><div><h3>Stellenprüfung</h3><p>Prüft jeden Kandidaten nach sechs Kriterien in fester Reihenfolge und verwirft beim ersten Ausschluss. Passende Stellen bekommen eine Gehaltsspanne mit Quelle und das Arbeitsmodell. Bestehende Stellen werden täglich neu geprüft und verschwinden, sobald sie nicht mehr ausgeschrieben sind. Ein Bericht zählt die Gründe jeder Ablehnung.</p>
+        <ul class="steps"><li>Link erreichbar</li><li>Anstellungsart</li><li>Stufe</li><li>Thema + KI-Bezug</li><li>Ort ≤ 20 km oder Remote-Region</li><li>Duplikat</li></ul></div></div>
+      <div class="flow"><div class="when">auf Klick</div><div><h3>Bewerbung vorbereiten</h3><p>Liest die Anzeige, gleicht sie mit Zeugnissen und Lebenslauf ab und erzeugt Anschreiben und Lebenslauf als PDF im eigenen Design. Dazu kommen Notizen: Passung je Muss-Anforderung (erfüllt, teilweise, fehlt), offene Punkte, Startdatum. Die Dateien landen in einem Ordner auf meinem Rechner.</p></div></div>
+      <div class="flow"><div class="when">wöchentlich, Sonntag</div><div><h3>Lernstoff aktualisieren</h3><p>Erkennt neue Kursunterlagen der Weiterbildung, fasst sie zu Lernkarten, Quizfragen, Praxisfällen und Glossarbegriffen zusammen und prüft zeitkritische Angaben wie Gesetze und Fristen gegen aktuelle Quellen.</p></div></div>
+      <div class="flow"><div class="when">täglich 10:00<br>Claude Haiku</div><div><h3>KI-News und Termine</h3><p>Sammelt KI-Meldungen in fünf Rubriken, jede mit Primärquelle oder zwei unabhängigen Quellen, dazu einen Praxistipp und KI-Veranstaltungen im Umkreis von 30 km.</p></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Regeln, die das System einhält</h2>
+    <ul class="rules">
+      <li><b>Mensch entscheidet</b><span>Nichts wird automatisch abgeschickt, keine Nachricht geht in meinem Namen raus. Die KI bereitet vor, ich sende.</span></li>
+      <li><b>Nichts erfinden</b><span>Jede Zahl und jede Verantwortung in einer Bewerbung muss in Zeugnissen oder Lebenslauf stehen. Fehlt ein Beleg, erscheint ein roter Platzhalter statt einer Behauptung.</span></li>
+      <li><b>Datenminimierung</b><span>Persönliche Daten liegen nur im privaten Bereich der Datenbank. Kontaktdaten gehen an keinen externen Dienst.</span></li>
+      <li><b>Zustimmung vor Zugriff</b><span>Mikrofon nur nach ausdrücklicher Freigabe, Mails löschen nur über den Papierkorb, Schreiben in persönliche Ordner nur, wo ausdrücklich erlaubt.</span></li>
+      <li><b>Modell nach Aufgabe</b><span>Schnelles, günstiges Modell für News, das stärkste für Prüfungen mit Folgen. Modellwechsel nur auf meine Entscheidung.</span></li>
+      <li><b>Erst testen, dann veröffentlichen</b><span>Jede Änderung beginnt mit einem automatisierten Test, wird mit Screenshots geprüft und als eigene Version gesichert. Eine neue Version kündigt sich in der Oberfläche an.</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>In Zahlen</h2>
+    <div class="nums">
+      <div><b>6</b><span>Ausschlusskriterien je Stelle, in fester Reihenfolge</span></div>
+      <div><b>6</b><span>zeitgesteuerte Abläufe im Hintergrund</span></div>
+      <div><b>~300</b><span>automatisierte Tests vor jeder Version</span></div>
+      <div><b>160+</b><span>veröffentlichte Versionen seit Oktober 2026</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Werkzeuge</h2>
+    <dl class="tools">
+      <div><dt>Claude Opus, Sonnet, Haiku</dt><dd>Sprachmodelle von Anthropic, je nach Aufgabe gewählt</dd></div>
+      <div><dt>claude.ai Artifacts</dt><dd>Oberfläche, Datenbank, Rechte pro Funktion</dd></div>
+      <div><dt>Geplante Aufgaben</dt><dd>zeitgesteuerte Abläufe in der Cloud und auf meinem Rechner</dd></div>
+      <div><dt>Konnektoren</dt><dd>Google Kalender, Gmail, Websuche</dd></div>
+      <div><dt>Python + Playwright</dt><dd>PDF-Erzeugung der Bewerbungen, automatisierte Oberflächentests</dd></div>
+      <div><dt>GitHub</dt><dd>Versionsverwaltung, jede Änderung nachvollziehbar</dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Was ich dabei angewendet habe</h2>
+    <ul class="learn">
+      <li><span>Prozessmanagement</span><p>Ist-Abläufe zerlegt, Prüfpunkte und Verantwortungen festgelegt, Schwachstellen wie doppelte oder veraltete Stellen gezielt abgefangen.</p></li>
+      <li><span>Anforderungen</span><p>Ziele in prüfbare Kriterien übersetzt, etwa Umkreis, Stufe und KI-Bezug, und an echten Ergebnissen nachgeschärft.</p></li>
+      <li><span>Datenschutz &amp; KI-Regeln</span><p>Grundsätze aus DSGVO und EU AI Act praktisch umgesetzt: Zweckbindung, Datenminimierung, menschliche Aufsicht.</p></li>
+      <li><span>Qualitätssicherung</span><p>Abnahme jeder Änderung mit Tests und Sichtprüfung, Rückmeldungen als konkrete Regeln dokumentiert, etwa zum Ton der Anschreiben.</p></li>
+    </ul>
+  </section>
+
+  <footer>Stand Dezember 2026 · Projekt im Rahmen meiner Weiterbildung zur Managerin für Prozessautomatisierung und KI-Integration<nav class="recht" aria-label="Rechtliches"><a href="../impressum/">Impressum</a><a href="../datenschutz/">Datenschutz</a></nav></footer>
+</main>
+<script>
+(() => {
+  const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const lanes = document.querySelector('.lanes'), log = document.getElementById('log');
+  const okBtn = document.getElementById('runOk'), noBtn = document.getElementById('runNo');
+  const task = s => lanes.querySelector('[data-s="' + s + '"]');
+  // [Schritt, Titel, Text, Unterzeilen [Text, ok?]]
+  const OK = [
+    ['such', 'Stellen suchen', 'Treffer: Teamlead Customer Service mit KI-Schwerpunkt, Beispiel GmbH, Fürth.'],
+    ['pruef', 'Prüfen', 'Sechs Kriterien in fester Reihenfolge:', [['Link erreichbar, Stelle ausgeschrieben', 1], ['Anstellungsart: Vollzeit, unbefristet', 1], ['Stufe: Teamlead', 1], ['Thema: Kundenservice, Einführung eines KI-Chatbots', 1], ['Ort: Fürth, 13,3 km Luftlinie', 1], ['Noch nicht im Stellenbrett', 1]]],
+    ['pruef', 'Aufgenommen', 'Ergänzt um Gehaltsspanne mit Quelle und Arbeitsmodell „hybrid“.'],
+    ['sichten', 'Sichten', 'Ich lese Karte und Firmen-Check und entscheide: Die Stelle will ich.'],
+    ['anstoss', 'Anstoßen', 'Ein Klick auf „Bewerbung vorbereiten“.'],
+    ['lesen', 'Anzeige lesen', 'Drei Muss-Anforderungen notiert, Anschrift aus dem Impressum geprüft.'],
+    ['entwurf', 'Entwurf', 'Anschreiben auf einer Seite, Lebenslauf zugeschnitten. Ein Satz ohne Beleg bleibt als roter Platzhalter stehen.'],
+    ['ablage', 'Ablage', 'PDF und Notizen zur Passung je Anforderung liegen in meinem Bewerbungsordner.'],
+    ['senden', 'Prüfen & senden', 'Ich ergänze den Platzhalter, lese gegen und schicke selbst ab.']
+  ];
+  const NO = [
+    ['such', 'Stellen suchen', 'Treffer: Prozessmanager Kundenservice, Beispiel AG, Schwabach.'],
+    ['pruef', 'Prüfen', 'Sechs Kriterien in fester Reihenfolge:', [['Link erreichbar, Stelle ausgeschrieben', 1], ['Anstellungsart: Vollzeit', 1], ['Stufe: Mid', 1], ['Thema: Kundenservice, Automatisierung von Tickets', 1], ['Ort: Schwabach, 29,7 km Luftlinie, Grenze 20 km', 0]]],
+    ['pruef', 'Verworfen', 'Beim ersten Ausschluss ist Schluss. Der Grund „Ort“ wird im Tagesbericht gezählt; die Stelle taucht im Stellenbrett nie auf.', null, true]
+  ];
+  let timers = [];
+  function reset(){ timers.forEach(clearTimeout); timers = []; lanes.classList.remove('spielt'); lanes.querySelectorAll('.task').forEach(t => t.classList.remove('an', 'jetzt', 'fail')); log.textContent = ''; }
+  function line(cls, html){ const p = document.createElement('p'); if (cls) p.className = cls; p.innerHTML = html; log.appendChild(p); return p; }
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  function run(seq){
+    reset(); lanes.classList.add('spielt'); okBtn.disabled = noBtn.disabled = true;
+    let t = 0; const step = ruhig ? 0 : 1100, sub = ruhig ? 0 : 380;
+    seq.forEach(([s, titel, text, subs, fail]) => {
+      timers.push(setTimeout(() => {
+        lanes.querySelectorAll('.jetzt').forEach(x => x.classList.remove('jetzt'));
+        const el = task(s); el.classList.add('an', fail ? 'fail' : 'jetzt');
+        line(fail ? 'no' : '', '<b>' + esc(titel) + ':</b> ' + esc(text));
+      }, t));
+      t += step;
+      (subs || []).forEach(([txt, ok]) => {
+        timers.push(setTimeout(() => { line('sub ' + (ok ? 'ok' : 'no'), esc(txt)); if (!ok) task(s).classList.add('fail'); }, t));
+        t += sub;
+      });
+    });
+    timers.push(setTimeout(() => { lanes.querySelectorAll('.jetzt').forEach(x => x.classList.remove('jetzt')); okBtn.disabled = noBtn.disabled = false; okBtn.focus({ preventScroll: true }); }, t));
+  }
+  okBtn.addEventListener('click', () => run(OK));
+  noBtn.addEventListener('click', () => run(NO));
+})();
+</script>
+</body></html>

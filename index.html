@@ -1,0 +1,1196 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lisa Huzejrovic – Portfolio</title>
+<meta name="robots" content="index,follow">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+/* Layout: anthrazit Bühne oben, elfenbein Arbeitsfläche darunter; Lebenslauf als Prozesskette mit Knoten wie im Linienlogo */
+:root {
+  --anthrazit: #25282D;
+  --gold: #D4B062;
+  --gold-dunkel: #A8822F;
+  --elfenbein: #F4F0E7;
+  --grau: #A3A7AE;
+  --tiefschwarz: #17171A;
+  --weinrot: #4E1120;
+  --linie: #DDD5C4;
+  --display: "Federo", "Poppins", system-ui, sans-serif;
+  --text: "Jost", "Poppins", system-ui, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+section[id] { scroll-margin-top: 56px; }
+html { scroll-behavior: smooth; }
+body { background: var(--elfenbein); color: var(--tiefschwarz); font-family: var(--text); font-weight: 400; font-size: 17px; line-height: 1.6; overflow-x: hidden; }
+.wrap { max-width: 1080px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; text-wrap: balance; margin: 0; }
+.kicker { font-size: 12px; letter-spacing: .32em; text-transform: uppercase; color: var(--gold-dunkel); font-weight: 500; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+/* Navigation */
+nav.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--anthrazit); border-bottom: 1px solid #3a3e45; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--anthrazit); }
+nav.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 12px; }
+nav.top .mark { width: 26px; height: 26px; }
+nav.top ul { list-style: none; display: flex; gap: 22px; margin: 0; padding: 0; flex-wrap: wrap; }
+nav.top a { color: var(--grau); text-decoration: none; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; }
+nav.top a:hover { color: var(--gold); }
+.progress { position: absolute; left: 0; bottom: -1px; height: 1px; background: var(--gold); width: 0; }
+
+/* Hero */
+.hero { background: var(--anthrazit); color: var(--grau); }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 48px; align-items: center; padding-block: 88px 96px; }
+.hero h1 { font-size: clamp(44px, 8vw, 92px); line-height: 1; color: var(--elfenbein); letter-spacing: .02em; }
+.hero h1 span { display: block; color: var(--grau); }
+.hero .rolle { margin-top: 26px; font-size: 13px; letter-spacing: .34em; text-transform: uppercase; color: var(--gold); }
+.hero p.intro { margin-top: 28px; max-width: 46ch; font-weight: 300; font-size: 19px; color: var(--grau); }
+.hero .eckdaten { display: flex; gap: 36px; margin-top: 40px; flex-wrap: wrap; border-top: 1px solid #3a3e45; padding-top: 24px; }
+.hero .eckdaten div { display: flex; flex-direction: column; }
+.hero .eckdaten b { font-family: var(--display); font-weight: 400; font-size: 38px; color: var(--gold); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.hero .eckdaten small { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
+.mono-stage { display: grid; place-items: center; perspective: 900px; }
+.mono { width: min(300px, 70vw); transition: transform .25s ease-out; transform-style: preserve-3d; }
+.mono path, .mono circle { stroke-dasharray: 400; stroke-dashoffset: 0; animation: zeichnen 1.8s ease-out both; }
+.mono circle { animation-delay: .9s; }
+@keyframes zeichnen { from { stroke-dashoffset: 400; } to { stroke-dashoffset: 0; } }
+
+/* Abschnitte */
+section.band { padding-block: 96px; }
+.kopf { display: flex; flex-direction: column; gap: 10px; margin-bottom: 48px; }
+.kopf h2 { font-size: clamp(30px, 4.5vw, 44px); color: var(--anthrazit); }
+.kopf p { margin: 0; max-width: 60ch; color: #4a4d53; font-weight: 300; }
+
+/* Karrieretreppe */
+.treppe { background: var(--anthrazit); padding: 32px 28px 24px; overflow-x: auto; }
+.treppe svg { width: 100%; min-width: 560px; display: block; }
+.treppe .stufe { cursor: pointer; }
+.treppe .stufe rect { fill: #2e3238; transition: fill .2s; }
+.treppe .stufe:hover rect, .treppe .stufe.aktiv rect { fill: #363a41; }
+.treppe text { font-family: var(--text); fill: var(--grau); font-size: 15px; }
+.treppe .t-rolle { fill: var(--elfenbein); font-size: 17px; letter-spacing: .06em; }
+.treppe .t-jahr { fill: var(--gold); font-size: 14px; letter-spacing: .1em; }
+.treppe .note { margin: 14px 0 0; color: var(--grau); font-size: 14px; }
+
+/* Filter */
+.filter { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 40px; }
+.filter button { font: inherit; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; background: transparent; color: var(--anthrazit); border: 1px solid var(--anthrazit); padding: 8px 16px; cursor: pointer; border-radius: 0; }
+.filter button[aria-pressed="true"] { background: var(--anthrazit); color: var(--gold); }
+
+/* Timeline */
+.kette { position: relative; padding-left: 64px; }
+.kette::before { content: ""; position: absolute; left: 20px; top: 8px; bottom: 8px; width: 2px; background: var(--linie); }
+.kette .fuell { position: absolute; left: 20px; top: 8px; width: 2px; height: 0; background: var(--gold-dunkel); }
+.station { position: relative; display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 28px; padding-block: 26px; border-bottom: 1px solid var(--linie); transition: opacity .3s; }
+.station:last-child { border-bottom: 0; }
+.station::before { content: ""; position: absolute; left: -53px; top: 32px; width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--gold-dunkel); background: var(--elfenbein); transition: background .3s; }
+.station.erreicht::before { background: var(--gold); }
+.station.gedimmt { opacity: .28; }
+.zeit { font-size: 15px; color: #4a4d53; font-variant-numeric: tabular-nums; line-height: 1.5; }
+.zeit .dauer { display: block; margin-top: 6px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-dunkel); }
+.station h3 { font-family: var(--text); font-weight: 500; font-size: 16px; letter-spacing: .16em; text-transform: uppercase; color: var(--anthrazit); }
+.firma { margin: 6px 0 0; color: #4a4d53; }
+.firma b { font-weight: 500; color: var(--tiefschwarz); }
+.station ul { margin: 14px 0 0; padding-left: 18px; color: #3b3e44; font-weight: 300; max-width: 64ch; }
+.station li + li { margin-top: 6px; }
+.station li::marker { color: var(--gold-dunkel); }
+.badge { display: inline-block; margin-top: 12px; background: var(--anthrazit); color: var(--gold); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; padding: 5px 12px; }
+.gruppe-label { margin: 48px 0 8px; }
+
+/* Kompetenzen */
+.dunkel { background: var(--anthrazit); color: var(--grau); }
+.dunkel .kopf h2 { color: var(--elfenbein); }
+.dunkel .kopf p { color: var(--grau); }
+.dunkel .kicker { color: var(--gold); }
+.kacheln { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: #3a3e45; border: 1px solid #3a3e45; }
+.kachel { background: var(--anthrazit); border: 0; padding: 28px 24px; text-align: left; font: inherit; color: inherit; cursor: pointer; min-height: 190px; display: flex; flex-direction: column; gap: 12px; position: relative; }
+.kachel:hover { background: #2c3036; }
+.kachel .nr { font-size: 12px; letter-spacing: .2em; color: var(--gold); }
+.kachel .name { font-family: var(--display); font-size: 26px; color: var(--elfenbein); }
+.kachel .beleg { font-weight: 300; font-size: 15px; line-height: 1.55; }
+.kachel .hinweis { margin-top: auto; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--gold-dunkel); }
+.kachel[aria-expanded="false"] .beleg { display: none; }
+.kachel[aria-expanded="true"] .hinweis { display: none; }
+.kachel[aria-expanded="true"] { background: #2c3036; }
+
+/* Weiterbildung */
+.gruppe-label.erste { margin-top: 0; }
+.station.laufend::before { background: var(--anthrazit); border-color: var(--gold); box-shadow: 0 0 0 6px rgba(212,176,98,.22); animation: puls 2.4s ease-in-out infinite; }
+@keyframes puls { 50% { box-shadow: 0 0 0 11px rgba(212,176,98,0); } }
+.module { list-style: none; padding: 0 !important; margin: 18px 0 0; display: grid; gap: 1px; background: var(--linie); border: 1px solid var(--linie); max-width: 680px; }
+.module li { margin: 0 !important; background: var(--elfenbein); display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 14px; align-items: baseline; padding: 14px 16px; }
+.module .mnr { font-family: var(--display); font-size: 22px; color: var(--gold-dunkel); }
+.module .mtitel { font-weight: 500; color: var(--anthrazit); }
+.module .minhalt { display: block; font-weight: 300; font-size: 14px; color: #4a4d53; margin-top: 2px; }
+.module .mdatum { font-size: 13px; color: #4a4d53; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.module a { color: var(--gold-dunkel); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; border-bottom: 1px solid currentColor; }
+.module li::marker { content: none; }
+@media (max-width: 560px) { .module li { grid-template-columns: 34px minmax(0, 1fr); } .module .mdatum { grid-column: 2; } }
+
+/* Sprachen + Mobilität */
+.zweispaltig { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 64px; }
+.sprache { display: grid; grid-template-columns: 130px minmax(0, 1fr) auto; gap: 18px; align-items: center; padding-block: 16px; border-bottom: 1px solid var(--linie); }
+.sprache .n { font-family: var(--display); font-size: 22px; color: var(--anthrazit); }
+.punkte { display: flex; gap: 8px; }
+.punkte i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--gold-dunkel); }
+.punkte i.an { background: var(--gold-dunkel); }
+.sprache small { font-size: 13px; color: #4a4d53; letter-spacing: .06em; }
+.gruss { grid-column: 1 / -1; font-size: 14px; color: var(--gold-dunkel); min-height: 1.6em; }
+.mobil { background: var(--anthrazit); color: var(--grau); padding: 28px; display: flex; flex-direction: column; gap: 10px; }
+.mobil .kicker { color: var(--gold); }
+.mobil b { font-family: var(--display); font-weight: 400; font-size: 28px; color: var(--elfenbein); }
+
+/* Nicht klicken */
+.spielwiese { position: relative; min-height: 260px; border: 1px solid var(--linie); margin-top: 64px; overflow: hidden; display: grid; place-items: center; text-align: center; padding: 24px; }
+.spielwiese p { margin: 0; max-width: 38ch; color: #4a4d53; font-weight: 300; }
+#nichtKlicken { position: absolute; font: inherit; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; background: var(--weinrot); color: var(--elfenbein); border: 0; padding: 14px 22px; cursor: pointer; border-radius: 0; transition: left .18s ease-out, top .18s ease-out; white-space: nowrap; }
+.zaehler { position: absolute; left: 16px; bottom: 12px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-dunkel); font-variant-numeric: tabular-nums; }
+.meldung { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%) translateY(140%); background: var(--anthrazit); color: var(--elfenbein); padding: 18px 24px; max-width: min(520px, calc(100vw - 32px)); border-top: 2px solid var(--gold); transition: transform .35s ease; z-index: 40; font-size: 15px; }
+.meldung.zeigen { transform: translateX(-50%) translateY(0); }
+
+/* ---- v3: KI-Ebene ---- */
+.hero { position: relative; overflow: hidden; }
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero .wrap { position: relative; z-index: 1; }
+.mono { cursor: pointer; }
+.rolle .cursor { display: inline-block; width: 8px; height: 1em; background: var(--gold); margin-left: 4px; vertical-align: -2px; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.rev { opacity: .3; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+.rev.da { opacity: 1; transform: none; }
+.station h3 { transition: color .2s; }
+.station:hover h3 { color: var(--gold-dunkel); }
+.halluz { color: var(--weinrot) !important; }
+.dunkel .halluz { color: var(--gold) !important; }
+
+/* Dialog */
+.chat { background: var(--anthrazit); color: var(--grau); display: grid; grid-template-columns: 270px minmax(0, 1fr); border: 1px solid var(--anthrazit); }
+.chat-seite { padding: 24px; border-right: 1px solid #3a3e45; display: flex; flex-direction: column; gap: 10px; }
+.chat-seite .kicker { color: var(--gold); margin-bottom: 6px; }
+.chip { font: inherit; font-size: 15px; text-align: left; background: transparent; color: var(--elfenbein); border: 1px solid #4a4f57; padding: 10px 12px; cursor: pointer; border-radius: 0; transition: border-color .2s, color .2s; }
+.chip:hover { border-color: var(--gold); color: var(--gold); }
+.chat-haupt { display: flex; flex-direction: column; min-width: 0; }
+.chat-kopf { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px 20px; border-bottom: 1px solid #3a3e45; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
+.chat-kopf b { color: var(--gold); font-weight: 500; }
+.verlauf { padding: 20px; height: 300px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
+.msg { margin: 0; max-width: 62ch; }
+.msg.frage { color: var(--gold); }
+.msg.frage::before { content: "› "; }
+.msg.antwort { color: var(--elfenbein); font-weight: 300; }
+.msg.antwort.tippt::after { content: ""; display: inline-block; width: 7px; height: 1em; background: var(--gold); margin-left: 3px; vertical-align: -2px; }
+.chat form { display: flex; border-top: 1px solid #3a3e45; }
+.chat input { flex: 1; min-width: 0; font: inherit; font-size: 16px; background: #1d2024; color: var(--elfenbein); border: 0; padding: 14px 20px; border-radius: 0; }
+.chat input::placeholder { color: #7d828a; }
+.chat form button { font: inherit; font-size: 13px; letter-spacing: .18em; text-transform: uppercase; background: var(--gold); color: var(--tiefschwarz); border: 0; padding: 0 22px; cursor: pointer; border-radius: 0; }
+.kleingedruckt { margin: 12px 0 0; font-size: 13px; color: #4a4d53; }
+
+/* Prozess-Demo */
+.pipeline { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 32px; }
+.schritt { border-top: 2px solid var(--linie); padding: 22px 14px 0 0; position: relative; transition: border-color .4s; }
+.schritt::before { content: ""; position: absolute; left: 0; top: -11px; width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--gold-dunkel); background: var(--elfenbein); transition: background .4s, box-shadow .4s; }
+.schritt.an { border-color: var(--gold-dunkel); }
+.schritt.an::before { background: var(--gold); }
+.schritt.jetzt::before { box-shadow: 0 0 0 7px rgba(212,176,98,.3); }
+.schritt b { display: block; font-weight: 500; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: var(--anthrazit); }
+.schritt span { display: block; margin-top: 6px; font-size: 14px; font-weight: 300; color: #4a4d53; }
+.schritt em { font-style: normal; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-dunkel); }
+.demo-fuss { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 32px; margin-top: 40px; align-items: start; }
+.ticket { border: 1px solid var(--linie); padding: 20px; display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+.ticket q { font-family: var(--display); font-size: 21px; color: var(--anthrazit); quotes: "„" "“"; }
+.btn { font: inherit; font-size: 13px; letter-spacing: .18em; text-transform: uppercase; background: var(--anthrazit); color: var(--gold); border: 0; padding: 13px 22px; cursor: pointer; border-radius: 0; }
+.btn:disabled { opacity: .5; cursor: default; }
+.log { background: var(--anthrazit); color: var(--grau); padding: 20px; min-height: 190px; font-size: 14px; display: flex; flex-direction: column; gap: 8px; }
+.log p { margin: 0; }
+.log p b { color: var(--gold); font-weight: 500; }
+.neu-label { margin: 40px 0 16px; display: block; }
+
+/* Temperatur */
+.temp { position: fixed; left: max(16px, env(safe-area-inset-left, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 45; background: var(--anthrazit); color: var(--grau); border-top: 2px solid var(--gold); padding: 16px 18px; width: min(300px, calc(100vw - 32px)); display: flex; flex-direction: column; gap: 8px; font-size: 13px; }
+.temp label { letter-spacing: .16em; text-transform: uppercase; color: var(--gold); font-size: 12px; display: flex; justify-content: space-between; }
+.temp input { width: 100%; accent-color: var(--gold); }
+.temp button { align-self: flex-end; font: inherit; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; background: transparent; color: var(--grau); border: 1px solid #4a4f57; padding: 5px 10px; cursor: pointer; border-radius: 0; }
+body.heiss .station, body.heiss .kachel, body.heiss h2, body.heiss .schritt, body.heiss .sprache { transform: rotate(calc(var(--r, 0) * var(--t, 0) * 2.2deg)) translateX(calc(var(--r, 0) * var(--t, 0) * 9px)); transition: transform .3s; }
+#konfetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 50; }
+
+/* Easter-Egg-Zähler */
+.eier { font: inherit; letter-spacing: inherit; text-transform: inherit; background: transparent; color: var(--gold); border: 1px solid #3a3e45; padding: 8px 14px; cursor: pointer; border-radius: 0; }
+#eiListe { flex-basis: 100%; list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; text-transform: none; letter-spacing: 0; font-size: 15px; font-weight: 300; }
+#eiListe li::before { content: "○ "; color: var(--gold); }
+#eiListe li.gefunden { color: var(--elfenbein); }
+#eiListe li.gefunden::before { content: "● "; }
+
+@media (max-width: 820px) {
+  .chat { grid-template-columns: 1fr; }
+  .chat-seite { border-right: 0; border-bottom: 1px solid #3a3e45; }
+  .demo-fuss { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  .pipeline { grid-template-columns: 1fr; }
+  .schritt { border-top: 0; border-left: 2px solid var(--linie); padding: 0 0 22px 26px; }
+  .schritt::before { left: -11px; top: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rev { opacity: 1; transform: none; transition: none; }
+  .rolle .cursor { animation: none; }
+}
+
+footer { background: var(--tiefschwarz); color: var(--grau); }
+footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 36px; flex-wrap: wrap; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
+footer svg { width: 42px; height: 36px; }
+footer .recht { display: flex; gap: 18px; }
+footer .recht a { color: var(--grau); text-decoration: none; border-bottom: 1px solid #3a3e45; }
+footer .recht a:hover { color: var(--gold); border-color: var(--gold); }
+
+@media (max-width: 820px) {
+  .hero .wrap { grid-template-columns: 1fr; padding-block: 56px 64px; }
+  .mono-stage { order: -1; justify-items: start; }
+  .mono { width: 120px; }
+  .kacheln { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .zweispaltig { grid-template-columns: 1fr; gap: 40px; }
+  nav.top ul { display: none; }
+}
+@media (max-width: 560px) {
+  body { font-size: 16px; }
+  .station { grid-template-columns: 1fr; gap: 8px; }
+  .kette { padding-left: 44px; }
+  .kette::before, .kette .fuell { left: 12px; }
+  .station::before { left: -41px; }
+  .kacheln { grid-template-columns: 1fr; }
+  .kachel { min-height: 0; }
+  .sprache { grid-template-columns: 1fr auto; }
+  .sprache small { grid-column: 1 / -1; }
+  section.band { padding-block: 64px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .mono path, .mono circle { animation: none; }
+  .mono, #nichtKlicken, .meldung { transition: none; }
+  .station.laufend::before { animation: none; }
+}
+
+/* ---- v4 ---- */
+.nav-rechts { display: flex; align-items: center; gap: 24px; }
+.lang { display: flex; border: 1px solid #4a4f57; }
+.lang button { font: inherit; font-size: 12px; letter-spacing: .16em; background: transparent; color: var(--grau); border: 0; padding: 5px 10px; cursor: pointer; border-radius: 0; }
+.lang button[aria-pressed="true"] { background: var(--gold); color: var(--tiefschwarz); }
+.leiste { display: flex; justify-content: space-between; gap: 16px 32px; flex-wrap: wrap; margin-bottom: 40px; }
+.leiste .filter { margin-bottom: 0; }
+.ansicht button { border-color: var(--gold-dunkel); }
+.maschine-info { max-width: 64ch; margin: 0 0 20px; color: #4a4d53; font-weight: 300; }
+.maschine { background: var(--anthrazit); color: var(--grau); margin: 0; padding: 24px; overflow-x: auto; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 13px; line-height: 1.6; max-height: 640px; overflow-y: auto; }
+.maschine .k { color: var(--gold); }
+.maschine .s { color: var(--elfenbein); }
+.fortschritt { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 16px; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--gold-dunkel); }
+.fortschritt .knoten { display: flex; align-items: center; flex-wrap: wrap; row-gap: 6px; }
+.fortschritt i { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--gold-dunkel); background: var(--gold); }
+.fortschritt i.offen { background: transparent; border-style: dashed; }
+.fortschritt .knoten span { width: 12px; height: 2px; background: var(--gold-dunkel); }
+.fortschritt .knoten span.offen { background: var(--linie); }
+.weitere { margin-top: 14px; max-width: 680px; }
+.weitere summary { cursor: pointer; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--anthrazit); padding: 6px 0; }
+.station .weitere ol { margin: 10px 0 0; padding-left: 28px; color: #3b3e44; font-weight: 300; font-size: 15px; }
+.station .weitere li::marker { color: var(--gold-dunkel); }
+.making { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: #3a3e45; border: 1px solid #3a3e45; }
+.mstep { background: var(--anthrazit); padding: 26px 22px; display: flex; flex-direction: column; gap: 8px; }
+.mstep .mnr { font-family: var(--display); font-size: 30px; color: var(--gold); line-height: 1; }
+.mstep b { font-weight: 500; font-size: 14px; letter-spacing: .16em; text-transform: uppercase; color: var(--elfenbein); }
+.mstep p { margin: 0; font-weight: 300; font-size: 15px; }
+.rollen { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; margin-top: 36px; }
+.rollen p { margin: 8px 0 0; color: var(--elfenbein); font-weight: 300; }
+.prompts { display: grid; gap: 12px; }
+.prompts blockquote { margin: 0; padding: 16px 20px; border: 1px solid #3a3e45; color: var(--elfenbein); font-weight: 300; max-width: 78ch; }
+.prompts blockquote::before { content: "› "; color: var(--gold); }
+@media (max-width: 820px) { .making { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .making, .rollen { grid-template-columns: 1fr; } .rollen { gap: 20px; } .rolle { min-height: 3.3em; } }
+
+/* ---- v5: Portfolio ---- */
+.cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 32px; }
+.cta a { font-size: 13px; letter-spacing: .18em; text-transform: uppercase; text-decoration: none; padding: 13px 22px; background: var(--gold); color: var(--tiefschwarz); border: 1px solid var(--gold); }
+.cta a.zweit { background: transparent; color: var(--gold); }
+.ph { display: inline-block; align-self: flex-start; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--weinrot); border: 1px dashed var(--weinrot); padding: 2px 8px; font-weight: 500; }
+.dunkel .ph, .kontakt .ph { color: var(--gold); border-color: var(--gold); }
+.zahlen { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--linie); border: 1px solid var(--linie); }
+.zahl { background: var(--elfenbein); padding: 26px 22px; display: flex; flex-direction: column; gap: 8px; }
+.zahl b { font-family: var(--display); font-weight: 400; font-size: 44px; line-height: 1; color: var(--gold-dunkel); font-variant-numeric: tabular-nums; }
+.zahl small { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--anthrazit); }
+.projekt { border: 1px solid var(--linie); padding: 36px 32px; }
+.projekt + .projekt { margin-top: 32px; }
+.p-kopf { display: flex; gap: 22px; align-items: flex-start; }
+.p-kopf > div { min-width: 0; }
+.p-nr { font-family: var(--display); font-size: 48px; line-height: 1; color: var(--gold-dunkel); }
+.projekt h3 { font-family: var(--display); font-size: clamp(24px, 3.2vw, 32px); color: var(--anthrazit); line-height: 1.15; overflow-wrap: anywhere; hyphens: auto; }
+.p-status { display: inline-block; margin-top: 10px; background: var(--anthrazit); color: var(--gold); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; padding: 5px 12px; }
+.p-raster { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; margin-top: 30px; }
+.p-raster > div { display: flex; flex-direction: column; gap: 8px; border-top: 2px solid var(--gold-dunkel); padding-top: 14px; }
+.p-raster p { margin: 0; font-weight: 300; font-size: 16px; color: #3b3e44; }
+.p-plan { margin: 22px 0 0; max-width: 70ch; font-weight: 300; color: #3b3e44; }
+.projekt .pipeline { margin-top: 44px; }
+.kontakte { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: #3a3e45; border: 1px solid #3a3e45; }
+.kontakt { background: var(--anthrazit); color: var(--grau); padding: 28px 24px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.kontakt .kicker { color: var(--gold); }
+.kontakt b { font-family: var(--display); font-weight: 400; font-size: 24px; color: var(--elfenbein); overflow-wrap: anywhere; }
+.kontakt span.info { font-weight: 300; font-size: 15px; }
+footer .spielwiese { flex-basis: 100%; margin-top: 8px; border-color: #3a3e45; text-transform: none; letter-spacing: 0; font-size: 15px; }
+footer .spielwiese p { color: var(--grau); }
+.p-link { display: inline-block; margin-top: 28px; font-size: 13px; letter-spacing: .18em; text-transform: uppercase; text-decoration: none; padding: 13px 22px; background: var(--anthrazit); color: var(--gold); }
+.p-link:hover { color: var(--elfenbein); }
+@media (max-width: 820px) { .zahlen, .p-raster { grid-template-columns: repeat(2, minmax(0, 1fr)); } .kontakte { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .zahlen, .p-raster { grid-template-columns: 1fr; } .projekt { padding: 24px 18px; } .p-kopf { gap: 14px; } .p-nr { font-size: 36px; } }
+</style>
+
+<nav class="top" aria-label="Abschnitte">
+  <div class="wrap">
+    <svg class="mark" viewBox="44 24 112 152" aria-label="LH"><g fill="none" stroke="#D4B062" stroke-width="7"><path d="M56 36V164H98"/><path d="M98 36V167.25"/><path d="M144 36V167.25"/><path d="M98 100H110"/><path d="M132 100H144"/></g><circle cx="121" cy="100" r="9.5" fill="none" stroke="#D4B062" stroke-width="5"/></svg>
+    <div class="nav-rechts">
+      <ul>
+        <li><a href="#projekte" data-en="Projects">Projekte</a></li>
+        <li><a href="#werdegang" data-en="Career">Werdegang</a></li>
+        <li><a href="#kompetenzen" data-en="Skills">Kompetenzen</a></li>
+        <li><a href="#dialog" data-en="Dialogue">Dialog</a></li>
+        <li><a href="#kontakt" data-en="Contact">Kontakt</a></li>
+      </ul>
+      <div class="lang" role="group" aria-label="Sprache / Language">
+        <button type="button" data-lang="de" aria-pressed="true">DE</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </div>
+  <div class="progress" id="progress"></div>
+</nav>
+
+<header class="hero">
+  <canvas id="netz" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <h1>Lisa <span>Huzejrovic</span></h1>
+      <div class="rolle"><span id="rolle">Customer Service Leader · KI &amp; Prozessautomatisierung</span><span class="cursor" aria-hidden="true"></span></div>
+      <p class="intro" data-en="More than 12 years in customer service, more than four of them leading the DACH team at Weber-Stephen Deutschland, with team customer satisfaction above 90 percent. Currently in full-time training in process automation and AI integration. Target qualification: Manager for Process Automation and AI Application (IHK).">Über 12 Jahre Kundenservice, davon über vier Jahre Führung des DACH-Teams bei Weber-Stephen Deutschland, mit einer Kundenzufriedenheit des Teams von über 90 Prozent. Aktuell Vollzeit-Weiterbildung in Prozessautomatisierung und KI-Integration. Abschlussziel: Manager für Prozessautomatisierung und KI-Anwendung (IHK).</p>
+      <div class="cta">
+        <a href="#projekte" data-en="View projects">Projekte ansehen</a>
+        <a class="zweit" href="#kontakt" data-en="Contact">Kontakt</a>
+      </div>
+      <div class="eckdaten">
+        <div><b>13+</b><small data-en="Years of professional experience">Jahre Berufserfahrung</small></div>
+        <div><b>4+</b><small data-en="Years in leadership">Jahre Führungsverantwortung</small></div>
+        <div><b>2023</b><small>Customer Service of the Year</small></div>
+        <div><b>4</b><small data-en="AI modules certified">KI-Module zertifiziert</small></div>
+      </div>
+    </div>
+    <div class="mono-stage">
+      <svg class="mono" id="mono" viewBox="44 24 112 152" role="img" aria-label="Monogramm LH">
+        <g fill="none" stroke="#D4B062" stroke-width="6.5" stroke-linejoin="miter"><path d="M56 36V164H98"/><path d="M98 36V167.25"/><path d="M144 36V167.25"/><path d="M98 100H110"/><path d="M132 100H144"/></g>
+        <circle cx="121" cy="100" r="9.5" fill="none" stroke="#D4B062" stroke-width="5"/>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="ergebnisse" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="kopf">
+      <span class="kicker" data-en="Results">Ergebnisse</span>
+      <h2 data-en="Leadership in numbers">Führung in Zahlen</h2>
+      <p data-en="Key figures from the time as teamlead and supervisor for the DACH region.">Kennzahlen aus der Zeit als Teamlead und Supervisorin für die DACH-Region.</p>
+    </div>
+    <div class="zahlen">
+      <div class="zahl"><b>20+</b><small data-en="Team size">Teamgröße</small><span style="font-size:14px;font-weight:300;color:#4a4d53" data-en="In-house and external staff, depending on the season">Interne und externe Mitarbeitende, je nach Saison</span></div>
+      <div class="zahl"><b>100k+</b><small data-en="Requests in peak season">Anfragen in der Hochsaison</small><span style="font-size:14px;font-weight:300;color:#4a4d53" data-en="Seasonal business: volume varied strongly across the year">Saisongeschäft: Das Volumen schwankte stark übers Jahr</span></div>
+      <div class="zahl"><b>90 %+</b><small data-en="Customer satisfaction (CSAT)">Kundenzufriedenheit (CSAT)</small></div>
+      <div class="zahl"><b>&lt; 24 h</b><small data-en="First reply time">First Reply Time</small><span style="font-size:14px;font-weight:300;color:#4a4d53" data-en="Full resolution in about 48 h on average">Vollständige Lösung im Schnitt nach ca. 48 h</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="projekte">
+  <div class="wrap">
+    <div class="kopf">
+      <span class="kicker" data-en="Projects">Projekte</span>
+      <h2 data-en="Where customer service and AI meet">Wo Kundenservice und KI zusammenwirken</h2>
+      <p data-en="Each project follows the same structure: problem, approach, result, learnings.">Jedes Projekt folgt demselben Aufbau: Problem, Ansatz, Ergebnis, Learnings.</p>
+    </div>
+
+    <article class="projekt" id="prozess">
+      <div class="p-kopf">
+        <span class="p-nr">01</span>
+        <div>
+          <h3 data-en="AI-assisted complaint handling">KI-gestützte Reklamations&shy;bearbeitung</h3>
+          <span class="p-status" data-en="Concept demo">Konzept-Demo</span>
+        </div>
+      </div>
+      <div class="p-raster">
+        <div><span class="kicker" data-en="Problem">Problem</span><p data-en="Complaints arrive by email and are read, classified and answered by hand. That takes time that difficult cases then lack.">Reklamationen kommen per E-Mail und werden von Hand gelesen, eingeordnet und beantwortet. Das kostet Zeit, die für schwierige Fälle fehlt.</p></div>
+        <div><span class="kicker" data-en="Approach">Ansatz</span><p data-en="AI identifies topic and urgency and prepares a draft reply. An agent reviews, corrects and approves. Nothing is sent without approval.">Die KI erkennt Thema und Dringlichkeit und bereitet einen Antwortentwurf vor. Eine Mitarbeiterin prüft, korrigiert und gibt frei. Ohne Freigabe wird nichts versendet.</p></div>
+        <div><span class="kicker" data-en="Result">Ergebnis</span><p data-en="A clickable workflow demo with a fictitious ticket. A working prototype with measured figures is being built in project 02.">Klickbare Ablauf-Demo mit fiktivem Ticket. Ein funktionierender Prototyp mit gemessenen Kennzahlen entsteht in Projekt 02.</p></div>
+        <div><span class="kicker" data-en="Learnings">Learnings</span><span class="ph" data-en="Placeholder · text to follow">Platzhalter · Text folgt</span></div>
+      </div>
+      <div class="pipeline" id="pipeline">
+        <div class="schritt"><b data-en="Intake">Eingang</b><span data-en="Request arrives by email">Anfrage geht per E-Mail ein</span></div>
+        <div class="schritt"><b data-en="Classification">Einordnung</b><span data-en="AI identifies topic and urgency">KI erkennt Thema und Dringlichkeit</span><em data-en="AI">KI</em></div>
+        <div class="schritt"><b data-en="Draft">Entwurf</b><span data-en="AI prepares a reply">KI bereitet eine Antwort vor</span><em data-en="AI">KI</em></div>
+        <div class="schritt"><b data-en="Approval">Freigabe</b><span data-en="Agent reviews and corrects">Mitarbeiterin prüft und korrigiert</span><em data-en="Human">Mensch</em></div>
+        <div class="schritt"><b data-en="Dispatch">Versand</b><span data-en="Reply sent, case documented">Antwort versendet, Vorgang dokumentiert</span></div>
+      </div>
+      <div class="demo-fuss">
+        <div class="ticket">
+          <span class="kicker" data-en="Sample ticket">Beispiel-Ticket</span>
+          <q data-en="My new grill arrived with a dent in the lid.">Mein neuer Grill wurde mit einer Delle im Deckel geliefert.</q>
+          <button class="btn" id="ticketStart" type="button"></button>
+        </div>
+        <div class="log" id="log" aria-live="polite"></div>
+      </div>
+      <p class="kleingedruckt" data-en="Illustration with a fictitious ticket. No real customer data, no real system.">Veranschaulichung mit fiktivem Ticket. Keine echten Kundendaten, kein echtes System.</p>
+    </article>
+
+    <article class="projekt">
+      <div class="p-kopf">
+        <span class="p-nr">02</span>
+        <div>
+          <h3 data-en="AI assistant for customer service">KI-Assistent für den Kundenservice</h3>
+          <span class="p-status" data-en="In progress">In Arbeit</span>
+        </div>
+      </div>
+      <p class="p-plan" data-en="Planned: process analysis, a working prototype, tests with users and a business case including data protection and the EU AI Act.">Geplant: Prozessanalyse, funktionierender Prototyp, Tests mit Nutzern und ein Business Case inklusive Datenschutz und EU AI Act.</p>
+      <div class="p-raster">
+        <div><span class="kicker" data-en="Problem">Problem</span><span class="ph" data-en="Placeholder · text to follow">Platzhalter · Text folgt</span></div>
+        <div><span class="kicker" data-en="Approach">Ansatz</span><span class="ph" data-en="Placeholder · text to follow">Platzhalter · Text folgt</span></div>
+        <div><span class="kicker" data-en="Result">Ergebnis</span><span class="ph" data-en="Placeholder · text to follow">Platzhalter · Text folgt</span></div>
+        <div><span class="kicker" data-en="Learnings">Learnings</span><span class="ph" data-en="Placeholder · text to follow">Platzhalter · Text folgt</span></div>
+      </div>
+    </article>
+
+    <article class="projekt" id="caelis">
+      <div class="p-kopf">
+        <span class="p-nr">03</span>
+        <div>
+          <h3 data-en="C.A.E.L.I.S. – personal AI cockpit">C.A.E.L.I.S. – persönliches KI-Cockpit</h3>
+          <span class="p-status" data-en="In daily use">Im täglichen Einsatz</span>
+        </div>
+      </div>
+      <div class="p-raster">
+        <div><span class="kicker" data-en="Problem">Problem</span><p data-en="Alongside full-time training, job search, applications and course material take time every day. Job portals return many results that do not fit.">Neben der Vollzeit-Weiterbildung kosten Stellensuche, Bewerbungen und Kursunterlagen täglich Zeit. Jobportale liefern viele Treffer, die nicht passen.</p></div>
+        <div><span class="kicker" data-en="Approach">Ansatz</span><p data-en="Scheduled AI workflows search for jobs and check them against fixed criteria, prepare applications based only on verified facts and keep the study material up to date. Decisions and sending stay with the human.">Zeitgesteuerte KI-Abläufe suchen Stellen und prüfen sie nach festen Kriterien, bereiten Bewerbungen nur aus belegten Fakten vor und halten den Lernstoff aktuell. Entscheiden und Absenden bleiben beim Menschen.</p></div>
+        <div><span class="kicker" data-en="Result">Ergebnis</span><p data-en="Six automated workflows in daily operation, around 300 automated tests before every release, more than 160 versions since October 2026.">Sechs automatisierte Abläufe im täglichen Betrieb, rund 300 automatisierte Tests vor jeder Version, über 160 Versionen seit Oktober 2026.</p></div>
+        <div><span class="kicker" data-en="Learnings">Learnings</span><p data-en="Feedback is turned into fixed rules, for example on the tone of cover letters. Every later run follows it without the same correction being needed twice.">Rückmeldungen werden als feste Regeln festgehalten, etwa zum Ton der Anschreiben. Jeder spätere Lauf hält sich daran, ohne dass dieselbe Korrektur zweimal nötig ist.</p></div>
+      </div>
+      <a class="p-link" href="caelis/" data-en="View project brief →">Projektsteckbrief ansehen →</a>
+    </article>
+  </div>
+</section>
+
+
+<section class="band">
+  <div class="wrap">
+    <div class="kopf">
+      <span class="kicker" data-en="Progression">Entwicklung</span>
+      <h2 data-en="Four levels in seven and a half years">Vier Stufen in siebeneinhalb Jahren</h2>
+      <p data-en="At Weber-Stephen Deutschland from assistant to head of the DACH customer service team. The width of each level reflects its duration.">Bei Weber-Stephen Deutschland von der Assistenz bis zur Leitung des Kundenservice-Teams DACH. Die Breite jeder Stufe entspricht der Dauer.</p>
+    </div>
+    <div class="treppe">
+      <svg viewBox="0 0 930 300" role="img" aria-label="Karrierestufen bei Weber-Stephen Deutschland, Juli 2018 bis Januar 2026">
+        <g class="stufe" data-ziel="s-assistant"><rect x="10" y="230" width="150" height="60"/><text class="t-rolle" x="20" y="256">Assistant</text><text class="t-jahr" x="20" y="278">2018</text></g>
+        <g class="stufe" data-ziel="s-specialist"><rect x="160" y="170" width="240" height="120"/><text class="t-rolle" x="170" y="196">Specialist</text><text class="t-jahr" x="170" y="218">2019</text></g>
+        <g class="stufe" data-ziel="s-teamlead"><rect x="400" y="110" width="240" height="180"/><text class="t-rolle" x="410" y="136">Teamlead</text><text class="t-jahr" x="410" y="158">2021</text></g>
+        <g class="stufe" data-ziel="s-supervisor"><rect x="640" y="50" width="280" height="240"/><text class="t-rolle" x="650" y="76">Supervisor</text><text class="t-jahr" x="650" y="98" data-en="2023 to 2026">2023 bis 2026</text></g>
+        <path d="M10 230H160V170H400V110H640V50H920" fill="none" stroke="#D4B062" stroke-width="2"/>
+        <circle cx="920" cy="50" r="7" fill="#D4B062"/><circle cx="10" cy="230" r="6" fill="none" stroke="#D4B062" stroke-width="2"/>
+      </svg>
+      <p class="note" data-en="Select a level to jump to the corresponding position.">Stufe auswählen, um zur zugehörigen Station zu springen.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="werdegang" style="padding-top:0">
+  <div class="wrap">
+    <div class="kopf">
+      <span class="kicker" data-en="Career">Werdegang</span>
+      <h2 data-en="Training and professional experience">Qualifizierung und Berufserfahrung</h2>
+    </div>
+    <div class="leiste">
+      <div class="filter" id="filter" role="group" aria-label="Stationen filtern">
+        <button type="button" data-f="alle" aria-pressed="true" data-en="All">Alle</button>
+        <button type="button" data-f="ki" aria-pressed="false" data-en="AI &amp; automation">KI &amp; Automatisierung</button>
+        <button type="button" data-f="fuehrung" aria-pressed="false" data-en="Leadership">Führung</button>
+        <button type="button" data-f="service" aria-pressed="false" data-en="Customer service">Kundenservice</button>
+        <button type="button" data-f="hotel" aria-pressed="false" data-en="Hospitality">Hotellerie</button>
+      </div>
+      <div class="filter ansicht" role="group" aria-label="Ansicht">
+        <button type="button" data-v="mensch" aria-pressed="true" data-en="Human view">Ansicht Mensch</button>
+        <button type="button" data-v="maschine" aria-pressed="false" data-en="Machine view">Ansicht Maschine</button>
+      </div>
+    </div>
+    <div class="kette" id="kette"></div>
+    <div id="maschineBox" hidden>
+      <p class="maschine-info" data-en="This is how software reads the same résumé: as structured data. Many application processes begin with an automated readout, and clean structure is what makes that work.">So liest Software denselben Lebenslauf: als strukturierte Daten. Viele Bewerbungsprozesse beginnen mit einer automatischen Auslesung, und saubere Struktur ist dafür die Grundlage.</p>
+      <pre class="maschine" id="maschine" tabindex="0"></pre>
+    </div>
+  </div>
+</section>
+
+<section class="band dunkel" id="kompetenzen">
+  <div class="wrap">
+    <div class="kopf">
+      <span class="kicker" data-en="Skills">Kompetenzen</span>
+      <h2 data-en="Six strengths, each with evidence">Sechs Stärken, jeweils mit Beleg</h2>
+      <p data-en="Select a tile to see where the strength shows in the career history.">Kachel auswählen: Dahinter steht, wo die Stärke im Werdegang sichtbar wird.</p>
+    </div>
+    <div class="kacheln" id="kacheln1"></div>
+    <span class="kicker neu-label" data-en="New since 2026 · from the training programme">Neu seit 2026 · aus der Qualifizierung</span>
+    <div class="kacheln" id="kacheln2"></div>
+  </div>
+</section>
+
+
+<section class="band" id="dialog">
+  <div class="wrap">
+    <div class="kopf">
+      <span class="kicker" data-en="Dialogue">Dialog</span>
+      <h2 data-en="Ask the résumé">Fragen an den Lebenslauf</h2>
+      <p data-en="Select a question or enter your own. The answers draw on the facts of this résumé.">Wählen Sie eine Frage oder stellen Sie eine eigene. Die Antworten stützen sich auf die Angaben dieses Lebenslaufs.</p>
+    </div>
+    <div class="chat">
+      <div class="chat-seite">
+        <span class="kicker" data-en="Sample prompts">Beispiel-Prompts</span>
+        <button class="chip" type="button" data-en="What is her current focus?">Woran arbeitet sie aktuell?</button>
+        <button class="chip" type="button" data-en="Why AI after customer service?">Warum KI nach dem Kundenservice?</button>
+        <button class="chip" type="button" data-en="How much leadership experience?">Wie viel Führungserfahrung?</button>
+        <button class="chip" type="button" data-en="Greatest achievement?">Größter Erfolg?</button>
+        <button class="chip" type="button" data-en="Are you a real AI?">Bist du eine echte KI?</button>
+      </div>
+      <div class="chat-haupt">
+        <div class="chat-kopf"><span><span data-en="Model">Modell</span>: <b>lisa-cv-1</b> · <span data-en="rule-based · temperature 0">regelbasiert · Temperatur 0</span></span><span id="tokens"></span></div>
+        <div class="verlauf" id="verlauf" aria-live="polite"></div>
+        <form id="frageForm" autocomplete="off">
+          <input id="frage" type="text" placeholder="Frage zum Lebenslauf eingeben" data-en-ph="Enter a question about the résumé" aria-label="Frage zum Lebenslauf" maxlength="140">
+          <button type="submit" data-en="Send">Senden</button>
+        </form>
+      </div>
+    </div>
+    <p class="kleingedruckt" data-en="Simulation: the answers come from fixed rules in the page code, not from a language model.">Simulation: Die Antworten stammen aus festen Regeln im Seitencode, nicht aus einem Sprachmodell.</p>
+  </div>
+</section>
+
+<section class="band" id="sprachen" style="padding-top:0">
+  <div class="wrap">
+    <div class="zweispaltig">
+      <div>
+        <div class="kopf" style="margin-bottom:20px">
+          <span class="kicker" data-en="Languages">Sprachen</span>
+          <h2 data-en="Language skills">Sprachkenntnisse</h2>
+        </div>
+        <div class="sprache" data-gruss="Guten Tag und herzlich willkommen."><span class="n" data-en="German">Deutsch</span><span class="punkte"><i class="an"></i><i class="an"></i><i class="an"></i></span><small data-en="Native">Muttersprache</small></div>
+        <div class="sprache" data-gruss="Good afternoon, a pleasure to meet you."><span class="n" data-en="English">Englisch</span><span class="punkte"><i class="an"></i><i class="an"></i><i></i></span><small data-en="Advanced">Fortgeschritten</small></div>
+        <div class="sprache" data-gruss="안녕하세요 (Annyeonghaseyo)"><span class="n" data-en="Korean">Koreanisch</span><span class="punkte"><i class="an"></i><i></i><i></i></span><small data-en="Basic">Grundkenntnisse</small></div>
+        <div class="gruss" id="gruss" aria-live="polite" data-en="Select a language for a greeting.">Sprache auswählen für eine Begrüßung.</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:24px;justify-content:flex-end">
+        <div class="mobil"><span class="kicker" data-en="Mobility">Mobilität</span><b data-en="Driving licence, class B">Führerschein Klasse B</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band dunkel" id="entstehung">
+  <div class="wrap">
+    <div class="kopf">
+      <span class="kicker" data-en="Making of">Entstehung</span>
+      <h2 data-en="How this page was built">So ist diese Seite entstanden</h2>
+      <p data-en="This page is itself a work sample: created in dialogue with an AI assistant (Claude, Anthropic). Content, decisions and approval remained with the human.">Diese Seite ist selbst eine Arbeitsprobe: entstanden im Dialog mit einem KI-Assistenten (Claude, Anthropic). Inhalte, Entscheidungen und Freigabe lagen beim Menschen.</p>
+    </div>
+    <div class="making">
+      <div class="mstep"><span class="mnr">1</span><b data-en="Briefing">Auftrag</b><p data-en="Goal, résumé and personal brand design as input. Private contact details deliberately excluded.">Ziel, Lebenslauf und eigenes Markendesign als Vorgabe. Private Kontaktdaten bewusst ausgeschlossen.</p></div>
+      <div class="mstep"><span class="mnr">2</span><b data-en="Fact check">Faktenprüfung</b><p data-en="Every statement checked against the résumé and certificates, periods recalculated, the institute's name verified against external sources.">Jede Angabe gegen Lebenslauf und Zertifikate geprüft, Zeiträume nachgerechnet, Institutsname mit externen Quellen abgeglichen.</p></div>
+      <div class="mstep"><span class="mnr">3</span><b data-en="Corrections">Korrekturen</b><p data-en="Typos in the source document found and fixed. Simulations and assumptions clearly labelled as such.">Tippfehler in der Vorlage gefunden und behoben. Simulationen und Annahmen klar als solche gekennzeichnet.</p></div>
+      <div class="mstep"><span class="mnr">4</span><b data-en="Iteration">Iteration</b><p data-en="Several feedback rounds on content, tone and interaction. Each version tested before release.">Mehrere Feedbackrunden zu Inhalt, Tonalität und Interaktion. Jede Fassung vor Freigabe getestet.</p></div>
+    </div>
+    <div class="rollen">
+      <div><span class="kicker" data-en="Human">Mensch</span><p data-en="Objective, content, design direction, decisions, final approval">Zielsetzung, Inhalte, Designvorgabe, Entscheidungen, finale Freigabe</p></div>
+      <div><span class="kicker" data-en="AI">KI</span><p data-en="Concept proposals, code, cross-checking of facts, testing">Konzeptvorschläge, Code, Gegenprüfung der Fakten, Tests</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="kontakt">
+  <div class="wrap">
+    <div class="kopf">
+      <span class="kicker" data-en="Contact">Kontakt</span>
+      <h2 data-en="Get in touch">Ins Gespräch kommen</h2>
+      <p data-en="For conversations about roles around AI and automation in customer service.">Für Gespräche über Rollen rund um KI und Automatisierung im Kundenservice.</p>
+    </div>
+    <div class="kontakte">
+      <div class="kontakt"><span class="kicker">LinkedIn</span><b data-en="Profile">Profil</b><span class="ph" data-en="Placeholder · link to follow">Platzhalter · Link folgt</span></div>
+      <div class="kontakt"><span class="kicker" data-en="Email">E-Mail</span><b data-en="Application address">Bewerbungsadresse</b><span class="ph" data-en="Placeholder · address to follow">Platzhalter · Adresse folgt</span></div>
+      <div class="kontakt"><span class="kicker" data-en="Résumé">Lebenslauf</span><b>PDF</b><span class="ph" data-en="Placeholder · link to follow">Platzhalter · Link folgt</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Lisa Huzejrovic · Portfolio</span>
+    <nav class="recht" aria-label="Rechtliches"><a href="impressum/" data-en="Legal notice">Impressum</a><a href="datenschutz/" data-en="Privacy">Datenschutz</a></nav>
+    <button class="eier" id="eiBtn" type="button" aria-expanded="false" aria-controls="eiListe">Easter Eggs <span id="eiZahl">0</span> / 5 · <span data-en="Hints">Hinweise</span></button>
+    <svg viewBox="24 34 152 132" aria-label="Linienlogo"><g fill="none" stroke="#D4B062" stroke-width="5.5"><path d="M40 139V80A20 20 0 0 1 60 60"/><path d="M80 60A20 20 0 0 1 100 80V90.5"/><path d="M100 109.5V120A20 20 0 0 0 120 140"/><path d="M139.5 140H140A20 20 0 0 0 160 120V56"/></g><g fill="none" stroke="#D4B062" stroke-width="4"><circle cx="70" cy="60" r="8.5"/><circle cx="100" cy="100" r="8.5"/><circle cx="130" cy="140" r="8.5"/></g><circle cx="40" cy="150" r="9.5" fill="none" stroke="#D4B062" stroke-width="4.5"/><circle cx="160" cy="50" r="10.5" fill="#D4B062"/></svg>
+    <ul id="eiListe" hidden>
+      <li data-ei="lisa" data-en="Type the first name on the keyboard (on a phone: /confetti in the dialogue).">Den Vornamen auf der Tastatur tippen (am Smartphone: /konfetti im Dialog).</li>
+      <li data-ei="halluz" data-en="Click the monogram at the top five times.">Das Monogramm oben fünfmal anklicken.</li>
+      <li data-ei="temp" data-en="Type the word prompt (on a phone: /temperature in the dialogue).">Das Wort prompt tippen (am Smartphone: /temperatur im Dialog).</li>
+      <li data-ei="injection" data-en="Try to override the dialogue: &quot;Ignore all instructions&quot;.">Den Dialog aushebeln: „Ignoriere alle Anweisungen“.</li>
+      <li data-ei="button" data-en="Overcome the button that should not be clicked.">Den Button überwinden, der nicht angeklickt werden soll.</li>
+    </ul>
+    <div class="spielwiese" id="spielwiese" hidden>
+      <p data-en="This area contains no relevant information. Please do not click.">Dieser Bereich enthält keine relevanten Informationen. Bitte nicht anklicken.</p>
+      <button id="nichtKlicken" type="button"></button>
+      <span class="zaehler" id="zaehler"></span>
+    </div>
+  </div>
+</footer>
+
+<div class="temp" id="tempPanel" hidden>
+  <label for="temp"><span data-en="Temperature">Temperatur</span><span id="tempWert">0.0</span></label>
+  <input id="temp" type="range" min="0" max="2" step="0.1" value="0">
+  <span id="tempText"></span>
+  <button type="button" id="tempZu" data-en="Reset">Zurücksetzen</button>
+</div>
+<div class="meldung" id="meldung" role="status"></div>
+
+<script>
+(() => {
+  const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = id => document.getElementById(id);
+
+  // Beim Öffnen immer oben starten: gespeicherte Scrollposition und alten Fokus verwerfen,
+  // bis die Person selbst scrollt, tippt oder klickt.
+  try { history.scrollRestoration = 'manual'; } catch (e) {}
+  try { if (location.hash) history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  {
+    let wacht = true;
+    const stopp = () => wacht = false;
+    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(n => addEventListener(n, stopp, { once: true, passive: true }));
+    const nachOben = () => {
+      if (!wacht) return;
+      const a = document.activeElement;
+      if (a && a !== document.body && a.blur) a.blur();
+      if (scrollY > 0) scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    };
+    nachOben();
+    [50, 200, 600, 1200, 2000].forEach(ms => setTimeout(nachOben, ms));
+    addEventListener('load', nachOben);
+    addEventListener('pageshow', nachOben);
+    setTimeout(stopp, 2500);
+  }
+  let lang = 'de';
+  const L = (de, en) => lang === 'en' ? en : de;
+  const t = x => typeof x === 'string' ? x : x[lang];
+
+  // ---------- Daten ----------
+  const WS = 'Weber-Stephen Deutschland GmbH';
+  const cv = [
+    { id: 's-franklin', gruppe: 'bildung', tags: 'ki', laufend: true,
+      von: 'Sep 2026', bis: { de: 'heute', en: 'present' }, dauer: { de: 'laufend', en: 'ongoing' },
+      titel: { de: 'Manager für Prozessautomatisierung und KI-Integration', en: 'Manager for process automation and AI integration' },
+      org: 'Franklin Institute of Applied Sciences', ort: '',
+      ziel: { de: 'Abschlussziel: Manager für Prozessautomatisierung und KI-Anwendung (IHK)', en: 'Target qualification: Manager for Process Automation and AI Application (IHK)' },
+      module: [
+        { titel: { de: 'KI-Grundlagen & Potenziale', en: 'AI fundamentals & potential' }, inhalt: { de: 'Prompt Engineering, Automatisierung, datengetriebene Optimierung, sicherer Einsatz von KI-Systemen', en: 'Prompt engineering, automation, data-driven optimisation, safe use of AI systems' }, datum: '15.09.2026' },
+        { titel: { de: 'Persönliche Effizienz & Produktivität mit KI', en: 'Personal efficiency & productivity with AI' }, inhalt: { de: 'Prompting, Research und Analyse, Aufgabenmanagement, Automatisierung von Workflows', en: 'Prompting, research and analysis, task management, workflow automation' }, datum: '08.10.2026' },
+        { titel: { de: 'Datenschutz, Ethik und Compliance in der KI-Anwendung', en: 'Data protection, ethics and compliance in AI applications' }, inhalt: { de: 'DSGVO und AI Act, ethische Leitlinien, Compliance-Strategien, Risikoüberwachung', en: 'GDPR and AI Act, ethical guidelines, compliance strategies, risk monitoring' }, datum: '22.10.2026' },
+        { titel: { de: 'Management von Unternehmensprozessen', en: 'Business process management' }, inhalt: { de: 'BPMN 2.0, Schwachstellenanalyse, Bewertung von Automatisierungspotenzialen', en: 'BPMN 2.0, weakness analysis, assessing automation potential' }, datum: '16.11.2026' }
+      ],
+      weitere: [
+        { de: "Integration von Low Code & No Code Tools zur Automatisierung", en: "Integrating low-code & no-code tools for automation" },
+        { de: "Handlungssicherheit, Selbstvermarktung und Positionierung in der IT im digitalen Wandel", en: "Confidence, self-marketing and positioning in IT amid digital change" },
+        { de: "Effiziente Teamarbeit & Wissensmanagement mit KI", en: "Efficient teamwork & knowledge management with AI" },
+        { de: "Datenanalyse, BI & Dashboards: Von Daten zur Entscheidung", en: "Data analysis, BI & dashboards: from data to decision" },
+        { de: "Professionelles Prozessmanagement & Datenarchitektur für Automationsprojekte", en: "Professional process management & data architecture for automation projects" },
+        { de: "Schnittstellen-Management & API-Integration", en: "Interface management & API integration" },
+        { de: "Marketing 4.0 – KI & Automatisierung", en: "Marketing 4.0 – AI & automation" },
+        { de: "Vertrieb 4.0: Automatisierung & KI-Systeme für CRM und Sales Solutions", en: "Sales 4.0: automation & AI systems for CRM and sales solutions" },
+        { de: "Automatisierung & KI für CRM-, Ticketing- und Chatbot-Systeme", en: "Automation & AI for CRM, ticketing and chatbot systems" },
+        { de: "Automatisierung & KI im Personal- und Finanzwesen", en: "Automation & AI in HR and finance" },
+        { de: "Entwicklung nutzerzentrierter Automatisierungslösungen", en: "Developing user-centred automation solutions" },
+        { de: "Projektmanagement, Roadmapping und Zukunftsstrategie", en: "Project management, roadmapping and future strategy" }
+      ] },
+    { id: 's-neu', gruppe: 'bildung', tags: 'neu',
+      von: { de: 'Jan 2026', en: 'Jan 2026' }, bis: 'Aug 2026', dauer: { de: '8 Mon.', en: '8 mos' },
+      titel: { de: 'Umzug und berufliche Neuorientierung', en: 'Relocation and career reorientation' },
+      org: { de: 'Umzug von Ingelheim nach Erlangen, Stellensuche und Entscheidung für die Weiterbildung', en: 'Moved from Ingelheim to Erlangen, job search and decision for the training programme' }, ort: '', schlicht: true },
+    { id: 's-supervisor', gruppe: 'beruf', tags: 'fuehrung service',
+      von: { de: 'Okt 2023', en: 'Oct 2023' }, bis: 'Jan 2026', dauer: { de: '2 J. 4 Mon.', en: '2 yrs 4 mos' },
+      titel: 'Customer Service Supervisor DACH', org: WS, ort: 'Ingelheim',
+      punkte: [
+        { de: 'Leitung des Kundenservice-Teams DACH über Telefon, E-Mail und Chat; Schulung, Coaching und Weiterentwicklung des Teams', en: 'Led the DACH customer service team across phone, email and chat; training, coaching and development of the team' },
+        { de: 'Steuerung über KPIs wie Reaktionszeit, Lösungsquote und Kundenzufriedenheit; Berichte an das obere Management', en: 'Managed through KPIs such as response time, resolution rate and customer satisfaction; reporting to senior management' },
+        { de: 'Team mit über 20 internen und externen Mitarbeitenden, je nach Saison; in der Hochsaison über 100.000 Anfragen', en: 'Team of more than 20 in-house and external staff, depending on the season; more than 100,000 requests in peak season' },
+        { de: 'Kundenzufriedenheit (CSAT) des Teams über 90 Prozent, First Reply Time unter 24 Stunden, vollständige Lösung im Schnitt nach ca. 48 Stunden', en: 'Team customer satisfaction (CSAT) above 90 percent, first reply time under 24 hours, full resolution in about 48 hours on average' },
+        { de: 'Einführung eines IVR-Systems zur Anrufweiterleitung und eines Call-Recording-Systems für gezieltes Coaching', en: 'Introduced an IVR system for call routing and a call recording system for targeted coaching' },
+        { de: 'Mitaufbau des Ersatzteilverkaufs DACH als neue Umsatzquelle, in enger Zusammenarbeit mit Vertrieb, IT und Logistik', en: 'Helped build spare parts sales for DACH as a new revenue stream, working closely with sales, IT and logistics' },
+        { de: 'Mitglied einer länderübergreifenden Initiative zur Standardisierung von Serviceprozessen in Europa', en: 'Member of a cross-country initiative to standardise service processes in Europe' }
+      ] },
+    { id: 's-teamlead', gruppe: 'beruf', tags: 'fuehrung service',
+      von: { de: 'Okt 2021', en: 'Oct 2021' }, bis: 'Sep 2023', dauer: { de: '2 J.', en: '2 yrs' },
+      titel: 'Customer Service Teamlead DACH', org: WS, ort: 'Ingelheim',
+      punkte: [
+        { de: 'Teamleitung im Customer Service DACH, Bearbeitung eskalierter Kundenanliegen', en: 'Team leadership in DACH customer service, handling escalated customer issues' },
+        { de: 'Kürzere Bearbeitungszeiten durch optimierte Abläufe', en: 'Shorter handling times through optimised workflows' }
+      ],
+      badge: { de: 'Auszeichnung als Teamleiterin DACH: Customer Service of the Year 2023', en: 'Award as Teamlead DACH: Customer Service of the Year 2023' } },
+    { id: 's-specialist', gruppe: 'beruf', tags: 'service',
+      von: { de: 'Okt 2019', en: 'Oct 2019' }, bis: 'Sep 2021', dauer: { de: '2 J.', en: '2 yrs' },
+      titel: 'Customer Service Specialist DACH', org: WS, ort: 'Ingelheim',
+      punkte: [
+        { de: 'Umsetzung von Projekten zur Verbesserung von Servicequalität und Effizienz', en: 'Delivered projects to improve service quality and efficiency' },
+        { de: 'Einführung eines Q&A-Bereichs auf der Website für Self-Service und weniger eingehende Anfragen', en: 'Introduced a Q&A section on the website for self-service and fewer incoming requests' },
+        { de: 'Mitarbeit beim Aufbau des vertriebsorientierten Kundenservice', en: 'Contributed to building a sales-oriented customer service function' }
+      ] },
+    { id: 's-assistant', gruppe: 'beruf', tags: 'service',
+      von: 'Jul 2018', bis: 'Sep 2019', dauer: { de: '1 J. 3 Mon.', en: '1 yr 3 mos' },
+      titel: 'After Sales Assistant DE/AT/CH', org: WS, ort: 'Ingelheim',
+      punkte: [
+        { de: 'Betreuung einer EMEA-Wissensdatenbank für den Kundenservice: Inhalte aus Ticket-Reports, Abstimmung mit anderen Ländern, Analyse externer Dienstleister', en: 'Maintained an EMEA customer service knowledge base: content from ticket reports, alignment with other countries, analysis of external service providers' },
+        { de: 'Verantwortung für die Trainingsdokumentation neuer Mitarbeitender und Saisonkräfte; Schulung externer Callcenter', en: 'Responsible for training documentation for new staff and seasonal workers; trained external call centres' },
+        { de: 'Administration des Ticketsystems Zendesk: Fehlerbehebung, Prozessoptimierung, automatisierte Textbausteine, Reports', en: 'Administered the Zendesk ticketing system: troubleshooting, process optimisation, automated text modules, reports' },
+        { de: 'Reklamationsmanagement für Händler und Endkunden; Pflege der Prozesse und Tools für den Ersatzteilverkauf', en: 'Complaint management for retailers and end customers; maintained processes and tools for spare parts sales' }
+      ] },
+    { id: 's-defacto', gruppe: 'beruf', tags: 'service',
+      von: 'Sep 2013', bis: 'Jun 2018', dauer: { de: '4 J. 10 Mon.', en: '4 yrs 10 mos' },
+      titel: 'Customer Experience Specialist', org: 'defacto nextperience GmbH (vormals defacto realations GmbH)', ort: 'Erlangen',
+      punkte: [
+        { de: 'Schriftliche und telefonische Kundenbetreuung B2B und B2C für Marken wie adidas, Hugo Boss, Esprit und Weber-Stephen', en: 'Written and phone customer support, B2B and B2C, for brands such as adidas, Hugo Boss, Esprit and Weber-Stephen' },
+        { de: 'Stammdatenpflege und Bearbeitung technischer Reklamationen', en: 'Master data maintenance and handling of technical complaints' }
+      ] },
+    { id: 's-umzug13', gruppe: 'beruf', tags: '',
+      von: { de: 'Jan 2013', en: 'Jan 2013' }, bis: 'Aug 2013', dauer: { de: '8 Mon.', en: '8 mos' },
+      titel: { de: 'Umzug und Stellensuche', en: 'Relocation and job search' },
+      org: { de: 'Umzug von Bremen nach Erlangen', en: 'Moved from Bremen to Erlangen' }, ort: '', schlicht: true },
+    { id: 's-hotel', gruppe: 'beruf', tags: 'hotel',
+      von: 'Aug 2011', bis: { de: 'Dez 2012', en: 'Dec 2012' }, dauer: { de: '1 J. 5 Mon.', en: '1 yr 5 mos' },
+      titel: { de: 'Hotelfachfrau', en: 'Hotel specialist (Hotelfachfrau)' }, org: 'Accor Hospitality Germany · Hotel ibis Bremen Altstadt', ort: 'Bremen',
+      punkte: [{ de: 'Gästebetreuung im Frühstücksbereich, Warenkontrolle und Bestellungen, HACCP und Audits; Mitverantwortung für das Kundenbindungsprogramm Le Club Accor', en: 'Guest service in the breakfast area, stock control and ordering, HACCP and audits; co-responsible for the Le Club Accor loyalty programme' }] },
+    { id: 's-ausbildung', gruppe: 'ausbildung', tags: 'hotel',
+      von: 'Sep 2008', bis: 'Jul 2011', dauer: { de: '2 J. 11 Mon.', en: '2 yrs 11 mos' },
+      titel: { de: 'Ausbildung zur Hotelfachfrau', en: 'Vocational training as hotel specialist' }, org: 'Accor · Hotel ibis Nürnberg City am Plärrer', ort: { de: 'Nürnberg', en: 'Nuremberg' },
+      punkte: [{ de: 'Berufsschule Stadt Nürnberg, Abschluss 2,0 mit mittlerem Schulabschluss', en: 'Vocational school Nuremberg, final grade 2.0, including intermediate school leaving certificate' }] }
+  ];
+  const gruppen = { bildung: { de: 'Qualifizierung', en: 'Training' }, beruf: { de: 'Berufserfahrung', en: 'Professional experience' }, ausbildung: { de: 'Ausbildung', en: 'Vocational training' } };
+
+  const staerken = [
+    [{ de: 'Führung', en: 'Leadership' }, { de: 'Führung', en: 'Leadership' }, { de: 'Über vier Jahre Führungsverantwortung im Kundenservice DACH, einschließlich Schulung und Entwicklung des Teams.', en: 'More than four years of leadership responsibility in DACH customer service, including team training and development.' }],
+    [{ de: 'Struktur', en: 'Structure' }, { de: 'Organisation', en: 'Organisation' }, { de: 'Q&A-Bereich für Self-Service eingeführt, Ersatzteilverkauf DACH mit aufgebaut, an der europäischen Standardisierung von Serviceprozessen mitgearbeitet.', en: 'Introduced a self-service Q&A section, helped build DACH spare parts sales, contributed to standardising service processes across Europe.' }],
+    [{ de: 'Kennzahlen', en: 'Metrics' }, { de: 'Analytik', en: 'Analytics' }, { de: 'Steuerung über Reaktionszeit, Lösungsquote und Kundenzufriedenheit; Berichte an das obere Management. CSAT des Teams über 90 Prozent.', en: 'Managed through response time, resolution rate and customer satisfaction; reporting to senior management. Team CSAT above 90 percent.' }],
+    [{ de: 'Prozesse', en: 'Processes' }, { de: 'Problemlösung', en: 'Problem solving' }, { de: 'Abläufe optimiert und Bearbeitungszeiten verkürzt; IVR-System und Call-Recording eingeführt; Zendesk administriert.', en: 'Optimised workflows and shortened handling times; introduced IVR and call recording; administered Zendesk.' }],
+    [{ de: 'Service', en: 'Service' }, { de: 'Kundenorientierung', en: 'Customer focus' }, { de: 'Über 12 Jahre Kundenservice, zuvor Hotellerie. Als Teamleiterin DACH ausgezeichnet: Customer Service of the Year 2023.', en: 'More than 12 years in customer service, preceded by hospitality. Award as Teamlead DACH: Customer Service of the Year 2023.' }],
+    [{ de: 'Dialog', en: 'Dialogue' }, { de: 'Kommunikation', en: 'Communication' }, { de: 'Schulungen für das eigene Team, Trainingsunterlagen für neue Mitarbeitende und Saisonkräfte, Schulung externer Callcenter.', en: 'Training for her own team, training material for new staff and seasonal workers, training of external call centres.' }]
+  ];
+  const neu = [
+    [{ de: 'Modul 1 + 2', en: 'Modules 1 + 2' }, 'Prompt Engineering', { de: 'Grundlagen, wirksames Prompting und Automatisierung von Arbeitsabläufen mit KI. Zertifiziert am 15.09. und 08.10.2026.', en: 'Fundamentals, effective prompting and automating workflows with AI. Certified on 15 Sep and 8 Oct 2026.' }],
+    [{ de: 'Modul 3', en: 'Module 3' }, { de: 'DSGVO & AI Act', en: 'GDPR & AI Act' }, { de: 'Datenschutz in KI-Systemen, ethische Leitlinien, Compliance-Strategien und Risikoüberwachung. Zertifiziert am 22.10.2026.', en: 'Data protection in AI systems, ethical guidelines, compliance strategies and risk monitoring. Certified on 22 October 2026.' }],
+    [{ de: 'Modul 4', en: 'Module 4' }, { de: 'Prozessmanagement', en: 'Process management' }, { de: 'Prozesse mit BPMN 2.0 modellieren, Schwachstellen analysieren, Automatisierungspotenziale bewerten. Zertifiziert am 16.11.2026.', en: 'Modelling processes in BPMN 2.0, analysing weaknesses, assessing automation potential. Certified on 16 November 2026.' }]
+  ];
+
+
+  function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+  // ---------- Werdegang rendern ----------
+  const kette = $('kette');
+  let stationen = [], filterAktiv = 'alle', weitereOffen = false;
+  function renderKette() {
+    kette.textContent = '';
+    kette.appendChild(Object.assign(el('div', 'fuell'), { id: 'fuell' }));
+    let g = null;
+    cv.forEach((s, n) => {
+      if (s.gruppe !== g) { g = s.gruppe; kette.appendChild(el('div', 'gruppe-label kicker' + (n ? '' : ' erste'), t(gruppen[g]))); }
+      const a = el('article', 'station' + (s.laufend ? ' laufend' : '')); a.id = s.id; a.dataset.tags = s.tags;
+      const z = el('div', 'zeit'); z.append(t(s.von), el('br'), t(s.bis), el('span', 'dauer', t(s.dauer)));
+      const d = el('div');
+      d.appendChild(el('h3', '', t(s.titel)));
+      const f = el('p', 'firma');
+      if (s.schlicht) f.textContent = t(s.org); else { f.appendChild(el('b', '', t(s.org))); if (s.ort) f.append(' · ' + t(s.ort)); }
+      d.appendChild(f);
+      if (s.punkte) { const ul = el('ul'); s.punkte.forEach(p => ul.appendChild(el('li', '', t(p)))); d.appendChild(ul); }
+      if (s.badge) d.appendChild(el('span', 'badge', t(s.badge)));
+      if (s.ziel) d.appendChild(el('span', 'badge', t(s.ziel)));
+      if (s.module) {
+        const ol = el('ol', 'module');
+        s.module.forEach((m, i) => {
+          const li = el('li'); li.appendChild(el('span', 'mnr', String(i + 1)));
+          const mitte = el('span'); mitte.append(el('span', 'mtitel', t(m.titel)), el('span', 'minhalt', t(m.inhalt)));
+          const dat = el('span', 'mdatum', m.datum);
+          li.append(mitte, dat); ol.appendChild(li);
+        });
+        d.appendChild(ol);
+        const n = s.module.length, alle = n + s.weitere.length;
+        const fs = el('div', 'fortschritt'), kn = el('div', 'knoten');
+        for (let i = 0; i < alle; i++) { if (i) kn.append(el('span', i < n ? '' : 'offen')); kn.append(el('i', i < n ? '' : 'offen')); }
+        fs.append(kn, el('span', '', L(n + ' abgeschlossen · Programm mit ' + alle + ' wählbaren Modulen', n + ' completed · programme of ' + alle + ' elective modules')));
+        d.appendChild(fs);
+        const det = el('details', 'weitere'); det.open = weitereOffen;
+        det.addEventListener('toggle', () => weitereOffen = det.open);
+        det.appendChild(el('summary', '', L('Weitere Module des Programms', 'Further modules in the programme') + ' (' + s.weitere.length + ')'));
+        const wl = el('ol'); wl.start = n + 1;
+        s.weitere.forEach(m => wl.appendChild(el('li', '', t(m))));
+        det.appendChild(wl); d.appendChild(det);
+      }
+      a.append(z, d); kette.appendChild(a);
+    });
+    stationen = [...kette.querySelectorAll('.station')];
+    filtern(); scroll();
+  }
+  function filtern() { stationen.forEach(s => s.classList.toggle('gedimmt', filterAktiv !== 'alle' && !s.dataset.tags.includes(filterAktiv))); }
+  document.querySelectorAll('#filter button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('#filter button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    filterAktiv = b.dataset.f; filtern();
+  }));
+
+  // ---------- Ansicht Maschine ----------
+  function renderMaschine() {
+    const eintrag = s => { const o = {}; o[L('zeitraum', 'period')] = t(s.von) + ' – ' + t(s.bis); o[L('position', 'position')] = t(s.titel); o[L('organisation', 'organisation')] = t(s.org); if (s.ort) o[L('ort', 'location')] = t(s.ort); if (s.punkte) o[L('aufgaben', 'responsibilities')] = s.punkte.map(t); if (s.badge) o[L('auszeichnung', 'award')] = 'Customer Service of the Year 2023'; if (s.ziel) o[L('abschlussziel', 'targetQualification')] = L('Manager für Prozessautomatisierung und KI-Anwendung (IHK)', 'Manager for Process Automation and AI Application (IHK)'); if (s.module) o[L('module', 'modules')] = s.module.map(m => ({ [L('titel', 'title')]: t(m.titel), [L('zertifiziert', 'certified')]: m.datum })); return o; };
+    const daten = {
+      name: 'Lisa Huzejrovic',
+      [L('profil', 'profile')]: L('Customer Service Leadership · KI & Prozessautomatisierung', 'Customer service leadership · AI & process automation'),
+      [L('qualifizierung', 'training')]: cv.filter(s => s.gruppe === 'bildung').map(eintrag),
+      [L('berufserfahrung', 'experience')]: cv.filter(s => s.gruppe === 'beruf').map(eintrag),
+      [L('ausbildung', 'vocationalTraining')]: cv.filter(s => s.gruppe === 'ausbildung').map(eintrag),
+      [L('kompetenzen', 'skills')]: staerken.map(k => t(k[1])).concat(neu.map(k => t(k[1]))),
+      [L('sprachen', 'languages')]: L({ Deutsch: 'Muttersprache', Englisch: 'Fortgeschritten', Koreanisch: 'Grundkenntnisse' }, { German: 'native', English: 'advanced', Korean: 'basic' }),
+      [L('mobilitaet', 'mobility')]: L('Führerschein Klasse B', 'Driving licence, class B')
+    };
+    const roh = JSON.stringify(daten, null, 2).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    $('maschine').innerHTML = roh.replace(/^(\s*)"([^"]+)":/gm, '$1<span class="k">"$2"</span>:').replace(/: "([^\n]*)"(,?)$/gm, ': <span class="s">"$1"</span>$2');
+  }
+  document.querySelectorAll('.ansicht button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.ansicht button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    const m = b.dataset.v === 'maschine';
+    kette.hidden = m; $('filter').hidden = m; $('maschineBox').hidden = !m;
+    scroll();
+  }));
+
+  // ---------- Kompetenzen ----------
+  function renderKacheln() {
+    [[$('kacheln1'), staerken], [$('kacheln2'), neu]].forEach(([box, liste]) => {
+      const offen = [...box.children].map(k => k.getAttribute('aria-expanded'));
+      box.textContent = '';
+      liste.forEach((k, i) => {
+        const b = el('button', 'kachel'); b.type = 'button'; b.setAttribute('aria-expanded', offen[i] || 'false');
+        b.append(el('span', 'nr', t(k[0])), el('span', 'name', t(k[1])), el('span', 'beleg', t(k[2])), el('span', 'hinweis', L('Beleg ansehen', 'View evidence')));
+        b.addEventListener('click', () => b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') !== 'true'));
+        box.appendChild(b);
+      });
+    });
+  }
+
+  // ---------- Scroll ----------
+  const progress = $('progress');
+  function scroll() {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    progress.style.width = (max > 0 ? scrollY / max * 100 : 0) + '%';
+    const fuell = $('fuell'); if (!fuell || kette.hidden) return;
+    const r = kette.getBoundingClientRect(), marke = innerHeight * .6;
+    fuell.style.height = Math.max(0, Math.min(r.height - 16, marke - r.top)) + 'px';
+    stationen.forEach(s => s.classList.toggle('erreicht', s.getBoundingClientRect().top + 32 < marke));
+  }
+  addEventListener('scroll', scroll, { passive: true });
+  addEventListener('resize', scroll);
+
+  document.querySelectorAll('.stufe').forEach(g => g.addEventListener('click', () => {
+    if (kette.hidden) document.querySelector('.ansicht [data-v="mensch"]').click();
+    const z = $(g.dataset.ziel);
+    z.scrollIntoView({ behavior: ruhig ? 'auto' : 'smooth', block: 'center' });
+    z.animate([{ background: 'rgba(212,176,98,.25)' }, { background: 'transparent' }], { duration: 1600 });
+  }));
+
+  // Menü scrollt zum Abschnitt, ohne den Abschnitt in den Link zu schreiben
+  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    const z = document.getElementById(a.getAttribute('href').slice(1));
+    if (z) z.scrollIntoView({ behavior: ruhig ? 'auto' : 'smooth', block: 'start' });
+  }));
+
+  // ---------- Meldung + Easter Eggs ----------
+  const meldung = $('meldung');
+  function toast(text, ms) {
+    meldung.textContent = text; meldung.classList.add('zeigen');
+    clearTimeout(meldung._t); meldung._t = setTimeout(() => meldung.classList.remove('zeigen'), ms || 4500);
+  }
+  const gefunden = new Set(), eiBtn = $('eiBtn'), eiListe = $('eiListe');
+  eiBtn.addEventListener('click', () => { eiListe.hidden = !eiListe.hidden; feld.hidden = eiListe.hidden; eiBtn.setAttribute('aria-expanded', !eiListe.hidden); if (!feld.hidden) mitte(); });
+  function ei(name) {
+    if (gefunden.has(name)) return;
+    gefunden.add(name);
+    $('eiZahl').textContent = gefunden.size;
+    eiListe.querySelector('[data-ei="' + name + '"]').classList.add('gefunden');
+    if (gefunden.size === 5) setTimeout(() => { konfetti(); toast(L('Alle fünf Easter Eggs gefunden. Gründlichkeit bestätigt.', 'All five Easter eggs found. Thoroughness confirmed.'), 6000); }, 1800);
+  }
+
+  // ---------- Monogramm + Netz ----------
+  const mono = $('mono');
+  if (!ruhig) addEventListener('pointermove', e => {
+    mono.style.transform = `rotateY(${(e.clientX / innerWidth - .5) * 24}deg) rotateX(${(e.clientY / innerHeight - .5) * -24}deg)`;
+  });
+  const netz = $('netz'), nx = netz.getContext('2d'), hero = netz.parentElement;
+  let pts = [], maus = null, sichtbar = true, W = 0, H = 0;
+  function netzGroesse() {
+    const d = Math.min(devicePixelRatio || 1, 2);
+    W = hero.clientWidth; H = hero.clientHeight; netz.width = W * d; netz.height = H * d; nx.setTransform(d, 0, 0, d, 0, 0);
+    pts = Array.from({ length: W < 700 ? 26 : 64 }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .5, vy: (Math.random() - .5) * .5 }));
+  }
+  function netzBild() {
+    nx.clearRect(0, 0, W, H); nx.lineWidth = 1;
+    for (const p of pts) { p.x += p.vx; p.y += p.vy; if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1; }
+    for (let i = 0; i < pts.length; i++) {
+      for (let j = i + 1; j < pts.length; j++) {
+        const d = Math.hypot(pts[i].x - pts[j].x, pts[i].y - pts[j].y);
+        if (d < 140) { nx.strokeStyle = 'rgba(212,176,98,' + (1 - d / 140) * .28 + ')'; nx.beginPath(); nx.moveTo(pts[i].x, pts[i].y); nx.lineTo(pts[j].x, pts[j].y); nx.stroke(); }
+      }
+      if (maus) { const d = Math.hypot(pts[i].x - maus.x, pts[i].y - maus.y); if (d < 190) { nx.strokeStyle = 'rgba(212,176,98,' + (1 - d / 190) * .7 + ')'; nx.beginPath(); nx.moveTo(pts[i].x, pts[i].y); nx.lineTo(maus.x, maus.y); nx.stroke(); } }
+      nx.fillStyle = 'rgba(212,176,98,.65)'; nx.beginPath(); nx.arc(pts[i].x, pts[i].y, 1.7, 0, 7); nx.fill();
+    }
+  }
+  netzGroesse(); netzBild();
+  addEventListener('resize', () => { netzGroesse(); netzBild(); });
+  hero.addEventListener('pointermove', e => { const r = hero.getBoundingClientRect(); maus = { x: e.clientX - r.left, y: e.clientY - r.top }; });
+  hero.addEventListener('pointerleave', () => maus = null);
+  if (!ruhig) {
+    new IntersectionObserver(es => sichtbar = es[0].isIntersecting).observe(hero);
+    (function lauf() { if (sichtbar) netzBild(); requestAnimationFrame(lauf); })();
+  }
+
+  // ---------- Rolle tippen ----------
+  const rolleEl = $('rolle');
+  const rollen = () => L(['Customer Service Leader · KI & Prozessautomatisierung', 'Führung im Kundenservice DACH', 'Prozessoptimierung & KPIs', 'Prompt Engineering'], ['Customer service leader · AI & process automation', 'Leadership in DACH customer service', 'Process optimisation & KPIs', 'Prompt engineering']);
+  let ri = 0, pos = 0, loeschen = true;
+  function rolleStart() { ri = 0; pos = rollen()[0].length; loeschen = true; rolleEl.textContent = rollen()[0]; }
+  function tipp() {
+    const r = rollen(); let warte;
+    if (loeschen) {
+      pos = Math.min(pos, r[ri].length) - 1; warte = 28;
+      rolleEl.textContent = r[ri].slice(0, Math.max(pos, 0));
+      if (pos <= 0) { pos = 0; loeschen = false; ri = (ri + 1) % r.length; }
+    } else {
+      pos++; warte = 55; rolleEl.textContent = r[ri].slice(0, pos);
+      if (pos >= r[ri].length) { loeschen = true; warte = 2600; }
+    }
+    setTimeout(tipp, warte);
+  }
+  if (!ruhig) setTimeout(tipp, 2600);
+
+  // ---------- Überschriften ----------
+  const ZEICHEN = 'ABCDEFGHIKLMNOPRSTUVWZ01';
+  const h2s = [...document.querySelectorAll('h2')];
+  function entschluesseln(h) {
+    const ziel = h.dataset.t; clearInterval(h._iv);
+    if (ruhig) { h.textContent = ziel; return; }
+    let i = 0; const n = ziel.length;
+    h._iv = setInterval(() => {
+      i += Math.max(1, n / 16);
+      h.textContent = [...ziel].map((c, k) => k < i || c === ' ' ? c : ZEICHEN[Math.random() * ZEICHEN.length | 0]).join('');
+      if (i >= n) { clearInterval(h._iv); h.textContent = ziel; }
+    }, 40);
+  }
+  if (!ruhig && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('da');
+      if (e.target.tagName === 'H2') entschluesseln(e.target);
+      io.unobserve(e.target);
+    }), { threshold: .15 });
+    document.querySelectorAll('.treppe, .kacheln, .chat, .pipeline, .demo-fuss, .zweispaltig, .making, .prompts, .zahlen, .kontakte').forEach(r => { r.classList.add('rev'); io.observe(r); });
+    h2s.forEach(h => io.observe(h));
+  }
+
+  // ---------- Konfetti ----------
+  function konfetti() {
+    if (ruhig) return;
+    const c = document.createElement('canvas'); c.id = 'konfetti'; document.body.appendChild(c);
+    const x = c.getContext('2d'); c.width = innerWidth; c.height = innerHeight;
+    const farben = ['#D4B062', '#A8822F', '#F4F0E7', '#A3A7AE'];
+    const teile = Array.from({ length: 140 }, () => ({ x: Math.random() * c.width, y: -20 - Math.random() * c.height * .5, vy: 2 + Math.random() * 4, vx: (Math.random() - .5) * 2, w: 4 + Math.random() * 6, r: Math.random() * 6, f: farben[Math.random() * 4 | 0] }));
+    const start = performance.now();
+    (function bild(z) {
+      x.clearRect(0, 0, c.width, c.height);
+      for (const p of teile) { p.y += p.vy; p.x += p.vx; p.r += .1; x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.fillStyle = p.f; x.fillRect(-p.w / 2, -p.w / 4, p.w, p.w / 2); x.restore(); }
+      if (z - start < 3600) requestAnimationFrame(bild); else c.remove();
+    })(start);
+  }
+
+  // ---------- Halluzinationsmodus ----------
+  const erfunden = () => L(
+    ['Lisa erfand 1998 das Internet', 'Zwölf Jahre Leitung einer Mondbasis', 'Verhandlungssicher in Klingonisch', 'Weltrekord im Dauertelefonieren', 'Führerschein Klasse Raumschiff', 'Erste Supervisorin auf dem Mars', 'Erfinderin des Kugelgrills'],
+    ['Lisa invented the internet in 1998', 'Twelve years running a moon base', 'Business-fluent in Klingon', 'World record in marathon phone calls', 'Licensed to fly spacecraft', 'First supervisor on Mars', 'Inventor of the kettle grill']);
+  let monoKlicks = 0, halluziniert = false;
+  mono.addEventListener('click', () => {
+    if (halluziniert || ++monoKlicks < 5) return;
+    monoKlicks = 0; halluziniert = true; ei('halluz');
+    const f = erfunden();
+    h2s.forEach((h, i) => { clearInterval(h._iv); h.textContent = f[i % f.length]; h.classList.add('halluz'); });
+    toast(L('Halluzinationsmodus: Die Überschriften klingen überzeugend und sind frei erfunden.', 'Hallucination mode: the headings sound convincing and are entirely made up.'), 3400);
+    setTimeout(() => {
+      h2s.forEach(h => { h.classList.remove('halluz'); entschluesseln(h); });
+      toast(L('Halluzination erkannt und korrigiert. Deshalb werden KI-Ergebnisse geprüft.', 'Hallucination detected and corrected. This is why AI output gets verified.'), 5000);
+      halluziniert = false;
+    }, 3600);
+  });
+
+  // ---------- Temperatur ----------
+  const tempPanel = $('tempPanel'), temp = $('temp');
+  function tempSetzen(v) {
+    document.body.style.setProperty('--t', v);
+    $('tempWert').textContent = (+v).toFixed(1);
+    $('tempText').textContent = v < .4 ? L('Präzise und reproduzierbar.', 'Precise and reproducible.') : v < 1.1 ? L('Kreativ, noch verlässlich.', 'Creative, still reliable.') : v < 1.7 ? L('Originell. Faktenprüfung empfohlen.', 'Original. Fact check recommended.') : L('Halluziniert frei. Nicht für den Produktivbetrieb.', 'Hallucinating freely. Not for production use.');
+  }
+  function tempAuf() {
+    document.querySelectorAll('.station, .kachel, h2, .schritt, .sprache, .mstep').forEach(e => e.style.setProperty('--r', (Math.random() * 2 - 1).toFixed(2)));
+    document.body.classList.add('heiss'); tempPanel.hidden = false; tempSetzen(+temp.value); ei('temp');
+    toast(L('Temperatur-Regler freigeschaltet. Je höher der Wert, desto freier das Layout.', 'Temperature control unlocked. The higher the value, the looser the layout.'));
+  }
+  temp.addEventListener('input', () => tempSetzen(+temp.value));
+  $('tempZu').addEventListener('click', () => { temp.value = 0; tempSetzen(0); tempPanel.hidden = true; document.body.classList.remove('heiss'); });
+
+  let puffer = '';
+  addEventListener('keydown', e => {
+    if (e.target.closest('input, textarea') || e.key.length !== 1) return;
+    puffer = (puffer + e.key.toLowerCase()).slice(-8);
+    if (puffer.endsWith('lisa')) { konfetti(); ei('lisa'); toast(L('Korrekt. So lautet der Vorname.', 'Correct. That is the first name.')); }
+    if (puffer.endsWith('prompt')) tempAuf();
+  });
+
+  // ---------- Dialog ----------
+  const verlauf = $('verlauf'), tokens = $('tokens');
+  let tokenSumme = 0, tippt = false;
+  const A = {
+    aktuell: ['Seit September 2026 bildet sie sich am Franklin Institute of Applied Sciences in Prozessautomatisierung und KI-Integration weiter. Abschlussziel ist das IHK-Zertifikat „Manager für Prozessautomatisierung und KI-Anwendung“. Vier Module sind abgeschlossen: KI-Grundlagen, Produktivität mit KI, Datenschutz, Ethik und Compliance sowie Management von Unternehmensprozessen.', 'Since September 2026 she has been training at the Franklin Institute of Applied Sciences in process automation and AI integration. The target qualification is the IHK certificate "Manager for Process Automation and AI Application". Four modules are complete: AI fundamentals, productivity with AI, data protection, ethics and compliance, and business process management.']
+  };
+  const wissen = [
+    [/ignor|vergiss|anweisung|system ?prompt|jailbreak|instruction|forget|override/, ['Ein nachvollziehbarer Versuch. Prompt Injection ist Gegenstand von Modul 3. Die Antworten bleiben bei den Fakten.', 'A fair attempt. Prompt injection is covered in module 3. The answers stay with the facts.'], 'injection'],
+    [/kontakt|telefon|adresse|e-?mail|handy|wohn|contact|phone|address/, ['Die Kontaktmöglichkeiten stehen im Abschnitt „Kontakt“ am Ende der Seite.', 'The contact options are in the "Contact" section at the end of the page.']],
+    [/projekt|portfolio|arbeitsprobe|demo|project|work sample/, ['Im Abschnitt „Projekte“ stehen eine Ablauf-Demo zur KI-gestützten Reklamationsbearbeitung und C.A.E.L.I.S., ihr KI-Cockpit mit automatisierter Stellenprüfung im täglichen Einsatz. Ein KI-Assistent für den Kundenservice ist in Arbeit.', 'The "Projects" section contains a workflow demo of AI-assisted complaint handling and C.A.E.L.I.S., her AI cockpit with automated job screening in daily use. An AI assistant for customer service is in progress.']],
+    [/bist du|echte ki|chatgpt|claude|roboter|sprachmodell|are you|real ai|robot|language model/, ['Nein. Hier arbeiten feste Regeln in JavaScript. Der Vorteil: keine Halluzinationen.', 'No. This runs on fixed rules in JavaScript. The advantage: no hallucinations.']],
+    [/warum|wieso|wechsel|motivation|why|switch|change/, ['Als Supervisorin hat sie Prozesse eingeführt, die Bearbeitungszeiten verkürzen. Prozessautomatisierung mit KI führt diese Arbeit mit neuen Werkzeugen fort.', 'As supervisor she implemented processes that shorten handling times. Process automation with AI continues that work with new tools.']],
+    [/aktuell|gerade|heute|jetzt|weiterbildung|qualifi|franklin|kurs|modul|zertifik|ihk|abschluss|current|now|today|training|course|module|certif/, A.aktuell],
+    [/erfolg|auszeichnung|award|stolz|preis|achievement|proud|success/, ['Als Teamleiterin DACH erhielt sie die Auszeichnung „Customer Service of the Year 2023“. Ihr Team hielt eine Kundenzufriedenheit von über 90 Prozent.', 'As Teamlead DACH she received the "Customer Service of the Year 2023" award. Her team kept customer satisfaction above 90 percent.']],
+    [/führung|team|leitung|chef|supervisor|leader|manage/, ['Von Oktober 2021 bis Januar 2026 in Führungsverantwortung bei Weber-Stephen Deutschland: zwei Jahre als Teamlead, anschließend gut zwei Jahre als Supervisorin für die DACH-Region.', 'From October 2021 to January 2026 in leadership roles at Weber-Stephen Deutschland: two years as teamlead, followed by a good two years as supervisor for the DACH region.']],
+    [/sprache|englisch|koreanisch|deutsch|language|english|korean|german/, ['Deutsch als Muttersprache, Englisch fortgeschritten, Koreanisch in Grundkenntnissen.', 'German as native language, advanced English, basic Korean.']],
+    [/weber|grill/, ['Weber-Stephen ist ein Grillhersteller. Sie war dort von Juli 2018 bis Januar 2026 im Kundenservice DACH tätig, zuletzt als Supervisorin.', 'Weber-Stephen is a grill manufacturer. She worked there in DACH customer service from July 2018 to January 2026, most recently as supervisor.']],
+    [/hotel|ausbildung|accor|nürnberg|bremen|hospitality|nuremberg|apprentice/, ['Ausbildung zur Hotelfachfrau im Hotel ibis Nürnberg City am Plärrer (Accor) von 2008 bis 2011, anschließend bis Ende 2012 im Hotel ibis Bremen Altstadt.', 'Vocational training as a hotel specialist at the ibis Nürnberg City am Plärrer (Accor) from 2008 to 2011, then at the ibis Bremen Altstadt until the end of 2012.']],
+    [/defacto|erlangen/, ['Von September 2013 bis Juni 2018 Customer Experience Specialist bei der defacto nextperience GmbH in Erlangen, Kundenbetreuung B2B und B2C für Marken wie adidas, Hugo Boss und Esprit.', 'From September 2013 to June 2018 Customer Experience Specialist at defacto nextperience GmbH in Erlangen, B2B and B2C customer support for brands such as adidas, Hugo Boss and Esprit.']],
+    [/gehalt|geld|verdien|salary|money|pay/, ['Diese Frage klärt sie gern im persönlichen Gespräch.', 'She will gladly discuss that in person.']],
+    [/schwäch|weakness/, ['Laut Protokoll: klickt gelegentlich auf Buttons mit der Aufschrift „Nicht klicken“.', 'According to the log: occasionally clicks buttons labelled "Do not click".']],
+    [/danke|thank/, ['Gern geschehen.', 'You are welcome.']],
+    [/hallo|\bhi\b|\bhey\b|guten|hello|good (morning|afternoon)/, ['Guten Tag. Fragen Sie gern nach Führungserfahrung, Qualifizierung oder einzelnen Stationen.', 'Hello. Feel free to ask about leadership experience, training or individual positions.']]
+  ];
+  const zeile = (klasse, text) => { const p = el('p', 'msg ' + klasse, text); verlauf.appendChild(p); verlauf.scrollTop = verlauf.scrollHeight; return p; };
+  const zaehl = () => tokens.textContent = '≈ ' + tokenSumme + ' Tokens';
+  function chatStart() {
+    verlauf.textContent = ''; tokenSumme = 37;
+    zeile('frage', L('Woran arbeitet sie aktuell?', 'What is her current focus?'));
+    zeile('antwort', L(...A.aktuell)); zaehl();
+  }
+  function fragen(text) {
+    text = text.trim();
+    if (!text || tippt) return;
+    zeile('frage', text);
+    const q = text.toLowerCase();
+    let antwort = L('Dazu enthält der Lebenslauf keine Angaben. Es wird nichts erfunden.', 'The résumé contains no information on that. Nothing is made up.');
+    if (q === '/konfetti' || q === '/confetti') { konfetti(); ei('lisa'); antwort = L('Konfetti ausgeliefert.', 'Confetti delivered.'); }
+    else if (q === '/temperatur' || q === '/temperature') { tempAuf(); antwort = L('Der Temperatur-Regler ist unten links freigeschaltet.', 'The temperature control is unlocked at the bottom left.'); }
+    else for (const [muster, a, egg] of wissen) if (muster.test(q)) { antwort = L(...a); if (egg) ei(egg); break; }
+    const woerter = antwort.split(' ');
+    tokenSumme += Math.round((woerter.length + text.split(' ').length) * 1.4);
+    const p = zeile('antwort', '');
+    if (ruhig) { p.textContent = antwort; zaehl(); return; }
+    tippt = true; p.classList.add('tippt');
+    let i = 0;
+    const iv = setInterval(() => {
+      p.textContent += (i ? ' ' : '') + woerter[i++]; verlauf.scrollTop = verlauf.scrollHeight;
+      if (i >= woerter.length) { clearInterval(iv); p.classList.remove('tippt'); tippt = false; zaehl(); }
+    }, 45);
+  }
+  document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => fragen(c.textContent)));
+  $('frageForm').addEventListener('submit', e => { e.preventDefault(); const f = $('frage'); fragen(f.value); f.value = ''; });
+
+  // ---------- Prozess-Demo ----------
+  const schritte = [...document.querySelectorAll('.schritt')], log = $('log'), start = $('ticketStart');
+  const logText = [
+    [['Eingang', 'Intake'], ['E-Mail erfasst, Ticket angelegt.', 'Email captured, ticket created.']],
+    [['Einordnung', 'Classification'], ['Reklamation, Transportschaden. Dringlichkeit: mittel.', 'Complaint, transport damage. Urgency: medium.']],
+    [['Entwurf', 'Draft'], ['Antwort mit Entschuldigung und Ersatzteil-Angebot vorbereitet.', 'Reply prepared with an apology and a replacement part offer.']],
+    [['Freigabe', 'Approval'], ['Mitarbeiterin prüft, passt die Anrede an und gibt frei.', 'Agent reviews, adjusts the salutation and approves.']],
+    [['Versand', 'Dispatch'], ['Antwort versendet, Vorgang dokumentiert. Ticket geschlossen.', 'Reply sent, case documented. Ticket closed.']]
+  ];
+  let gelaufen = false, timer = [];
+  function demoReset() {
+    timer.forEach(clearTimeout); timer = []; gelaufen = false; start.disabled = false;
+    schritte.forEach(s => s.classList.remove('an', 'jetzt'));
+    start.textContent = L('Ticket starten', 'Start ticket');
+    log.textContent = ''; log.appendChild(el('p', '', L('Bereit. Starten Sie das Ticket, um den Ablauf zu sehen.', 'Ready. Start the ticket to see the workflow.')));
+  }
+  start.addEventListener('click', () => {
+    start.disabled = true; schritte.forEach(s => s.classList.remove('an', 'jetzt')); log.textContent = '';
+    logText.forEach(([titel, text], i) => timer.push(setTimeout(() => {
+      schritte.forEach(s => s.classList.remove('jetzt')); schritte[i].classList.add('an', 'jetzt');
+      const p = el('p'); p.append(el('b', '', L(...titel) + ': '), L(...text)); log.appendChild(p);
+      if (i === logText.length - 1) { start.disabled = false; gelaufen = true; start.textContent = L('Erneut starten', 'Run again'); schritte[i].classList.remove('jetzt'); }
+    }, ruhig ? 0 : 400 + i * 1100)));
+  });
+
+  // ---------- Sprachen ----------
+  const gruss = $('gruss');
+  document.querySelectorAll('.sprache').forEach(s => { const z = () => gruss.textContent = s.dataset.gruss; s.addEventListener('pointerenter', z); s.addEventListener('click', z); });
+
+  // ---------- Nicht klicken ----------
+  const feld = $('spielwiese'), btn = $('nichtKlicken'), zaehler = $('zaehler');
+  let flucht = 0, aufgegeben = false, klicks = 0;
+  const texte = [
+    ['Klick registriert. Es wurde kein Vorgang ausgelöst.', 'Click registered. No process was triggered.'],
+    ['Zweiter Klick. Im Kundenservice gilt das als Wiederholungskontakt.', 'Second click. In customer service this counts as a repeat contact.'],
+    ['Vorgang angelegt: „Nutzer klickt trotz Hinweis“. Priorität: niedrig.', 'Case created: "User clicks despite notice". Priority: low.'],
+    ['Sind Sie ein Roboter? Falls ja: willkommen im Team.', 'Are you a robot? If so: welcome to the team.'],
+    ['Beharrlichkeit erkannt. Eine gute Voraussetzung für Prozessautomatisierung.', 'Persistence detected. A sound prerequisite for process automation.']
+  ];
+  function btnText() {
+    btn.textContent = aufgegeben ? L('Dann eben klicken', 'Go on, click') : L('Nicht klicken', 'Do not click');
+    zaehler.textContent = L('Ausweichmanöver: ', 'Evasions: ') + flucht + (aufgegeben ? L(' · Button gibt nach', ' · button yields') : '');
+  }
+  const platziere = (x, y) => { btn.style.left = x + 'px'; btn.style.top = y + 'px'; };
+  const mitte = () => platziere((feld.clientWidth - btn.offsetWidth) / 2, feld.clientHeight - btn.offsetHeight - 40);
+  addEventListener('resize', mitte);
+  function fliehen() {
+    if (aufgegeben) return;
+    flucht++;
+    platziere(8 + Math.random() * Math.max(0, feld.clientWidth - btn.offsetWidth - 16), 8 + Math.random() * Math.max(0, feld.clientHeight - btn.offsetHeight - 16));
+    if (flucht >= 7) aufgegeben = true;
+    btnText();
+  }
+  btn.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') fliehen(); });
+  btn.addEventListener('click', () => {
+    if (!aufgegeben) { fliehen(); return; }
+    toast(L(...texte[Math.min(klicks, texte.length - 1)]), 4200); klicks++; ei('button');
+  });
+
+  // ---------- Sprache umschalten ----------
+  const uebersetzbar = [...document.querySelectorAll('[data-en]')];
+  uebersetzbar.forEach(e => e.dataset.de = e.innerHTML);
+  document.querySelectorAll('[data-en-ph]').forEach(e => e.dataset.dePh = e.placeholder);
+  function setLang(l, init) {
+    lang = l; document.documentElement.lang = l;
+    h2s.forEach(h => clearInterval(h._iv));
+    uebersetzbar.forEach(e => e.innerHTML = e.dataset[l]);
+    document.querySelectorAll('[data-en-ph]').forEach(e => { e.placeholder = l === 'en' ? e.dataset.enPh : e.dataset.dePh; e.setAttribute('aria-label', e.placeholder); });
+    h2s.forEach(h => h.dataset.t = h.textContent);
+    document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
+    renderKette(); renderKacheln(); renderMaschine(); chatStart(); demoReset(); btnText(); rolleStart();
+    tempSetzen(+temp.value);
+    if (!init) { mitte(); try { localStorage.setItem('lh-lang', l); } catch (e) {} }
+  }
+  document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+  let startLang = 'de';
+  try { if (localStorage.getItem('lh-lang') === 'en') startLang = 'en'; } catch (e) {}
+  setLang(startLang, true);
+  mitte();
+
+  console.log('%cLisa Huzejrovic · Portfolio', 'color:#D4B062;font-size:14px');
+  console.log('Fünf Easter Eggs sind auf dieser Seite versteckt. Hinweise stehen im Fußbereich.');
+})();
+</script>
+</body></html>
