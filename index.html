@@ -43,17 +43,17 @@ nav.top a:hover { color: var(--gold); }
 
 /* Hero */
 .hero { background: var(--anthrazit); color: var(--grau); }
-.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 48px; align-items: center; padding-block: 88px 96px; }
-.hero h1 { font-size: clamp(44px, 8vw, 92px); line-height: 1; color: var(--elfenbein); letter-spacing: .02em; }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 48px; align-items: center; padding-block: clamp(48px, 8vh, 80px) clamp(52px, 9vh, 84px); }
+.hero h1 { font-size: clamp(40px, min(5.6vw, 9vh), 76px); line-height: 1; color: var(--elfenbein); letter-spacing: .02em; }
 .hero h1 span { display: block; color: var(--grau); }
 .hero .rolle { margin-top: 26px; font-size: 13px; letter-spacing: .34em; text-transform: uppercase; color: var(--gold); }
-.hero p.intro { margin-top: 28px; max-width: 46ch; font-weight: 300; font-size: 19px; color: var(--grau); }
+.hero p.intro { margin-top: 24px; max-width: 46ch; font-weight: 300; font-size: 18px; color: var(--grau); }
 .hero .eckdaten { display: flex; gap: 36px; margin-top: 40px; flex-wrap: wrap; border-top: 1px solid #3a3e45; padding-top: 24px; }
 .hero .eckdaten div { display: flex; flex-direction: column; }
-.hero .eckdaten b { font-family: var(--display); font-weight: 400; font-size: 38px; color: var(--gold); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.hero .eckdaten b { font-family: var(--display); font-weight: 400; font-size: 34px; color: var(--gold); line-height: 1.1; font-variant-numeric: tabular-nums; }
 .hero .eckdaten small { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
 .mono-stage { display: grid; place-items: center; perspective: 900px; }
-.mono { width: min(300px, 70vw); transition: transform .25s ease-out; transform-style: preserve-3d; }
+.mono { width: min(210px, 22vw, 30vh); transition: transform .25s ease-out; transform-style: preserve-3d; }
 .mono path, .mono circle { stroke-dasharray: 400; stroke-dashoffset: 0; animation: zeichnen 1.8s ease-out both; }
 .mono circle { animation-delay: .9s; }
 @keyframes zeichnen { from { stroke-dashoffset: 400; } to { stroke-dashoffset: 0; } }
@@ -329,7 +329,7 @@ footer .recht a:hover { color: var(--gold); border-color: var(--gold); }
 .p-plan { margin: 22px 0 0; max-width: 70ch; font-weight: 300; color: #3b3e44; }
 .projekt .pipeline { margin-top: 44px; }
 .kontakte.eins { grid-template-columns: minmax(0, 520px) !important; background: transparent; border: 0; }
-.kopier { align-self: flex-start; font: inherit; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; background: transparent; color: var(--gold); border: 1px solid var(--gold); padding: 8px 14px; cursor: pointer; border-radius: 0; }
+.kopier { align-self: flex-start; text-decoration: none; margin-top: 6px; font: inherit; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; background: transparent; color: var(--gold); border: 1px solid var(--gold); padding: 8px 14px; cursor: pointer; border-radius: 0; }
 .kopier:hover { background: var(--gold); color: var(--tiefschwarz); }
 .kontakte { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: #3a3e45; border: 1px solid #3a3e45; }
 .kontakt { background: var(--anthrazit); color: var(--grau); padding: 28px 24px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
@@ -605,7 +605,7 @@ footer .spielwiese p { color: var(--grau); }
       <p data-en="For conversations about roles around AI and automation in customer service.">Für Gespräche über Rollen rund um KI und Automatisierung im Kundenservice.</p>
     </div>
     <div class="kontakte eins">
-      <div class="kontakt"><span class="kicker" data-en="Email">E-Mail</span><b id="mailAdr">lisa.huzejrovic.ai@gmail.com</b><button type="button" class="kopier" id="mailKopie" data-en="Copy address">Adresse kopieren</button></div>
+      <div class="kontakt"><span class="kicker">LinkedIn</span><b>Lisa Huzejrovic</b><span class="info" data-en="The quickest way to reach me is a message on LinkedIn.">Am schnellsten erreichen Sie mich über eine Nachricht auf LinkedIn.</span><a class="kopier" href="https://www.linkedin.com/in/lisa-huzejrovic-14200a391/" target="_blank" rel="noopener" data-en="Open profile ↗">Profil öffnen ↗</a></div>
     </div>
   </div>
 </section>
@@ -1116,14 +1116,6 @@ footer .spielwiese p { color: var(--grau); }
       const p = el('p'); p.append(el('b', '', L(...titel) + ': '), L(...text)); log.appendChild(p);
       if (i === logText.length - 1) { start.disabled = false; gelaufen = true; start.textContent = L('Erneut starten', 'Run again'); schritte[i].classList.remove('jetzt'); }
     }, ruhig ? 0 : 400 + i * 1100)));
-  });
-
-  // ---------- Kontakt: Adresse kopieren ----------
-  $('mailKopie').addEventListener('click', () => {
-    const adr = $('mailAdr').textContent;
-    const ok = () => toast(L('Adresse kopiert.', 'Address copied.'), 2600);
-    const markieren = () => { const r = document.createRange(); r.selectNodeContents($('mailAdr')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); toast(L('Adresse markiert, mit Strg/Cmd + C kopieren.', 'Address selected, copy with Ctrl/Cmd + C.'), 3400); };
-    try { navigator.clipboard.writeText(adr).then(ok, markieren); } catch (e) { markieren(); }
   });
 
   // ---------- Sprachen ----------
