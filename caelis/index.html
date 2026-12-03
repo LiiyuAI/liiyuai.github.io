@@ -125,6 +125,8 @@ p{margin:0;max-width:65ch}
 .shot img{display:block;width:100%;height:auto;border:1px solid var(--line);box-shadow:0 10px 30px -18px rgba(23,23,26,.45)}
 .shot figcaption{font-size:14px;color:var(--muted);max-width:65ch}
 .shot.ui-shot{max-width:760px}
+.ui-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:1000px}
+@media (max-width:720px){.ui-pair{grid-template-columns:1fr}}
 .flow .shot{margin-top:16px;max-width:520px}
 /* Handy: Bahnen als senkrechte Schrittfolge statt seitlich wischen */
 @media (max-width:620px){
@@ -225,10 +227,20 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-si
 
   <section>
     <h2>Oberfläche</h2>
-    <p>Die Oberfläche habe ich bewusst gemütlich gestaltet, weil ich täglich darin arbeite. Ein Werkzeug, das man gern öffnet, wird auch genutzt. Bei jeder KI-Einführung entscheidet genau diese Akzeptanz, ob das neue System im Alltag ankommt.</p>
+    <p>Die Oberfläche gibt es in zwei Designs. Die <b>Nachtausgabe</b> ist wie die Titelseite einer Zeitung aufgebaut: oben die Bereiche, darunter Stellen, Termine und Lernstand des Tages, unten ein Ticker mit KI-Meldungen. Am Horizont dreht sich die Erde bei Nacht. Die Stadtlichter stammen aus echten Bevölkerungsdaten, Erlangen ist markiert.</p>
+    <figure class="shot ui-shot">
+      <img loading="lazy" src="bilder/nachtausgabe.webp" width="1800" height="1125" alt="Das Cockpit im Design Nachtausgabe: Titelzeile CAELIS in Gold auf Anthrazit, darunter die Bereiche als Leiste, drei Spalten zu Stellen, Terminen und Lernstand, unten die Erde bei Nacht mit leuchtenden Städten über Europa.">
+      <figcaption>Die Titelseite mit Beispieldaten. Jeder Punkt in der Leiste öffnet einen Bereich.</figcaption>
+    </figure>
+    <p>Jeder Bereich öffnet als eigene Seite. Oben steht die Woche als Sternbild: Je höher ein Stern, desto mehr ist an diesem Tag passiert. Beim Lernen stehen die Sterne für die sechs Themen der Weiterbildung, die Höhe zeigt, wie sicher ich in einem Thema bin.</p>
+    <div class="ui-pair">
+      <figure class="shot"><img loading="lazy" src="bilder/ressort-stellen.webp" width="1400" height="875" alt="Bereichsseite Stellen: Sternbild der Fundtage der letzten Woche, links die neueste Stelle als Aufmacher, rechts weitere Stellen mit Firma und Entfernung."><figcaption>Stellen: Fundtage als Sternbild, die neueste Stelle als Aufmacher.</figcaption></figure>
+      <figure class="shot"><img loading="lazy" src="bilder/ressort-lernen.webp" width="1400" height="875" alt="Bereichsseite Lernen: sechs Themen als Sterne mit Prozentwerten, darunter das schwächste Thema groß und vier Kacheln für Karteikarten, Quiz, Fallstudie und Tutor."><figcaption>Lernen: Das schwächste Thema steht im Mittelpunkt.</figcaption></figure>
+    </div>
+    <p>Daneben gibt es ein bewusst gemütliches Lofi-Design, weil ich täglich in dem System arbeite. Ein Werkzeug, das man gern öffnet, wird auch genutzt. Bei jeder KI-Einführung entscheidet genau diese Akzeptanz, ob das neue System im Alltag ankommt.</p>
     <figure class="shot ui-shot">
       <img loading="lazy" src="bilder/zimmer.webp" width="1800" height="1125" alt="Das Cockpit im Lofi-Design: ein gezeichneter Schreibtisch am Fenster mit Laptop, Briefstapel, Notizbuch, Bücherregal, Globus und einer schlafenden Katze auf dem Fensterbrett.">
-      <figcaption>Die Gegenstände öffnen die Bereiche: der Briefstapel das Stellenbrett, das Bücherregal das Lernheft, der Laptop den Posteingang.</figcaption>
+      <figcaption>Im Lofi-Design öffnen die Gegenstände die Bereiche: der Briefstapel das Stellenbrett, das Bücherregal das Lernheft, der Laptop den Posteingang.</figcaption>
     </figure>
   </section>
 
