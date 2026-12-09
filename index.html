@@ -2,8 +2,82 @@
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Lisa Huzejrovic – Portfolio</title>
 <meta name="robots" content="index,follow">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+/* Kursliste A: schlicht */
+.kurse-a { list-style: none; padding: 0 !important; margin: 20px 0 0; max-width: 680px; display: grid; gap: 18px; }
+.kurse-a li { margin: 0 !important; display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 16px; align-items: baseline; }
+.kurse-a li::marker { content: none; }
+.ka-datum { font-size: 13px; letter-spacing: .08em; color: var(--gold-dunkel); font-variant-numeric: tabular-nums; }
+.ka-titel { display: block; font-weight: 500; color: var(--anthrazit); }
+.ka-inhalt { display: block; font-weight: 300; font-size: 14px; color: #5a5d63; margin-top: 3px; }
+/* Kursliste B: Karten */
+.kurse-b { margin-top: 20px; max-width: 680px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.kb-karte { border: 1px solid var(--linie); padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 12px; background: rgba(255,255,255,.35); transition: border-color .25s, transform .25s; }
+.kb-karte:hover { border-color: var(--gold-dunkel); transform: translateY(-2px); }
+.kb-titel { font-weight: 500; color: var(--anthrazit); line-height: 1.35; }
+.kb-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.kb-tags span { font-size: 12px; font-weight: 400; color: #4a4d53; border: 1px solid #d9d0bb; padding: 3px 8px; }
+.kb-datum { margin-top: auto; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-dunkel); }
+@media (max-width: 560px) { .kurse-b { grid-template-columns: 1fr; } .kurse-a li { grid-template-columns: 1fr; gap: 2px; } }
+/* Kursliste C: Fortschrittslinie */
+.kurse-c { list-style: none; padding: 0 !important; margin: 22px 0 0; max-width: 640px; position: relative; }
+.kurse-c li { margin: 0 !important; position: relative; padding: 0 0 22px 34px; }
+.kurse-c li::marker { content: none; }
+.kurse-c li::before { content: ""; box-sizing: border-box; position: absolute; left: 0; top: 4px; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--gold-dunkel); background: var(--elfenbein); z-index: 1; transition: background .25s, box-shadow .25s; }
+.kurse-c li::after { content: ""; position: absolute; left: 6px; top: 18px; bottom: -4px; width: 2px; background: var(--gold-dunkel); }
+.kurse-c li.kc-jetzt::before { background: var(--gold); animation: glimmen 2.4s ease-in-out infinite; }
+.kurse-c li.kc-jetzt::after { background: none; border-left: 2px dashed var(--gold-dunkel); width: 0; opacity: .6; }
+.kurse-c li.kc-rest { padding-bottom: 0; }
+.kurse-c li.kc-rest::before { border-color: #cfc6b1; }
+.kurse-c li.kc-rest::after { display: none; }
+.kurse-c li.kc-kommt { padding-bottom: 14px; }
+.kurse-c li.kc-kommt::before { border-color: #cfc6b1; background: var(--elfenbein); }
+.kurse-c li.kc-kommt::after { background: none; border-left: 2px dashed #cfc6b1; width: 0; }
+.kc-kommt .kc-titel { font-weight: 400; color: #9a9da3; font-size: 15px; }
+.kurse-c li.kc-jetzt { padding-bottom: 18px; }
+.kc-jetzt .kc-datum { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; }
+.kc-kopf { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; }
+.kc-titel { font-weight: 400; font-size: 16px; color: #2c2f34; }
+.kc-jetzt .kc-titel { color: var(--anthrazit); font-weight: 500; }
+.kc-datum { font-size: 13px; font-weight: 400; color: #7a7d83; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.kc-inhalt { display: block; font-weight: 300; font-size: 14px; color: #5a5d63; max-height: 0; opacity: 0; overflow: hidden; transition: max-height .35s ease, opacity .35s ease, margin .35s; }
+.kc-fertig { cursor: default; outline: none; }
+.kc-fertig:hover .kc-inhalt, .kc-fertig:focus .kc-inhalt { max-height: 60px; opacity: 1; margin-top: 4px; }
+.kc-fertig:hover::before, .kc-fertig:focus::before { background: var(--gold); box-shadow: 0 0 10px 2px rgba(230,200,130,.75); }
+@media (hover: none) { .kc-inhalt { max-height: none; opacity: 1; margin-top: 4px; } }
+
+.welle { position: absolute; border-radius: 50%; border: 2px solid var(--gold-dunkel); pointer-events: none; animation: welle 2.4s ease-out infinite; box-sizing: border-box; }
+.st-welle { left: -53px; top: 28px; width: 24px; height: 24px; }
+.kc-welle { left: 0; top: 4px; width: 14px; height: 14px; }
+@media (max-width: 560px) { .st-welle { left: -41px; } }
+@media (prefers-reduced-motion: reduce) { .welle { display: none; } }
+
+.kurse-c li.kc-toggle { padding-bottom: 14px; }
+.kurse-c li.kc-toggle::before { display: none; }
+.kurse-c li.kc-toggle::after { background: none; border-left: 2px dashed #cfc6b1; width: 0; }
+.kc-toggle button { font: inherit; background: none; border: 0; padding: 0; cursor: pointer; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #8a8d93; }
+.kc-toggle button::after { content: ""; display: inline-block; width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); margin: 0 0 3px 10px; transition: transform .25s; }
+.kc-toggle button[aria-expanded="true"]::after { transform: rotate(-135deg); margin-bottom: -1px; }
+.kc-toggle button:hover { color: var(--gold-dunkel); }
+.kurse-c:not(.offen) .kc-kommt { display: none; }
+.kurse-c.offen .kc-kommt { animation: einblenden .35s ease both; }
+@keyframes einblenden { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+
+.kurse-c li.kc-rest { padding-top: 4px; }
+.kurse-c li.kc-rest::before { top: 13px !important; width: 14px; height: 14px; border: 2px solid var(--gold-dunkel) !important; border-style: solid !important; background: var(--elfenbein); box-shadow: 0 0 0 3px var(--elfenbein), 0 0 0 4px var(--gold-dunkel); }
+.kc-ziel { display: inline-flex; align-items: center; gap: 14px; border: 1px solid var(--gold-dunkel); background: rgba(212,176,98,.08); padding: 9px 16px; }
+.kc-ziel b { font-weight: 500; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-dunkel); }
+.kc-ziel span { font-family: var(--display); font-size: 17px; color: var(--anthrazit); letter-spacing: .04em; padding-left: 14px; border-left: 1px solid rgba(168,130,47,.5); }
+.kc-jetzt .kc-datum { color: var(--gold-dunkel); }
+.kc-ziel b { font-weight: 400 !important; }
+.gruppe-titel { font-family: var(--display); font-weight: 400; font-size: clamp(24px, 3vw, 32px); letter-spacing: 0; text-transform: none; color: var(--anthrazit); margin: 56px 0 0; line-height: 1.2; }
+.gruppe-titel.erste { margin-top: 8px; }
+@media (max-width: 560px) { #stationen .leiste { margin-bottom: 18px !important; } }
+.station { border-bottom: 0 !important; padding-block: 32px !important; }
+.station + .station { border-top: 1px solid var(--linie); }
+#kette .gruppe-titel:not(.erste) { margin-top: 0; padding-top: 48px; border-top: 1px solid var(--linie); }
+</style></head><body>
+
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
@@ -43,17 +117,17 @@ nav.top a:hover { color: var(--gold); }
 
 /* Hero */
 .hero { background: var(--anthrazit); color: var(--grau); }
-.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 48px; align-items: center; padding-block: clamp(48px, 8vh, 80px) clamp(52px, 9vh, 84px); }
-.hero h1 { font-size: clamp(40px, min(5.6vw, 9vh), 76px); line-height: 1; color: var(--elfenbein); letter-spacing: .02em; }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 48px; align-items: center; padding-block: 88px 96px; }
+.hero h1 { font-size: clamp(44px, 8vw, 92px); line-height: 1; color: var(--elfenbein); letter-spacing: .02em; }
 .hero h1 span { display: block; color: var(--grau); }
 .hero .rolle { margin-top: 26px; font-size: 13px; letter-spacing: .34em; text-transform: uppercase; color: var(--gold); }
-.hero p.intro { margin-top: 24px; max-width: 46ch; font-weight: 300; font-size: 18px; color: var(--grau); }
-.hero .eckdaten { display: flex; gap: 36px; margin-top: 40px; flex-wrap: wrap; border-top: 1px solid #3a3e45; padding-top: 24px; }
+.hero p.intro { margin-top: 28px; max-width: 46ch; font-weight: 300; font-size: 19px; color: var(--grau); }
+.hero .eckdaten { display: grid; grid-template-columns: repeat(2, max-content); gap: 26px 56px; margin-top: 40px; border-top: 1px solid #3a3e45; padding-top: 24px; }
 .hero .eckdaten div { display: flex; flex-direction: column; }
-.hero .eckdaten b { font-family: var(--display); font-weight: 400; font-size: 34px; color: var(--gold); line-height: 1.1; font-variant-numeric: tabular-nums; }
-.hero .eckdaten small { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
+.hero .eckdaten b { font-family: var(--display); font-weight: 400; font-size: 38px; color: var(--gold); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.hero .eckdaten small { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; max-width: 275px; line-height: 1.5; }
 .mono-stage { display: grid; place-items: center; perspective: 900px; }
-.mono { width: min(210px, 22vw, 30vh); transition: transform .25s ease-out; transform-style: preserve-3d; }
+.mono { width: min(300px, 70vw); transition: transform .25s ease-out; transform-style: preserve-3d; }
 .mono path, .mono circle { stroke-dasharray: 400; stroke-dashoffset: 0; animation: zeichnen 1.8s ease-out both; }
 .mono circle { animation-delay: .9s; }
 @keyframes zeichnen { from { stroke-dashoffset: 400; } to { stroke-dashoffset: 0; } }
@@ -83,17 +157,20 @@ section.band { padding-block: 96px; }
 /* Timeline */
 .kette { position: relative; padding-left: 64px; }
 .kette::before { content: ""; position: absolute; left: 20px; top: 8px; bottom: 8px; width: 2px; background: var(--linie); }
-.kette .fuell { position: absolute; left: 20px; top: 8px; width: 2px; height: 0; background: var(--gold-dunkel); }
+.kette .fuell { position: absolute; left: 20px; top: 8px; width: 2px; height: 0; background: var(--gold-dunkel); transition: height .45s ease; }
 .station { position: relative; display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 28px; padding-block: 26px; border-bottom: 1px solid var(--linie); transition: opacity .3s; }
 .station:last-child { border-bottom: 0; }
-.station::before { content: ""; position: absolute; left: -53px; top: 32px; width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--gold-dunkel); background: var(--elfenbein); transition: background .3s; }
+.station::before { content: ""; position: absolute; left: -53px; top: 28px; width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--gold-dunkel); background: var(--elfenbein); transition: background .3s; }
 .station.erreicht::before { background: var(--gold); }
 .station.gedimmt { opacity: .28; }
-.zeit { font-size: 15px; color: #4a4d53; font-variant-numeric: tabular-nums; line-height: 1.5; }
-.zeit .dauer { display: block; margin-top: 6px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-dunkel); }
-.station h3 { font-family: var(--text); font-weight: 500; font-size: 16px; letter-spacing: .16em; text-transform: uppercase; color: var(--anthrazit); }
+.zeit { margin: 0 0 8px; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: #6b6e74; font-variant-numeric: tabular-nums; line-height: 1.4; }
+.zeit .dauer { color: var(--gold-dunkel); }
+.zeit .dauer::before { content: '·'; color: #b5b8be; margin: 0 10px; }
+.station { grid-template-columns: minmax(0, 1fr) !important; }
+.station h3 { font-family: var(--text); font-weight: 500; font-size: 15px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-dunkel); }
 .firma { margin: 6px 0 0; color: #4a4d53; }
-.firma b { font-weight: 500; color: var(--tiefschwarz); }
+.firma { font-weight: 400; }
+.firma b { font-weight: 400; color: #4a4d53; letter-spacing: .02em; }
 .station ul { margin: 14px 0 0; padding-left: 18px; color: #3b3e44; font-weight: 300; max-width: 64ch; }
 .station li + li { margin-top: 6px; }
 .station li::marker { color: var(--gold-dunkel); }
@@ -118,7 +195,8 @@ section.band { padding-block: 96px; }
 
 /* Weiterbildung */
 .gruppe-label.erste { margin-top: 0; }
-.station.laufend::before { background: var(--anthrazit); border-color: var(--gold); box-shadow: 0 0 0 6px rgba(212,176,98,.22); animation: puls 2.4s ease-in-out infinite; }
+.station.laufend::before { background: var(--gold); border-color: var(--gold-dunkel); animation: glimmen 2.4s ease-in-out infinite; }
+/*sonar*/@keyframes sonar { 0% { box-shadow: 0 0 4px 0 rgba(168,130,47,.35), 0 0 0 0 rgba(168,130,47,.7); } 50% { box-shadow: 0 0 14px 4px rgba(212,176,98,.85), 0 0 0 8px rgba(168,130,47,.2); } 100% { box-shadow: 0 0 4px 0 rgba(168,130,47,.35), 0 0 0 14px rgba(168,130,47,0); } }
 @keyframes puls { 50% { box-shadow: 0 0 0 11px rgba(212,176,98,0); } }
 .module { list-style: none; padding: 0 !important; margin: 18px 0 0; display: grid; gap: 1px; background: var(--linie); border: 1px solid var(--linie); max-width: 680px; }
 .module li { margin: 0 !important; background: var(--elfenbein); display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 14px; align-items: baseline; padding: 14px 16px; }
@@ -128,7 +206,7 @@ section.band { padding-block: 96px; }
 .module .mdatum { font-size: 13px; color: #4a4d53; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .module a { color: var(--gold-dunkel); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; border-bottom: 1px solid currentColor; }
 .module li::marker { content: none; }
-@media (max-width: 560px) { .module li { grid-template-columns: 34px minmax(0, 1fr); } .module .mdatum { grid-column: 2; } }
+@media (max-width: 560px) { .hero .eckdaten { grid-template-columns: 1fr 1fr; gap: 22px 24px; } .module li { grid-template-columns: 34px minmax(0, 1fr); } .module .mdatum { grid-column: 2; } }
 
 /* Sprachen + Mobilität */
 .zweispaltig { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 64px; }
@@ -242,6 +320,10 @@ footer svg { width: 42px; height: 36px; }
 footer .recht { display: flex; gap: 18px; }
 footer .recht a { color: var(--grau); text-decoration: none; border-bottom: 1px solid #3a3e45; }
 footer .recht a:hover { color: var(--gold); border-color: var(--gold); }
+.p-raster.drei { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.kontakte.eins { grid-template-columns: minmax(0, 520px) !important; background: transparent; border: 0; }
+.kopier { align-self: flex-start; text-decoration: none; margin-top: 6px; font: inherit; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; background: transparent; color: var(--gold); border: 1px solid var(--gold); padding: 8px 14px; cursor: pointer; border-radius: 0; }
+.kopier:hover { background: var(--gold); color: var(--tiefschwarz); }
 
 @media (max-width: 820px) {
   .hero .wrap { grid-template-columns: 1fr; padding-block: 56px 64px; }
@@ -278,16 +360,29 @@ footer .recht a:hover { color: var(--gold); border-color: var(--gold); }
 .leiste { display: flex; justify-content: space-between; gap: 16px 32px; flex-wrap: wrap; margin-bottom: 40px; }
 .leiste .filter { margin-bottom: 0; }
 .ansicht button { border-color: var(--gold-dunkel); }
+/* Ansicht als schlanke Textumschaltung */
+.leiste .ansicht { gap: 0; align-items: center; flex-wrap: nowrap; }
+.leiste .ansicht button { border: 0; background: none; padding: 4px 0; font-size: 12px; letter-spacing: .16em; color: #7a7d83; border-bottom: 1px solid transparent; }
+.leiste .ansicht button + button::before { content: "·"; color: #b5b8be; margin: 0 12px; }
+.leiste .ansicht button[aria-pressed="true"] { background: none; color: var(--gold-dunkel); }
+.leiste .ansicht button:hover { color: var(--anthrazit); }
+.leiste { align-items: center; flex-wrap: nowrap; gap: 24px; }
+.leiste { justify-content: flex-end; position: relative; z-index: 2; margin-bottom: -34px !important; }
+.leiste + .kette .gruppe-titel.erste, #kette .gruppe-titel.erste { margin-top: 0; }
+.leiste .ansicht { order: 1; }
+.leiste #filter { display: none !important; }
+
 .maschine-info { max-width: 64ch; margin: 0 0 20px; color: #4a4d53; font-weight: 300; }
 .maschine { background: var(--anthrazit); color: var(--grau); margin: 0; padding: 24px; overflow-x: auto; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 13px; line-height: 1.6; max-height: 640px; overflow-y: auto; }
 .maschine .k { color: var(--gold); }
 .maschine .s { color: var(--elfenbein); }
 .fortschritt { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 16px; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--gold-dunkel); }
 .fortschritt .knoten { display: flex; align-items: center; flex-wrap: wrap; row-gap: 6px; }
-.fortschritt i { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--gold-dunkel); background: var(--gold); }
-.fortschritt i.offen { background: transparent; border-style: dashed; }
+.fortschritt i { box-sizing: border-box; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--gold-dunkel); background: var(--elfenbein); }
+.fortschritt i.jetzt { background: var(--gold); animation: glimmen 2.4s ease-in-out infinite; }
+.fortschritt i.offen { background: transparent; border-color: #cfc6b1; }
 .fortschritt .knoten span { width: 12px; height: 2px; background: var(--gold-dunkel); }
-.fortschritt .knoten span.offen { background: var(--linie); }
+.fortschritt .knoten span.offen { height: 0; background: none; border-top: 2px dashed var(--gold-dunkel); opacity: .55; }
 .weitere { margin-top: 14px; max-width: 680px; }
 .weitere summary { cursor: pointer; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--anthrazit); padding: 6px 0; }
 .station .weitere ol { margin: 10px 0 0; padding-left: 28px; color: #3b3e44; font-weight: 300; font-size: 15px; }
@@ -323,14 +418,10 @@ footer .recht a:hover { color: var(--gold); border-color: var(--gold); }
 .projekt h3 { font-family: var(--display); font-size: clamp(24px, 3.2vw, 32px); color: var(--anthrazit); line-height: 1.15; overflow-wrap: anywhere; hyphens: auto; }
 .p-status { display: inline-block; margin-top: 10px; background: var(--anthrazit); color: var(--gold); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; padding: 5px 12px; }
 .p-raster { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; margin-top: 30px; }
-.p-raster.drei { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .p-raster > div { display: flex; flex-direction: column; gap: 8px; border-top: 2px solid var(--gold-dunkel); padding-top: 14px; }
 .p-raster p { margin: 0; font-weight: 300; font-size: 16px; color: #3b3e44; }
 .p-plan { margin: 22px 0 0; max-width: 70ch; font-weight: 300; color: #3b3e44; }
 .projekt .pipeline { margin-top: 44px; }
-.kontakte.eins { grid-template-columns: minmax(0, 520px) !important; background: transparent; border: 0; }
-.kopier { align-self: flex-start; text-decoration: none; margin-top: 6px; font: inherit; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; background: transparent; color: var(--gold); border: 1px solid var(--gold); padding: 8px 14px; cursor: pointer; border-radius: 0; }
-.kopier:hover { background: var(--gold); color: var(--tiefschwarz); }
 .kontakte { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: #3a3e45; border: 1px solid #3a3e45; }
 .kontakt { background: var(--anthrazit); color: var(--grau); padding: 28px 24px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .kontakt .kicker { color: var(--gold); }
@@ -342,6 +433,60 @@ footer .spielwiese p { color: var(--grau); }
 .p-link:hover { color: var(--elfenbein); }
 @media (max-width: 820px) { .zahlen, .p-raster, .p-raster.drei { grid-template-columns: repeat(2, minmax(0, 1fr)); } .kontakte { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .zahlen, .p-raster, .p-raster.drei { grid-template-columns: 1fr; } .projekt { padding: 24px 18px; } .p-kopf { gap: 14px; } .p-nr { font-size: 36px; } }
+
+/* ---- Prozesskette horizontal ---- */
+.kh { padding: 8px 0 0; }
+.kh-tipp.st-tipp { margin: 0 0 18px; }
+.kh-tipp { margin: 0 0 22px; text-align: left; font-style: italic; font-weight: 300; font-size: 14px; color: #6b6e74; letter-spacing: .02em; }
+.kh-reihe { position: relative; display: grid; grid-template-columns: 15fr 24fr 24fr 28fr 26fr; }
+.kh-reihe::before { content: ""; position: absolute; left: 0; right: 22.22%; top: 11px; height: 2px; background: var(--linie); }
+.kh-fuell { position: absolute; left: 0; top: 11px; height: 2px; width: 0; background: var(--gold-dunkel); transition: width 1.8s ease-out; }
+.kh-reihe.da .kh-fuell { width: 77.78%; }
+.kh-st { position: relative; font: inherit; text-align: left; background: none; border: 0; color: #4a4d53; cursor: pointer; padding: 40px 16px 0 0; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.kh-st::before { content: ""; box-sizing: border-box; position: absolute; left: 0; top: 0; width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--gold-dunkel); background: var(--elfenbein); transition: background .3s; }
+.kh-st:hover::before, .kh-st:focus-visible::before { background: var(--gold); box-shadow: 0 0 10px 2px rgba(230,200,130,.75); }
+.kh-st::before { transition: background .3s, box-shadow .3s; }
+.kh-rolle { font-size: 18px; letter-spacing: .06em; color: var(--anthrazit); font-weight: 500; transition: color .2s; }
+.kh-st:hover .kh-rolle { color: var(--gold-dunkel); }
+.kh-jahr { order: 0; font-size: 14px; letter-spacing: .1em; color: var(--gold-dunkel); font-weight: 500; }
+.kh-dauer { font-size: 14px; font-weight: 300; }
+.kh-jetzt::before { background: var(--gold); animation: glimmen 2.4s ease-in-out infinite; }
+.kh-welle { position: absolute; left: 0; top: 0; width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--gold-dunkel); pointer-events: none; animation: welle 2.4s ease-out infinite; }
+@keyframes welle { 0% { transform: scale(1); opacity: .8; } 100% { transform: scale(2.4); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .kh-welle { display: none; } .station.laufend::before, .fortschritt i.jetzt { animation: none; } }
+@media (max-width: 700px) { .kh-welle { top: 0; } }
+@keyframes glimmen { 0%, 100% { box-shadow: 0 0 4px 0 rgba(168,130,47,.35); } 50% { box-shadow: 0 0 14px 4px rgba(212,176,98,.85); } }
+.kh-jetzt::after { content: ""; position: absolute; left: 30px; right: 0; top: 11px; border-top: 2px dashed var(--gold-dunkel); }
+.kh-jetzt .kh-rolle { font-size: 17px; letter-spacing: .02em; }
+@media (max-width: 700px) {
+  .kh { padding: 0; }
+  .kh-reihe { grid-template-columns: 1fr; margin-right: 0; padding-bottom: 36px; }
+  .kh-reihe::before, .kh-fuell { left: 11px; right: auto; top: 0; bottom: 0; width: 2px; height: auto; }
+  .kh-fuell { height: 0; transition: height 1.8s ease-out; }
+  .kh-reihe.da .kh-fuell { width: 2px; height: 100%; }
+  .kh-st { padding: 0 0 28px 44px; }
+  .kh-reihe::before { bottom: 0; right: auto; }
+  .kh-reihe.da .kh-fuell { height: calc(100% - 60px); }
+  .kh-jetzt::after { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .kh-fuell { transition: none; width: 77.78%; } .kh-jetzt::before { animation: none; } }
+@media (max-width: 700px) and (prefers-reduced-motion: reduce) { .kh-fuell { width: 2px; height: 100%; } }
+
+/* ---- Portrait hinter dem Monogramm ---- */
+.mono-wrap { position: relative; transform-origin: center; }
+.mono .kreis { cursor: pointer; transform-box: fill-box; transform-origin: center; }
+.mono .kreis-hit { cursor: pointer; pointer-events: all; animation: none !important; }
+.mono .kreis:focus { outline: none; }
+.mono circle.kreis:hover, .mono circle.kreis:focus-visible, .mono .kreis-hit:hover + circle.kreis { outline: none;
+  animation: zeichnen 1.8s ease-out .9s both, schimmer 7s ease-in-out 4s infinite, leuchten 1.6s ease-in-out infinite; }
+@keyframes leuchten { 0%, 100% { filter: drop-shadow(0 0 1px rgba(212,176,98,.45)); stroke: #D4B062; } 50% { filter: drop-shadow(0 0 6px rgba(230,200,130,.95)); stroke: #E6C882; } }
+.mono circle.kreis { animation: zeichnen 1.8s ease-out .9s both, schimmer 7s ease-in-out 4s infinite; }
+@keyframes schimmer { 0%, 84%, 100% { filter: none; stroke-width: 5; } 90% { filter: drop-shadow(0 0 5px #D4B062); stroke-width: 6.5; } }
+.portrait { position: absolute; inset: 0; padding: 0; border: 1px solid var(--gold); background: var(--anthrazit); cursor: pointer; overflow: hidden; display: none; }
+.portrait img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mono-wrap.offen .portrait { display: block; }
+.mono-wrap.offen .mono { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { .mono circle.kreis { animation: none; } }
 </style>
 
 <nav class="top" aria-label="Abschnitte">
@@ -349,9 +494,9 @@ footer .spielwiese p { color: var(--grau); }
     <svg class="mark" viewBox="44 24 112 152" aria-label="LH"><g fill="none" stroke="#D4B062" stroke-width="7"><path d="M56 36V164H98"/><path d="M98 36V167.25"/><path d="M144 36V167.25"/><path d="M98 100H110"/><path d="M132 100H144"/></g><circle cx="121" cy="100" r="9.5" fill="none" stroke="#D4B062" stroke-width="5"/></svg>
     <div class="nav-rechts">
       <ul>
-        <li><a href="#projekte" data-en="Projects">Projekte</a></li>
         <li><a href="#werdegang" data-en="Career">Werdegang</a></li>
         <li><a href="#kompetenzen" data-en="Skills">Kompetenzen</a></li>
+        <li><a href="#projekte" data-en="Projects">Projekte</a></li>
         <li><a href="#dialog" data-en="Dialogue">Dialog</a></li>
         <li><a href="#kontakt" data-en="Contact">Kontakt</a></li>
       </ul>
@@ -370,28 +515,76 @@ footer .spielwiese p { color: var(--grau); }
     <div>
       <h1>Lisa <span>Huzejrovic</span></h1>
       <div class="rolle"><span id="rolle">Customer Service Leader · KI &amp; Prozessautomatisierung</span><span class="cursor" aria-hidden="true"></span></div>
-      <p class="intro" data-en="More than 12 years in customer service, more than four of them leading the DACH team at Weber-Stephen Deutschland, with team customer satisfaction above 90 percent. Currently in full-time training in process automation and AI integration. Target qualification: Manager for Process Automation and AI Application (IHK).">Über 12 Jahre Kundenservice, davon über vier Jahre Führung des DACH-Teams bei Weber-Stephen Deutschland, mit einer Kundenzufriedenheit des Teams von über 90 Prozent. Aktuell Vollzeit-Weiterbildung in Prozessautomatisierung und KI-Integration. Abschlussziel: Manager für Prozessautomatisierung und KI-Anwendung (IHK).</p>
+      <p class="intro" data-en="For 12 years I have seen where potential is lost in service processes. Now I am learning to automate these processes. Most recently Supervisor DACH at Weber-Stephen, on the way to Manager for Process Automation and AI Application.">12 Jahre lang habe ich gesehen, wo in Serviceprozessen Potenzial verloren geht. Jetzt lerne ich, diese Prozesse zu automatisieren. Zuletzt Supervisor DACH bei Weber-Stephen, auf dem Weg zum Manager für Prozessautomatisierung und KI-Anwendung.</p>
       <div class="cta">
         <a href="#projekte" data-en="View projects">Projekte ansehen</a>
         <a class="zweit" href="#kontakt" data-en="Contact">Kontakt</a>
       </div>
       <div class="eckdaten">
-        <div><b>13+</b><small data-en="Years of professional experience">Jahre Berufserfahrung</small></div>
+        <div><b>12+</b><small data-en="Years in customer service">Jahre Kundenservice</small></div>
         <div><b>4+</b><small data-en="Years in leadership">Jahre Führungsverantwortung</small></div>
         <div><b>2023</b><small>Customer Service of the Year</small></div>
-        <div><b>4</b><small data-en="AI modules certified">KI-Module zertifiziert</small></div>
+        <div><b>2027</b><small data-en="Qualification: Manager for Process Automation and AI Application">Abschluss Manager für Prozessautomatisierung und KI&#8209;Anwendung</small></div>
       </div>
     </div>
     <div class="mono-stage">
+     <div class="mono-wrap">
       <svg class="mono" id="mono" viewBox="44 24 112 152" role="img" aria-label="Monogramm LH">
         <g fill="none" stroke="#D4B062" stroke-width="6.5" stroke-linejoin="miter"><path d="M56 36V164H98"/><path d="M98 36V167.25"/><path d="M144 36V167.25"/><path d="M98 100H110"/><path d="M132 100H144"/></g>
-        <circle cx="121" cy="100" r="9.5" fill="none" stroke="#D4B062" stroke-width="5"/>
+        <circle class="kreis-hit" id="kreisHit" cx="121" cy="100" r="18" fill="transparent" aria-hidden="true"/>
+        <circle class="kreis" id="kreis" cx="121" cy="100" r="9.5" fill="transparent" stroke="#D4B062" stroke-width="5" tabindex="0" role="button" aria-label="Foto von Lisa Huzejrovic zeigen"/>
       </svg>
+      <button type="button" class="portrait" id="portrait" aria-label="Monogramm wieder zeigen" tabindex="-1"><img src="data:image/jpeg;base64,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" alt="Lisa Huzejrovic"></button>
+     </div>
     </div>
   </div>
 </header>
 
-<section class="band" id="ergebnisse" style="padding-bottom:0">
+<section class="band" id="werdegang">
+  <div class="wrap">
+    <div class="kopf">
+      <span class="kicker" data-en="Progression">Entwicklung</span>
+      <h2 data-en="Career path">Beruflicher Werdegang</h2>
+      <p data-en="At Weber-Stephen Deutschland I progressed from assistant to head of DACH customer service. The training as Manager for Process Automation and AI Application is the next step.">Bei Weber-Stephen Deutschland habe ich mich von der Assistenz bis zur Leitung des Kundenservice DACH entwickelt. Mit der Weiterbildung zum Manager für Prozessautomatisierung und KI-Anwendung folgt der nächste Schritt.</p>
+    </div>
+    <div class="kh">
+      <p class="kh-tipp" data-en="Click a station for details">Station anklicken für Details</p>
+      <div class="kh-reihe" id="khReihe">
+        <div class="kh-fuell" aria-hidden="true"></div>
+        <button type="button" class="stufe kh-st" data-ziel="s-assistant"><span class="kh-jahr">2018</span><span class="kh-rolle">Assistant</span></button>
+        <button type="button" class="stufe kh-st" data-ziel="s-specialist"><span class="kh-jahr">2019</span><span class="kh-rolle">Specialist</span></button>
+        <button type="button" class="stufe kh-st" data-ziel="s-teamlead"><span class="kh-jahr">2021</span><span class="kh-rolle">Teamlead</span></button>
+        <button type="button" class="stufe kh-st" data-ziel="s-supervisor"><span class="kh-jahr">2023</span><span class="kh-rolle">Supervisor</span></button>
+        <button type="button" class="stufe kh-st kh-jetzt" data-ziel="s-franklin"><span class="kh-welle" aria-hidden="true"></span><span class="kh-jahr">2026</span><span class="kh-rolle" data-en="Manager for Process Automation and AI Application">Manager für Prozessautomatisierung und KI-Anwendung</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="stationen" style="padding-top:0;padding-bottom:0">
+  <div class="wrap">
+    <div class="leiste">
+      <div class="filter" id="filter" role="group" aria-label="Stationen filtern">
+        <button type="button" data-f="alle" aria-pressed="true" data-en="All">Alle</button>
+        <button type="button" data-f="ki" aria-pressed="false" data-en="AI &amp; automation">KI &amp; Automatisierung</button>
+        <button type="button" data-f="fuehrung" aria-pressed="false" data-en="Leadership">Führung</button>
+        <button type="button" data-f="service" aria-pressed="false" data-en="Customer service">Kundenservice</button>
+        <button type="button" data-f="hotel" aria-pressed="false" data-en="Hospitality">Hotellerie</button>
+      </div>
+      <div class="filter ansicht" role="group" aria-label="Ansicht">
+        <button type="button" data-v="mensch" aria-pressed="true" data-en="Human">Mensch</button>
+        <button type="button" data-v="maschine" aria-pressed="false" data-en="Machine">Maschine</button>
+      </div>
+    </div>
+    <div class="kette" id="kette"></div>
+    <div id="maschineBox" hidden>
+      <p class="maschine-info" data-en="This is how software reads the same résumé: as structured data. Many application processes begin with an automated readout, and clean structure is what makes that work.">So liest Software denselben Lebenslauf: als strukturierte Daten. Viele Bewerbungsprozesse beginnen mit einer automatischen Auslesung, und saubere Struktur ist dafür die Grundlage.</p>
+      <pre class="maschine" id="maschine" tabindex="0"></pre>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="ergebnisse">
   <div class="wrap">
     <div class="kopf">
       <span class="kicker" data-en="Results">Ergebnisse</span>
@@ -400,14 +593,47 @@ footer .spielwiese p { color: var(--grau); }
     </div>
     <div class="zahlen">
       <div class="zahl"><b>20+</b><small data-en="Team size">Teamgröße</small><span style="font-size:14px;font-weight:300;color:#4a4d53" data-en="In-house and external staff, depending on the season">Interne und externe Mitarbeitende, je nach Saison</span></div>
-      <div class="zahl"><b>100k+</b><small data-en="Requests in peak season">Anfragen in der Hochsaison</small><span style="font-size:14px;font-weight:300;color:#4a4d53" data-en="Seasonal business: volume varied strongly across the year">Saisongeschäft: Das Volumen schwankte stark übers Jahr</span></div>
+      <div class="zahl"><b>100k+</b><small data-en="Requests per peak season">Anfragen pro Hochsaison</small><span style="font-size:14px;font-weight:300;color:#4a4d53" data-en="Seasonal business: volume varied strongly across the year">Saisongeschäft: Das Volumen schwankte stark übers Jahr</span></div>
       <div class="zahl"><b>90 %+</b><small data-en="Customer satisfaction (CSAT)">Kundenzufriedenheit (CSAT)</small></div>
       <div class="zahl"><b>&lt; 24 h</b><small data-en="First reply time">First Reply Time</small><span style="font-size:14px;font-weight:300;color:#4a4d53" data-en="Full resolution in about 48 h on average">Vollständige Lösung im Schnitt nach ca. 48 h</span></div>
     </div>
   </div>
 </section>
 
-<section class="band" id="projekte">
+<section class="band dunkel" id="kompetenzen">
+  <div class="wrap">
+    <div class="kopf">
+      <span class="kicker" data-en="Skills">Kompetenzen</span>
+      <h2 data-en="Six strengths, each with evidence">Sechs Stärken, jeweils mit Beleg</h2>
+      <p data-en="Select a tile to see where the strength shows in the career history.">Kachel auswählen: Dahinter steht, wo die Stärke im Werdegang sichtbar wird.</p>
+    </div>
+    <div class="kacheln" id="kacheln1"></div>
+    <span class="kicker neu-label" data-en="New since 2026 · from the training programme">Neu seit 2026 · aus der Qualifizierung</span>
+    <div class="kacheln" id="kacheln2"></div>
+  </div>
+</section>
+
+<section class="band" id="sprachen">
+  <div class="wrap">
+    <div class="zweispaltig">
+      <div>
+        <div class="kopf" style="margin-bottom:20px">
+          <span class="kicker" data-en="Languages">Sprachen</span>
+          <h2 data-en="Language skills">Sprachkenntnisse</h2>
+        </div>
+        <div class="sprache" data-gruss="Guten Tag und herzlich willkommen."><span class="n" data-en="German">Deutsch</span><span class="punkte"><i class="an"></i><i class="an"></i><i class="an"></i></span><small data-en="Native">Muttersprache</small></div>
+        <div class="sprache" data-gruss="Good afternoon, a pleasure to meet you."><span class="n" data-en="English">Englisch</span><span class="punkte"><i class="an"></i><i class="an"></i><i></i></span><small data-en="Advanced">Fortgeschritten</small></div>
+        <div class="sprache" data-gruss="안녕하세요 (Annyeonghaseyo)"><span class="n" data-en="Korean">Koreanisch</span><span class="punkte"><i class="an"></i><i></i><i></i></span><small data-en="Basic">Grundkenntnisse</small></div>
+        <div class="gruss" id="gruss" aria-live="polite" data-en="Select a language for a greeting.">Sprache auswählen für eine Begrüßung.</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:24px;justify-content:flex-end">
+        <div class="mobil"><span class="kicker" data-en="Mobility">Mobilität</span><b data-en="Driving licence, class B">Führerschein Klasse B</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="projekte" style="padding-top:0">
   <div class="wrap">
     <div class="kopf">
       <span class="kicker" data-en="Projects">Projekte</span>
@@ -465,75 +691,12 @@ footer .spielwiese p { color: var(--grau); }
   </div>
 </section>
 
-
-<section class="band">
-  <div class="wrap">
-    <div class="kopf">
-      <span class="kicker" data-en="Progression">Entwicklung</span>
-      <h2 data-en="Four levels in seven and a half years">Vier Stufen in siebeneinhalb Jahren</h2>
-      <p data-en="At Weber-Stephen Deutschland from assistant to head of the DACH customer service team. The width of each level reflects its duration.">Bei Weber-Stephen Deutschland von der Assistenz bis zur Leitung des Kundenservice-Teams DACH. Die Breite jeder Stufe entspricht der Dauer.</p>
-    </div>
-    <div class="treppe">
-      <svg viewBox="0 0 930 300" role="img" aria-label="Karrierestufen bei Weber-Stephen Deutschland, Juli 2018 bis Januar 2026">
-        <g class="stufe" data-ziel="s-assistant"><rect x="10" y="230" width="150" height="60"/><text class="t-rolle" x="20" y="256">Assistant</text><text class="t-jahr" x="20" y="278">2018</text></g>
-        <g class="stufe" data-ziel="s-specialist"><rect x="160" y="170" width="240" height="120"/><text class="t-rolle" x="170" y="196">Specialist</text><text class="t-jahr" x="170" y="218">2019</text></g>
-        <g class="stufe" data-ziel="s-teamlead"><rect x="400" y="110" width="240" height="180"/><text class="t-rolle" x="410" y="136">Teamlead</text><text class="t-jahr" x="410" y="158">2021</text></g>
-        <g class="stufe" data-ziel="s-supervisor"><rect x="640" y="50" width="280" height="240"/><text class="t-rolle" x="650" y="76">Supervisor</text><text class="t-jahr" x="650" y="98" data-en="2023 to 2026">2023 bis 2026</text></g>
-        <path d="M10 230H160V170H400V110H640V50H920" fill="none" stroke="#D4B062" stroke-width="2"/>
-        <circle cx="920" cy="50" r="7" fill="#D4B062"/><circle cx="10" cy="230" r="6" fill="none" stroke="#D4B062" stroke-width="2"/>
-      </svg>
-      <p class="note" data-en="Select a level to jump to the corresponding position.">Stufe auswählen, um zur zugehörigen Station zu springen.</p>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="werdegang" style="padding-top:0">
-  <div class="wrap">
-    <div class="kopf">
-      <span class="kicker" data-en="Career">Werdegang</span>
-      <h2 data-en="Training and professional experience">Qualifizierung und Berufserfahrung</h2>
-    </div>
-    <div class="leiste">
-      <div class="filter" id="filter" role="group" aria-label="Stationen filtern">
-        <button type="button" data-f="alle" aria-pressed="true" data-en="All">Alle</button>
-        <button type="button" data-f="ki" aria-pressed="false" data-en="AI &amp; automation">KI &amp; Automatisierung</button>
-        <button type="button" data-f="fuehrung" aria-pressed="false" data-en="Leadership">Führung</button>
-        <button type="button" data-f="service" aria-pressed="false" data-en="Customer service">Kundenservice</button>
-        <button type="button" data-f="hotel" aria-pressed="false" data-en="Hospitality">Hotellerie</button>
-      </div>
-      <div class="filter ansicht" role="group" aria-label="Ansicht">
-        <button type="button" data-v="mensch" aria-pressed="true" data-en="Human view">Ansicht Mensch</button>
-        <button type="button" data-v="maschine" aria-pressed="false" data-en="Machine view">Ansicht Maschine</button>
-      </div>
-    </div>
-    <div class="kette" id="kette"></div>
-    <div id="maschineBox" hidden>
-      <p class="maschine-info" data-en="This is how software reads the same résumé: as structured data. Many application processes begin with an automated readout, and clean structure is what makes that work.">So liest Software denselben Lebenslauf: als strukturierte Daten. Viele Bewerbungsprozesse beginnen mit einer automatischen Auslesung, und saubere Struktur ist dafür die Grundlage.</p>
-      <pre class="maschine" id="maschine" tabindex="0"></pre>
-    </div>
-  </div>
-</section>
-
-<section class="band dunkel" id="kompetenzen">
-  <div class="wrap">
-    <div class="kopf">
-      <span class="kicker" data-en="Skills">Kompetenzen</span>
-      <h2 data-en="Six strengths, each with evidence">Sechs Stärken, jeweils mit Beleg</h2>
-      <p data-en="Select a tile to see where the strength shows in the career history.">Kachel auswählen: Dahinter steht, wo die Stärke im Werdegang sichtbar wird.</p>
-    </div>
-    <div class="kacheln" id="kacheln1"></div>
-    <span class="kicker neu-label" data-en="New since 2026 · from the training programme">Neu seit 2026 · aus der Qualifizierung</span>
-    <div class="kacheln" id="kacheln2"></div>
-  </div>
-</section>
-
-
-<section class="band" id="dialog">
+<section class="band" id="dialog" style="padding-top:0">
   <div class="wrap">
     <div class="kopf">
       <span class="kicker" data-en="Dialogue">Dialog</span>
       <h2 data-en="Ask the résumé">Fragen an den Lebenslauf</h2>
-      <p data-en="Select a question or enter your own. The answers draw on the facts of this résumé.">Wählen Sie eine Frage oder stellen Sie eine eigene. Die Antworten stützen sich auf die Angaben dieses Lebenslaufs.</p>
+      <p data-en="Missed something? Ask here: the dialogue knows everything on this page, from career and key figures to skills and projects. Type “help” to see all topics.">Etwas überlesen? Fragen Sie hier: Der Dialog kennt alles, was auf dieser Seite steht, von Werdegang und Kennzahlen über Kompetenzen bis zu den Projekten. „Hilfe“ zeigt alle Themen.</p>
     </div>
     <div class="chat">
       <div class="chat-seite">
@@ -541,8 +704,10 @@ footer .spielwiese p { color: var(--grau); }
         <button class="chip" type="button" data-en="What is her current focus?">Woran arbeitet sie aktuell?</button>
         <button class="chip" type="button" data-en="Why AI after customer service?">Warum KI nach dem Kundenservice?</button>
         <button class="chip" type="button" data-en="How much leadership experience?">Wie viel Führungserfahrung?</button>
-        <button class="chip" type="button" data-en="Greatest achievement?">Größter Erfolg?</button>
-        <button class="chip" type="button" data-en="Are you a real AI?">Bist du eine echte KI?</button>
+        <button class="chip" type="button" data-en="Which results did her team achieve?">Welche Kennzahlen hat ihr Team erreicht?</button>
+        <button class="chip" type="button" data-en="Which tools does she know?">Welche Tools kennt sie?</button>
+        <button class="chip" type="button" data-en="What projects are there?">Welche Projekte gibt es?</button>
+        <button class="chip" type="button" data-en="What can I ask?">Was kann ich fragen?</button>
       </div>
       <div class="chat-haupt">
         <div class="chat-kopf"><span><span data-en="Model">Modell</span>: <b>lisa-cv-1</b> · <span data-en="rule-based · temperature 0">regelbasiert · Temperatur 0</span></span><span id="tokens"></span></div>
@@ -554,26 +719,6 @@ footer .spielwiese p { color: var(--grau); }
       </div>
     </div>
     <p class="kleingedruckt" data-en="Simulation: the answers come from fixed rules in the page code, not from a language model.">Simulation: Die Antworten stammen aus festen Regeln im Seitencode, nicht aus einem Sprachmodell.</p>
-  </div>
-</section>
-
-<section class="band" id="sprachen" style="padding-top:0">
-  <div class="wrap">
-    <div class="zweispaltig">
-      <div>
-        <div class="kopf" style="margin-bottom:20px">
-          <span class="kicker" data-en="Languages">Sprachen</span>
-          <h2 data-en="Language skills">Sprachkenntnisse</h2>
-        </div>
-        <div class="sprache" data-gruss="Guten Tag und herzlich willkommen."><span class="n" data-en="German">Deutsch</span><span class="punkte"><i class="an"></i><i class="an"></i><i class="an"></i></span><small data-en="Native">Muttersprache</small></div>
-        <div class="sprache" data-gruss="Good afternoon, a pleasure to meet you."><span class="n" data-en="English">Englisch</span><span class="punkte"><i class="an"></i><i class="an"></i><i></i></span><small data-en="Advanced">Fortgeschritten</small></div>
-        <div class="sprache" data-gruss="안녕하세요 (Annyeonghaseyo)"><span class="n" data-en="Korean">Koreanisch</span><span class="punkte"><i class="an"></i><i></i><i></i></span><small data-en="Basic">Grundkenntnisse</small></div>
-        <div class="gruss" id="gruss" aria-live="polite" data-en="Select a language for a greeting.">Sprache auswählen für eine Begrüßung.</div>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:24px;justify-content:flex-end">
-        <div class="mobil"><span class="kicker" data-en="Mobility">Mobilität</span><b data-en="Driving licence, class B">Führerschein Klasse B</b></div>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -673,28 +818,25 @@ footer .spielwiese p { color: var(--grau); }
   const cv = [
     { id: 's-franklin', gruppe: 'bildung', tags: 'ki', laufend: true,
       von: 'Sep 2026', bis: { de: 'heute', en: 'present' }, dauer: { de: 'laufend', en: 'ongoing' },
-      titel: { de: 'Manager für Prozessautomatisierung und KI-Integration', en: 'Manager for process automation and AI integration' },
-      org: 'Franklin Institute of Applied Sciences', ort: '',
+      titel: { de: 'Manager für Prozessautomatisierung und KI-Anwendung', en: 'Manager for Process Automation and AI Application' },
+      org: 'Franklin Institute of Applied Sciences', ort: 'Remote',
       ziel: { de: 'Abschlussziel: Manager für Prozessautomatisierung und KI-Anwendung (IHK)', en: 'Target qualification: Manager for Process Automation and AI Application (IHK)' },
       module: [
         { titel: { de: 'KI-Grundlagen & Potenziale', en: 'AI fundamentals & potential' }, inhalt: { de: 'Prompt Engineering, Automatisierung, datengetriebene Optimierung, sicherer Einsatz von KI-Systemen', en: 'Prompt engineering, automation, data-driven optimisation, safe use of AI systems' }, datum: '15.09.2026' },
-        { titel: { de: 'Persönliche Effizienz & Produktivität mit KI', en: 'Personal efficiency & productivity with AI' }, inhalt: { de: 'Prompting, Research und Analyse, Aufgabenmanagement, Automatisierung von Workflows', en: 'Prompting, research and analysis, task management, workflow automation' }, datum: '08.10.2026' },
-        { titel: { de: 'Datenschutz, Ethik und Compliance in der KI-Anwendung', en: 'Data protection, ethics and compliance in AI applications' }, inhalt: { de: 'DSGVO und AI Act, ethische Leitlinien, Compliance-Strategien, Risikoüberwachung', en: 'GDPR and AI Act, ethical guidelines, compliance strategies, risk monitoring' }, datum: '22.10.2026' },
-        { titel: { de: 'Management von Unternehmensprozessen', en: 'Business process management' }, inhalt: { de: 'BPMN 2.0, Schwachstellenanalyse, Bewertung von Automatisierungspotenzialen', en: 'BPMN 2.0, weakness analysis, assessing automation potential' }, datum: '16.11.2026' }
+        { titel: { de: 'Effektivität & Effizienz mit KI', en: 'Effectiveness & efficiency with AI' }, inhalt: { de: 'Prompting, Research und Analyse, Aufgabenmanagement, Automatisierung von Workflows', en: 'Prompting, research and analysis, task management, workflow automation' }, datum: '08.10.2026' },
+        { titel: { de: 'Datenschutz, Ethik & Compliance', en: 'Data protection, ethics & compliance' }, inhalt: { de: 'DSGVO und AI Act, ethische Leitlinien, Compliance-Strategien, Risikoüberwachung', en: 'GDPR and AI Act, ethical guidelines, compliance strategies, risk monitoring' }, datum: '22.10.2026' },
+        { titel: { de: 'Prozessmanagement als Basis der Automatisierung', en: 'Process management as the basis for automation' }, inhalt: { de: 'BPMN 2.0, Schwachstellenanalyse, Bewertung von Automatisierungspotenzialen', en: 'BPMN 2.0, weakness analysis, assessing automation potential' }, datum: '16.11.2026' }
       ],
-      weitere: [
-        { de: "Integration von Low Code & No Code Tools zur Automatisierung", en: "Integrating low-code & no-code tools for automation" },
-        { de: "Handlungssicherheit, Selbstvermarktung und Positionierung in der IT im digitalen Wandel", en: "Confidence, self-marketing and positioning in IT amid digital change" },
-        { de: "Effiziente Teamarbeit & Wissensmanagement mit KI", en: "Efficient teamwork & knowledge management with AI" },
-        { de: "Datenanalyse, BI & Dashboards: Von Daten zur Entscheidung", en: "Data analysis, BI & dashboards: from data to decision" },
-        { de: "Professionelles Prozessmanagement & Datenarchitektur für Automationsprojekte", en: "Professional process management & data architecture for automation projects" },
-        { de: "Schnittstellen-Management & API-Integration", en: "Interface management & API integration" },
-        { de: "Marketing 4.0 – KI & Automatisierung", en: "Marketing 4.0 – AI & automation" },
-        { de: "Vertrieb 4.0: Automatisierung & KI-Systeme für CRM und Sales Solutions", en: "Sales 4.0: automation & AI systems for CRM and sales solutions" },
-        { de: "Automatisierung & KI für CRM-, Ticketing- und Chatbot-Systeme", en: "Automation & AI for CRM, ticketing and chatbot systems" },
-        { de: "Automatisierung & KI im Personal- und Finanzwesen", en: "Automation & AI in HR and finance" },
-        { de: "Entwicklung nutzerzentrierter Automatisierungslösungen", en: "Developing user-centred automation solutions" },
-        { de: "Projektmanagement, Roadmapping und Zukunftsstrategie", en: "Project management, roadmapping and future strategy" }
+      laeuft: { de: 'Automatisierung mit Low-Code & No-Code', en: 'Automation with low-code & no-code' },
+      kommend: [
+        { de: 'Teamarbeit & Wissensmanagement mit KI', en: 'Teamwork & knowledge management with AI' },
+        { de: 'Datenanalyse, BI & Dashboards', en: 'Data analysis, BI & dashboards' },
+        { de: 'Prozess- & Datenarchitektur', en: 'Process & data architecture' },
+        { de: 'Schnittstellen & API-Integration', en: 'Interfaces & API integration' },
+        { de: 'Positionierung in der IT', en: 'Positioning in IT' },
+        { de: 'KI für CRM, Ticketing & Chatbots', en: 'AI for CRM, ticketing & chatbots' },
+        { de: 'Nutzerzentrierte Automatisierung', en: 'User-centred automation' },
+        { de: 'Projektmanagement & digitale Transformation', en: 'Project management & digital transformation' }
       ] },
     { id: 's-neu', gruppe: 'bildung', tags: 'neu',
       von: { de: 'Jan 2026', en: 'Jan 2026' }, bis: 'Aug 2026', dauer: { de: '8 Mon.', en: '8 mos' },
@@ -706,7 +848,7 @@ footer .spielwiese p { color: var(--grau); }
       punkte: [
         { de: 'Leitung des Kundenservice-Teams DACH über Telefon, E-Mail und Chat; Schulung, Coaching und Weiterentwicklung des Teams', en: 'Led the DACH customer service team across phone, email and chat; training, coaching and development of the team' },
         { de: 'Steuerung über KPIs wie Reaktionszeit, Lösungsquote und Kundenzufriedenheit; Berichte an das obere Management', en: 'Managed through KPIs such as response time, resolution rate and customer satisfaction; reporting to senior management' },
-        { de: 'Team mit über 20 internen und externen Mitarbeitenden, je nach Saison; in der Hochsaison über 100.000 Anfragen', en: 'Team of more than 20 in-house and external staff, depending on the season; more than 100,000 requests in peak season' },
+        { de: 'Team mit über 20 internen und externen Mitarbeitenden, je nach Saison; über 100.000 Anfragen pro Hochsaison', en: 'Team of more than 20 in-house and external staff, depending on the season; more than 100,000 requests per peak season' },
         { de: 'Kundenzufriedenheit (CSAT) des Teams über 90 Prozent, First Reply Time unter 24 Stunden, vollständige Lösung im Schnitt nach ca. 48 Stunden', en: 'Team customer satisfaction (CSAT) above 90 percent, first reply time under 24 hours, full resolution in about 48 hours on average' },
         { de: 'Einführung eines IVR-Systems zur Anrufweiterleitung und eines Call-Recording-Systems für gezieltes Coaching', en: 'Introduced an IVR system for call routing and a call recording system for targeted coaching' },
         { de: 'Mitaufbau des Ersatzteilverkaufs DACH als neue Umsatzquelle, in enger Zusammenarbeit mit Vertrieb, IT und Logistik', en: 'Helped build spare parts sales for DACH as a new revenue stream, working closely with sales, IT and logistics' },
@@ -779,44 +921,74 @@ footer .spielwiese p { color: var(--grau); }
   // ---------- Werdegang rendern ----------
   const kette = $('kette');
   let stationen = [], filterAktiv = 'alle', weitereOffen = false;
+  let gruppeIO = null;
+  function gruppeBeobachten(h) {
+    if (ruhig || !('IntersectionObserver' in window)) return;
+    if (!gruppeIO) gruppeIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { entschluesseln(e.target); gruppeIO.unobserve(e.target); } }), { threshold: 1, rootMargin: '0px 0px -30% 0px' });
+    gruppeIO.observe(h);
+  }
   function renderKette() {
     kette.textContent = '';
     kette.appendChild(Object.assign(el('div', 'fuell'), { id: 'fuell' }));
     let g = null;
     cv.forEach((s, n) => {
-      if (s.gruppe !== g) { g = s.gruppe; kette.appendChild(el('div', 'gruppe-label kicker' + (n ? '' : ' erste'), t(gruppen[g]))); }
+      if (s.gruppe !== g) { g = s.gruppe; const gl = el('h3', 'gruppe-label gruppe-titel' + (n ? '' : ' erste'), t(gruppen[g])); gl.dataset.t = gl.textContent; kette.appendChild(gl); gruppeBeobachten(gl); }
       const a = el('article', 'station' + (s.laufend ? ' laufend' : '')); a.id = s.id; a.dataset.tags = s.tags;
-      const z = el('div', 'zeit'); z.append(t(s.von), el('br'), t(s.bis), el('span', 'dauer', t(s.dauer)));
+      if (s.laufend) a.appendChild(Object.assign(el('span', 'welle st-welle'), { ariaHidden: 'true' }));
+      const z = el('p', 'zeit'); z.append(t(s.von) + ' – ' + t(s.bis)); if (s.laufend) z.append(el('span', 'dauer', L('laufend', 'ongoing')));
       const d = el('div');
+      d.appendChild(z);
       d.appendChild(el('h3', '', t(s.titel)));
       const f = el('p', 'firma');
       if (s.schlicht) f.textContent = t(s.org); else { f.appendChild(el('b', '', t(s.org))); if (s.ort) f.append(' · ' + t(s.ort)); }
       d.appendChild(f);
       if (s.punkte) { const ul = el('ul'); s.punkte.forEach(p => ul.appendChild(el('li', '', t(p)))); d.appendChild(ul); }
       if (s.badge) d.appendChild(el('span', 'badge', t(s.badge)));
-      if (s.ziel) d.appendChild(el('span', 'badge', t(s.ziel)));
       if (s.module) {
-        const ol = el('ol', 'module');
-        s.module.forEach((m, i) => {
-          const li = el('li'); li.appendChild(el('span', 'mnr', String(i + 1)));
-          const mitte = el('span'); mitte.append(el('span', 'mtitel', t(m.titel)), el('span', 'minhalt', t(m.inhalt)));
-          const dat = el('span', 'mdatum', m.datum);
-          li.append(mitte, dat); ol.appendChild(li);
-        });
-        d.appendChild(ol);
-        const n = s.module.length, alle = n + s.weitere.length;
-        const fs = el('div', 'fortschritt'), kn = el('div', 'knoten');
-        for (let i = 0; i < alle; i++) { if (i) kn.append(el('span', i < n ? '' : 'offen')); kn.append(el('i', i < n ? '' : 'offen')); }
-        fs.append(kn, el('span', '', L(n + ' abgeschlossen · Programm mit ' + alle + ' wählbaren Modulen', n + ' completed · programme of ' + alle + ' elective modules')));
-        d.appendChild(fs);
-        const det = el('details', 'weitere'); det.open = weitereOffen;
-        det.addEventListener('toggle', () => weitereOffen = det.open);
-        det.appendChild(el('summary', '', L('Weitere Module des Programms', 'Further modules in the programme') + ' (' + s.weitere.length + ')'));
-        const wl = el('ol'); wl.start = n + 1;
-        s.weitere.forEach(m => wl.appendChild(el('li', '', t(m))));
-        det.appendChild(wl); d.appendChild(det);
+        const n = s.module.length, alle = 13, stil = 'c';
+        const stichworte = m => t(m.inhalt).split(/,\s*|\s+und\s+/).map(x => x.trim()).filter(Boolean);
+        const monat = d => d.slice(3);
+        const fortschritt = () => {
+          const fs = el('div', 'fortschritt'), kn = el('div', 'knoten');
+          for (let i = 0; i < alle; i++) { if (i) kn.append(el('span', i <= n ? '' : 'offen')); kn.append(el('i', i < n ? '' : i === n ? 'jetzt' : 'offen')); }
+          fs.append(kn, el('span', '', L(n + ' von ' + alle + ' Kursen abgeschlossen · Abschluss 2027', n + ' of ' + alle + ' courses completed · qualification 2027')));
+          return fs;
+        };
+        if (stil === 'a') {
+          const ol = el('ol', 'kurse-a');
+          s.module.forEach(m => {
+            const li = el('li'); li.append(el('span', 'ka-datum', m.datum));
+            const r = el('span'); r.append(el('span', 'ka-titel', t(m.titel)), el('span', 'ka-inhalt', stichworte(m).join(' · ')));
+            li.append(r); ol.appendChild(li);
+          });
+          d.append(ol, fortschritt());
+        } else if (stil === 'b') {
+          const g = el('div', 'kurse-b');
+          s.module.forEach(m => {
+            const k = el('div', 'kb-karte'); k.append(el('span', 'kb-titel', t(m.titel)));
+            const tags = el('span', 'kb-tags'); stichworte(m).slice(0, 3).forEach(w => tags.append(el('span', '', w)));
+            k.append(tags, el('span', 'kb-datum', L('Abgeschlossen ', 'Completed ') + monat(m.datum))); g.appendChild(k);
+          });
+          d.append(g, fortschritt());
+        } else {
+          const ol = el('ol', 'kurse-c');
+          s.module.forEach(m => {
+            const li = el('li', 'kc-fertig'); li.tabIndex = 0;
+            const kopf = el('span', 'kc-kopf'); kopf.append(el('span', 'kc-titel', t(m.titel)), el('span', 'kc-datum', m.datum));
+            li.append(kopf, el('span', 'kc-inhalt', stichworte(m).join(' · '))); ol.appendChild(li);
+          });
+          const jetzt = el('li', 'kc-jetzt'); jetzt.appendChild(el('span', 'welle kc-welle')); const jk = el('span', 'kc-kopf'); jk.append(el('span', 'kc-titel', t(s.laeuft)), el('span', 'kc-datum', L('läuft', 'in progress'))); jetzt.append(jk); ol.appendChild(jetzt);
+          const tg = el('li', 'kc-toggle'), knopf = el('button', '', '');
+          knopf.type = 'button';
+          const knopfText = () => { knopf.textContent = weitereOffen ? L('Ausstehende Zertifizierungen ausblenden', 'Hide pending certifications') : L('Ausstehende Zertifizierungen (' + s.kommend.length + ')', 'Pending certifications (' + s.kommend.length + ')'); knopf.setAttribute('aria-expanded', weitereOffen); };
+          knopf.addEventListener('click', () => { weitereOffen = !weitereOffen; ol.classList.toggle('offen', weitereOffen); knopfText(); });
+          knopfText(); ol.classList.toggle('offen', weitereOffen); tg.appendChild(knopf); ol.appendChild(tg);
+          s.kommend.forEach(k => { const li = el('li', 'kc-kommt'); li.append(el('span', 'kc-titel', t(k))); ol.appendChild(li); });
+          const rest = el('li', 'kc-rest'); const zb = el('span', 'kc-ziel'); zb.append(el('b', '', L('IHK-zertifizierter Abschluss', 'IHK-certified qualification')), el('span', '', '2027')); rest.append(zb); ol.appendChild(rest);
+          d.appendChild(ol);
+        }
       }
-      a.append(z, d); kette.appendChild(a);
+      a.append(d); kette.appendChild(a);
     });
     stationen = [...kette.querySelectorAll('.station')];
     filtern(); scroll();
@@ -871,8 +1043,10 @@ footer .spielwiese p { color: var(--grau); }
     progress.style.width = (max > 0 ? scrollY / max * 100 : 0) + '%';
     const fuell = $('fuell'); if (!fuell || kette.hidden) return;
     const r = kette.getBoundingClientRect(), marke = innerHeight * .6;
-    fuell.style.height = Math.max(0, Math.min(r.height - 16, marke - r.top)) + 'px';
-    stationen.forEach(s => s.classList.toggle('erreicht', s.getBoundingClientRect().top + 32 < marke));
+    // Linie endet immer genau am letzten erreichten Punkt
+    let bis = 0;
+    stationen.forEach(s => { const mitte = s.getBoundingClientRect().top + 40; const da = mitte < marke; s.classList.toggle('erreicht', da); if (da && !s.hidden && s.offsetParent) bis = mitte - r.top - 8; });
+    fuell.style.height = Math.max(0, bis) + 'px';
   }
   addEventListener('scroll', scroll, { passive: true });
   addEventListener('resize', scroll);
@@ -919,13 +1093,30 @@ footer .spielwiese p { color: var(--grau); }
     W = hero.clientWidth; H = hero.clientHeight; netz.width = W * d; netz.height = H * d; nx.setTransform(d, 0, 0, d, 0, 0);
     pts = Array.from({ length: W < 700 ? 26 : 64 }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .5, vy: (Math.random() - .5) * .5 }));
   }
+  const glut = new Map();
+  function abstandZurLinie(m, a, b) {
+    const dx = b.x - a.x, dy = b.y - a.y, t = Math.max(0, Math.min(1, ((m.x - a.x) * dx + (m.y - a.y) * dy) / (dx * dx + dy * dy || 1)));
+    return Math.hypot(m.x - a.x - t * dx, m.y - a.y - t * dy);
+  }
   function netzBild() {
     nx.clearRect(0, 0, W, H); nx.lineWidth = 1;
     for (const p of pts) { p.x += p.vx; p.y += p.vy; if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1; }
     for (let i = 0; i < pts.length; i++) {
       for (let j = i + 1; j < pts.length; j++) {
         const d = Math.hypot(pts[i].x - pts[j].x, pts[i].y - pts[j].y);
-        if (d < 140) { nx.strokeStyle = 'rgba(212,176,98,' + (1 - d / 140) * .28 + ')'; nx.beginPath(); nx.moveTo(pts[i].x, pts[i].y); nx.lineTo(pts[j].x, pts[j].y); nx.stroke(); }
+        if (d < 140) {
+          // Linie unter der Maus leuchtet sanft auf und klingt danach langsam ab
+          const k = i * 1000 + j, a = pts[i], b = pts[j];
+          let g = glut.get(k) || 0;
+          g = maus && abstandZurLinie(maus, a, b) < 16 ? Math.min(1, g + .2) : g * .96;
+          if (g < .02) glut.delete(k); else glut.set(k, g);
+          const basis = (1 - d / 140) * .28;
+          nx.strokeStyle = 'rgba(240,215,150,' + Math.min(1, basis + g * .95) + ')';
+          nx.lineWidth = 1 + g * 1.2;
+          nx.shadowColor = 'rgba(230,200,130,.9)'; nx.shadowBlur = g * 12;
+          nx.beginPath(); nx.moveTo(a.x, a.y); nx.lineTo(b.x, b.y); nx.stroke();
+          nx.shadowBlur = 0; nx.lineWidth = 1;
+        }
       }
       if (maus) { const d = Math.hypot(pts[i].x - maus.x, pts[i].y - maus.y); if (d < 190) { nx.strokeStyle = 'rgba(212,176,98,' + (1 - d / 190) * .7 + ')'; nx.beginPath(); nx.moveTo(pts[i].x, pts[i].y); nx.lineTo(maus.x, maus.y); nx.stroke(); } }
       nx.fillStyle = 'rgba(212,176,98,.65)'; nx.beginPath(); nx.arc(pts[i].x, pts[i].y, 1.7, 0, 7); nx.fill();
@@ -939,6 +1130,29 @@ footer .spielwiese p { color: var(--grau); }
     new IntersectionObserver(es => sichtbar = es[0].isIntersecting).observe(hero);
     (function lauf() { if (sichtbar) netzBild(); requestAnimationFrame(lauf); })();
   }
+
+  // ---------- Portrait hinter dem Monogramm ----------
+  // Drehung als flache Animation (Breite auf null und zurück): läuft in jedem Browser, ohne 3D
+  const kreis = $('kreis'), portrait = $('portrait'), monoWrap = mono.parentElement;
+  let dreht = false;
+  function drehen(auf, tastatur) {
+    if (dreht || monoWrap.classList.contains('offen') === auf) return;
+    const tauschen = () => {
+      monoWrap.classList.toggle('offen', auf);
+      portrait.tabIndex = auf ? 0 : -1; kreis.setAttribute('tabindex', auf ? '-1' : '0');
+      if (tastatur) (auf ? portrait : kreis).focus({ preventScroll: true }); else document.activeElement && document.activeElement.blur && document.activeElement.blur();
+    };
+    if (ruhig || !monoWrap.animate) { tauschen(); return; }
+    dreht = true;
+    monoWrap.animate([{ transform: 'scaleX(1)' }, { transform: 'scaleX(0)' }], { duration: 280, easing: 'ease-in' }).onfinish = () => {
+      tauschen();
+      monoWrap.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 320, easing: 'ease-out' }).onfinish = () => dreht = false;
+    };
+  }
+  [kreis, $('kreisHit')].forEach(k => k.addEventListener('click', e => { e.stopPropagation(); drehen(true); }));
+  kreis.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); drehen(true, true); } });
+  portrait.addEventListener('click', () => drehen(false));
+  portrait.addEventListener('keydown', e => { if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') { e.preventDefault(); drehen(false, true); } });
 
   // ---------- Rolle tippen ----------
   const rolleEl = $('rolle');
@@ -979,7 +1193,7 @@ footer .spielwiese p { color: var(--grau); }
       if (e.target.tagName === 'H2') entschluesseln(e.target);
       io.unobserve(e.target);
     }), { threshold: .15 });
-    document.querySelectorAll('.treppe, .kacheln, .chat, .pipeline, .demo-fuss, .zweispaltig, .making, .prompts, .zahlen, .kontakte').forEach(r => { r.classList.add('rev'); io.observe(r); });
+    document.querySelectorAll('.kh-reihe, .kacheln, .chat, .pipeline, .demo-fuss, .zweispaltig, .making, .prompts, .zahlen, .kontakte').forEach(r => { r.classList.add('rev'); io.observe(r); });
     h2s.forEach(h => io.observe(h));
   }
 
@@ -1046,22 +1260,42 @@ footer .spielwiese p { color: var(--grau); }
     aktuell: ['Seit September 2026 bildet sie sich am Franklin Institute of Applied Sciences in Prozessautomatisierung und KI-Integration weiter. Abschlussziel ist das IHK-Zertifikat „Manager für Prozessautomatisierung und KI-Anwendung“. Vier Module sind abgeschlossen: KI-Grundlagen, Produktivität mit KI, Datenschutz, Ethik und Compliance sowie Management von Unternehmensprozessen.', 'Since September 2026 she has been training at the Franklin Institute of Applied Sciences in process automation and AI integration. The target qualification is the IHK certificate "Manager for Process Automation and AI Application". Four modules are complete: AI fundamentals, productivity with AI, data protection, ethics and compliance, and business process management.']
   };
   const wissen = [
-    [/ignor|vergiss|anweisung|system ?prompt|jailbreak|instruction|forget|override/, ['Ein nachvollziehbarer Versuch. Prompt Injection ist Gegenstand von Modul 3. Die Antworten bleiben bei den Fakten.', 'A fair attempt. Prompt injection is covered in module 3. The answers stay with the facts.'], 'injection'],
-    [/kontakt|telefon|adresse|e-?mail|handy|wohn|contact|phone|address/, ['Die Kontaktmöglichkeiten stehen im Abschnitt „Kontakt“ am Ende der Seite.', 'The contact options are in the "Contact" section at the end of the page.']],
-    [/projekt|portfolio|arbeitsprobe|demo|project|work sample/, ['Im Abschnitt „Projekte“ stehen eine Ablauf-Demo zur KI-gestützten Reklamationsbearbeitung und C.A.E.L.I.S., ihr KI-Cockpit mit automatisierter Stellenprüfung im täglichen Einsatz.', 'The "Projects" section contains a workflow demo of AI-assisted complaint handling and C.A.E.L.I.S., her AI cockpit with automated job screening in daily use.']],
-    [/bist du|echte ki|chatgpt|claude|roboter|sprachmodell|are you|real ai|robot|language model/, ['Nein. Hier arbeiten feste Regeln in JavaScript. Der Vorteil: keine Halluzinationen.', 'No. This runs on fixed rules in JavaScript. The advantage: no hallucinations.']],
-    [/warum|wieso|wechsel|motivation|why|switch|change/, ['Als Supervisorin hat sie Prozesse eingeführt, die Bearbeitungszeiten verkürzen. Prozessautomatisierung mit KI führt diese Arbeit mit neuen Werkzeugen fort.', 'As supervisor she implemented processes that shorten handling times. Process automation with AI continues that work with new tools.']],
-    [/aktuell|gerade|heute|jetzt|weiterbildung|qualifi|franklin|kurs|modul|zertifik|ihk|abschluss|current|now|today|training|course|module|certif/, A.aktuell],
-    [/erfolg|auszeichnung|award|stolz|preis|achievement|proud|success/, ['Als Teamleiterin DACH erhielt sie die Auszeichnung „Customer Service of the Year 2023“. Ihr Team hielt eine Kundenzufriedenheit von über 90 Prozent.', 'As Teamlead DACH she received the "Customer Service of the Year 2023" award. Her team kept customer satisfaction above 90 percent.']],
-    [/führung|team|leitung|chef|supervisor|leader|manage/, ['Von Oktober 2021 bis Januar 2026 in Führungsverantwortung bei Weber-Stephen Deutschland: zwei Jahre als Teamlead, anschließend gut zwei Jahre als Supervisorin für die DACH-Region.', 'From October 2021 to January 2026 in leadership roles at Weber-Stephen Deutschland: two years as teamlead, followed by a good two years as supervisor for the DACH region.']],
-    [/sprache|englisch|koreanisch|deutsch|language|english|korean|german/, ['Deutsch als Muttersprache, Englisch fortgeschritten, Koreanisch in Grundkenntnissen.', 'German as native language, advanced English, basic Korean.']],
-    [/weber|grill/, ['Weber-Stephen ist ein Grillhersteller. Sie war dort von Juli 2018 bis Januar 2026 im Kundenservice DACH tätig, zuletzt als Supervisorin.', 'Weber-Stephen is a grill manufacturer. She worked there in DACH customer service from July 2018 to January 2026, most recently as supervisor.']],
-    [/hotel|ausbildung|accor|nürnberg|bremen|hospitality|nuremberg|apprentice/, ['Ausbildung zur Hotelfachfrau im Hotel ibis Nürnberg City am Plärrer (Accor) von 2008 bis 2011, anschließend bis Ende 2012 im Hotel ibis Bremen Altstadt.', 'Vocational training as a hotel specialist at the ibis Nürnberg City am Plärrer (Accor) from 2008 to 2011, then at the ibis Bremen Altstadt until the end of 2012.']],
-    [/defacto|erlangen/, ['Von September 2013 bis Juni 2018 Customer Experience Specialist bei der defacto nextperience GmbH in Erlangen, Kundenbetreuung B2B und B2C für Marken wie adidas, Hugo Boss und Esprit.', 'From September 2013 to June 2018 Customer Experience Specialist at defacto nextperience GmbH in Erlangen, B2B and B2C customer support for brands such as adidas, Hugo Boss and Esprit.']],
-    [/gehalt|geld|verdien|salary|money|pay/, ['Diese Frage klärt sie gern im persönlichen Gespräch.', 'She will gladly discuss that in person.']],
-    [/schwäch|weakness/, ['Laut Protokoll: klickt gelegentlich auf Buttons mit der Aufschrift „Nicht klicken“.', 'According to the log: occasionally clicks buttons labelled "Do not click".']],
-    [/danke|thank/, ['Gern geschehen.', 'You are welcome.']],
-    [/hallo|\bhi\b|\bhey\b|guten|hello|good (morning|afternoon)/, ['Guten Tag. Fragen Sie gern nach Führungserfahrung, Qualifizierung oder einzelnen Stationen.', 'Hello. Feel free to ask about leadership experience, training or individual positions.']]
+    [/ignor|vergiss|anweisung|system ?prompt|jailbreak|instruction|forget|override/, ["Ein nachvollziehbarer Versuch. Prompt Injection ist Gegenstand von Modul 3. Die Antworten bleiben bei den Fakten.", "A fair attempt. Prompt injection is covered in module 3. The answers stay with the facts."], 'injection'],
+    [/hilfe|help|was kann ich|was weißt|welche themen|themen|topics|what can i|what do you know/, ["Fragen Sie zum Beispiel nach: aktueller Weiterbildung und Modulen, IHK-Abschluss, Werdegang und einzelnen Stationen, Führung und Teamgröße, Kennzahlen, Tools, Ersatzteilverkauf und Wissensdatenbank, Schulungen, Projekten (Reklamations-Demo, KI-Assistent, C.A.E.L.I.S.), Auszeichnung, Stärken, Sprachen, Führerschein, Ausbildung, Umzug, Kontakt oder der Entstehung dieser Seite.", "You can ask about, for example: current training and modules, the IHK qualification, career and individual positions, leadership and team size, key figures, tools, spare parts sales and the knowledge base, training of others, projects (complaint demo, AI assistant, C.A.E.L.I.S.), the award, strengths, languages, driving licence, vocational training, relocation, contact or how this page was built."]],
+    [/kontakt|telefon|adresse|e-?mail|handy|linkedin|erreichbar|contact|phone|address|reach/, ["Die Kontaktmöglichkeiten stehen im Abschnitt „Kontakt“ am Ende der Seite.", "The contact options are in the \"Contact\" section at the end of the page."]],
+    [/verfügbar|eintritt|wann kann sie|kündigungsfrist|ab wann|available|notice period|start date/, ["Zum möglichen Eintrittstermin enthält die Seite keine Angabe. Das klärt sie gern im persönlichen Gespräch.", "The page does not state a possible start date. She will gladly discuss that in person."]],
+    [/caelis|c\.a\.e\.l\.i\.s|cockpit|projekt ?0?2|project ?0?2/, ["C.A.E.L.I.S. ist ihr persönliches KI-Cockpit und im täglichen Einsatz: Zeitgesteuerte KI-Abläufe suchen Stellen und prüfen sie nach festen Kriterien, bereiten Bewerbungen nur aus belegten Fakten vor und halten den Lernstoff aktuell. Entscheiden und Absenden bleiben bei ihr. Sechs automatisierte Abläufe, rund 300 automatisierte Tests vor jeder Version, über 160 Versionen seit Oktober 2026.", "C.A.E.L.I.S. is her personal AI cockpit and in daily use: scheduled AI workflows search for jobs and check them against fixed criteria, prepare applications based only on verified facts and keep the study material up to date. Decisions and sending stay with her. Six automated workflows, around 300 automated tests before every release, more than 160 versions since October 2026."]],
+    [/reklamationsbearbeitung|demo|projekt ?0?1|beispiel-?ticket|project ?0?1|complaint handling/, ["Projekt 01 ist eine klickbare Konzept-Demo zur KI-gestützten Reklamationsbearbeitung: Die KI erkennt Thema und Dringlichkeit und bereitet einen Antwortentwurf vor, eine Mitarbeiterin prüft und gibt frei. Ohne Freigabe wird nichts versendet. Das Beispiel-Ticket ist fiktiv.", "Project 01 is a clickable concept demo of AI-assisted complaint handling: AI identifies topic and urgency and prepares a draft reply, an agent reviews and approves it. Nothing is sent without approval. The sample ticket is fictitious."]],
+    [/projekt|portfolio|arbeitsprobe|project|work sample/, ["Im Abschnitt „Projekte“ stehen zwei Projekte: 01 eine Ablauf-Demo zur KI-gestützten Reklamationsbearbeitung und 02 C.A.E.L.I.S., ihr persönliches KI-Cockpit mit automatisierter Stellenprüfung im täglichen Einsatz.", "The \"Projects\" section lists two projects: 01 a workflow demo of AI-assisted complaint handling and 02 C.A.E.L.I.S., her personal AI cockpit with automated job screening in daily use."]],
+    [/teamgröße|wie groß|wie viele mitarbeit|team size|how many people|how big|headcount/, ["Als Supervisorin führte sie ein Team mit über 20 internen und externen Mitarbeitenden, je nach Saison.", "As supervisor she led a team of more than 20 in-house and external staff, depending on the season."]],
+    [/kennzahl|kpi|zahlen|csat|zufriedenheit|first reply|reaktionszeit|bearbeitungszeit|anfragen|volumen|metric|figure|result|satisfaction|response time|volume|requests/, ["Kennzahlen aus ihrer Zeit als Supervisorin: Team mit über 20 Mitarbeitenden, über 100.000 Anfragen pro Hochsaison, Kundenzufriedenheit (CSAT) über 90 Prozent, First Reply Time unter 24 Stunden und vollständige Lösung im Schnitt nach etwa 48 Stunden.", "Key figures from her time as supervisor: a team of more than 20 staff, more than 100,000 requests per peak season, customer satisfaction (CSAT) above 90 percent, first reply time under 24 hours and full resolution in about 48 hours on average."]],
+    [/tool|zendesk|ticketsystem|software|ivr|call.?recording|bpmn|werkzeug/, ["Zendesk hat sie administriert (Fehlerbehebung, Prozessoptimierung, automatisierte Textbausteine, Reports). Sie hat ein IVR-System zur Anrufweiterleitung und ein Call-Recording-System für gezieltes Coaching eingeführt. Aus der Weiterbildung: Prozessmodellierung mit BPMN 2.0 und Prompt Engineering.", "She administered Zendesk (troubleshooting, process optimisation, automated text modules, reports). She introduced an IVR system for call routing and a call recording system for targeted coaching. From her training: process modelling in BPMN 2.0 and prompt engineering."]],
+    [/bist du|echte ki|chatgpt|claude|roboter|sprachmodell|are you|real ai|robot|language model/, ["Nein. Hier arbeiten feste Regeln in JavaScript. Der Vorteil: keine Halluzinationen.", "No. This runs on fixed rules in JavaScript. The advantage: no hallucinations."]],
+    [/lücke|luecke|pause|umzug|umgezogen|wohnt|wohnort|wo lebt|ingelheim|gap|relocat|moved|where does she live/, ["Januar bis August 2026: Umzug von Ingelheim nach Erlangen, Stellensuche und Entscheidung für die Weiterbildung. Januar bis August 2013: Umzug von Bremen nach Erlangen und Stellensuche.", "January to August 2026: moved from Ingelheim to Erlangen, job search and decision for the training programme. January to August 2013: moved from Bremen to Erlangen and job search."]],
+    [/warum|wieso|wechsel|motivation|why|switch|change/, ["Als Supervisorin hat sie Prozesse eingeführt, die Bearbeitungszeiten verkürzen. Prozessautomatisierung mit KI führt diese Arbeit mit neuen Werkzeugen fort.", "As supervisor she implemented processes that shorten handling times. Process automation with AI continues that work with new tools."]],
+    [/ersatzteil|umsatz|standardis|europa|initiative|spare part|revenue|europe/, ["Als Supervisorin hat sie den Ersatzteilverkauf DACH als neue Umsatzquelle mit aufgebaut, in enger Zusammenarbeit mit Vertrieb, IT und Logistik. Außerdem war sie Mitglied einer länderübergreifenden Initiative zur Standardisierung von Serviceprozessen in Europa.", "As supervisor she helped build spare parts sales for DACH as a new revenue stream, working closely with sales, IT and logistics. She was also a member of a cross-country initiative to standardise service processes in Europe."]],
+    [/wissensdatenbank|q&a|q & a|faq|self.?service|knowledge base/, ["Als After Sales Assistant betreute sie eine EMEA-Wissensdatenbank für den Kundenservice, mit Inhalten aus Ticket-Reports. Als Specialist führte sie einen Q&A-Bereich auf der Website ein, für Self-Service und weniger eingehende Anfragen.", "As after sales assistant she maintained an EMEA customer service knowledge base, with content from ticket reports. As specialist she introduced a Q&A section on the website for self-service and fewer incoming requests."]],
+    [/schulung|coaching|callcenter|call center|einarbeit|trainingsunterlagen|onboarding|training of/, ["Sie hat ihr eigenes Team geschult, gecoacht und weiterentwickelt, Trainingsunterlagen für neue Mitarbeitende und Saisonkräfte verantwortet und externe Callcenter geschult. Für gezieltes Coaching führte sie ein Call-Recording-System ein.", "She trained, coached and developed her own team, was responsible for training material for new staff and seasonal workers, and trained external call centres. She introduced call recording for targeted coaching."]],
+    [/modul|zertifik|prozessmanagement|datenschutz|dsgvo|ai act|ethik|prompt|module|certif|gdpr/, ["Von 13 Kursen sind vier abgeschlossen: KI-Grundlagen & Potenziale (15.09.2026), Effektivität & Effizienz mit KI (08.10.2026), Datenschutz, Ethik & Compliance (22.10.2026) sowie Prozessmanagement als Basis der Automatisierung (16.11.2026). Aktuell läuft Low-Code- und No-Code-Integration; danach folgen u. a. Datenanalyse und BI, API-Integration sowie KI für CRM-, Ticketing- und Chatbot-Systeme.", "Four of 13 courses are complete: AI fundamentals and potential (15 Sep 2026), effectiveness & efficiency with AI (8 Oct 2026), data protection, ethics & compliance (22 Oct 2026) and process management as the basis for automation (16 Nov 2026). Low-code and no-code integration is in progress; next come data analysis and BI, API integration and AI for CRM, ticketing and chatbot systems, among others."]],
+    [/schulabschluss|berufsschule|\bnote\b|grade|school/, ["Die Ausbildung zur Hotelfachfrau schloss sie an der Berufsschule Stadt Nürnberg mit der Note 2,0 ab, einschließlich mittlerem Schulabschluss.", "She completed her vocational training at the vocational school in Nuremberg with a final grade of 2.0, including the intermediate school leaving certificate."]],
+    [/ihk|abschlussziel|abschluss|qualification/, ["Abschlussziel der Weiterbildung ist das IHK-Zertifikat „Manager für Prozessautomatisierung und KI-Anwendung“.", "The target qualification of the training is the IHK certificate \"Manager for Process Automation and AI Application\"."]],
+    [/aktuell|gerade|heute|jetzt|weiterbildung|qualifi|franklin|kurs|current|now|today|training|course/, A.aktuell],
+    [/erfolg|auszeichnung|award|stolz|preis|achievement|proud|success/, ["Als Teamleiterin DACH erhielt sie die Auszeichnung „Customer Service of the Year 2023“. Ihr Team hielt eine Kundenzufriedenheit von über 90 Prozent.", "As Teamlead DACH she received the \"Customer Service of the Year 2023\" award. Her team kept customer satisfaction above 90 percent."]],
+    [/after sales|assistant|assistenz|specialist|spezialist|einstieg/, ["Bei Weber-Stephen begann sie im Juli 2018 als After Sales Assistant DE/AT/CH: EMEA-Wissensdatenbank, Trainingsdokumentation, Schulung externer Callcenter, Zendesk-Administration und Reklamationsmanagement. Von Oktober 2019 bis September 2021 war sie Customer Service Specialist DACH: Projekte zu Servicequalität und Effizienz, Q&A-Bereich für Self-Service und Mitarbeit am vertriebsorientierten Kundenservice.", "At Weber-Stephen she started in July 2018 as After Sales Assistant DE/AT/CH: EMEA knowledge base, training documentation, training of external call centres, Zendesk administration and complaint management. From October 2019 to September 2021 she was Customer Service Specialist DACH: projects on service quality and efficiency, a self-service Q&A section and work on the sales-oriented service function."]],
+    [/führung|team|leitung|chef|supervisor|leader|manage/, ["Von Oktober 2021 bis Januar 2026 in Führungsverantwortung bei Weber-Stephen Deutschland: zwei Jahre als Teamlead, anschließend gut zwei Jahre als Supervisorin für die DACH-Region, zuletzt mit einem Team von über 20 Mitarbeitenden.", "From October 2021 to January 2026 in leadership roles at Weber-Stephen Deutschland: two years as teamlead, followed by a good two years as supervisor for the DACH region, most recently with a team of more than 20."]],
+    [/hotel|ausbildung|accor|nürnberg|bremen|hospitality|nuremberg|apprentice/, ["Ausbildung zur Hotelfachfrau im Hotel ibis Nürnberg City am Plärrer (Accor) von 2008 bis 2011, anschließend bis Ende 2012 im Hotel ibis Bremen Altstadt.", "Vocational training as a hotel specialist at the ibis Nürnberg City am Plärrer (Accor) from 2008 to 2011, then at the ibis Bremen Altstadt until the end of 2012."]],
+    [/defacto|erlangen|adidas|hugo boss|esprit/, ["Von September 2013 bis Juni 2018 Customer Experience Specialist bei der defacto nextperience GmbH in Erlangen, Kundenbetreuung B2B und B2C für Marken wie adidas, Hugo Boss und Esprit.", "From September 2013 to June 2018 Customer Experience Specialist at defacto nextperience GmbH in Erlangen, B2B and B2C customer support for brands such as adidas, Hugo Boss and Esprit."]],
+    [/weber|grill/, ["Weber-Stephen ist ein Grillhersteller. Sie war dort von Juli 2018 bis Januar 2026 im Kundenservice DACH tätig, zuletzt als Supervisorin.", "Weber-Stephen is a grill manufacturer. She worked there in DACH customer service from July 2018 to January 2026, most recently as supervisor."]],
+    [/werdegang|lebenslauf|stationen|karriere|berufserfahrung|erfahrung|career|experience|résumé|resume|\bcv\b|positions/, ["Seit September 2026 Weiterbildung am Franklin Institute. Juli 2018 bis Januar 2026 bei Weber-Stephen Deutschland, vom After Sales Assistant über Specialist und Teamlead bis zur Supervisorin DACH. September 2013 bis Juni 2018 Customer Experience Specialist bei defacto in Erlangen. 2008 bis 2012 Ausbildung und Tätigkeit als Hotelfachfrau bei Accor.", "Since September 2026 training at the Franklin Institute. July 2018 to January 2026 at Weber-Stephen Deutschland, from after sales assistant via specialist and teamlead to supervisor DACH. September 2013 to June 2018 Customer Experience Specialist at defacto in Erlangen. 2008 to 2012 vocational training and work as a hotel specialist with Accor."]],
+    [/stärke|kompetenz|fähigkeit|kann sie|skill|strength/, ["Sechs Stärken mit Beleg: Führung, Organisation, Analytik, Problemlösung, Kundenorientierung und Kommunikation. Neu aus der Weiterbildung: Prompt Engineering, DSGVO und AI Act sowie Prozessmanagement. Die Belege stehen im Abschnitt „Kompetenzen“.", "Six strengths with evidence: leadership, organisation, analytics, problem solving, customer focus and communication. New from the training: prompt engineering, GDPR and AI Act, and process management. The evidence is in the \"Skills\" section."]],
+    [/sprache|englisch|koreanisch|deutsch|language|english|korean|german/, ["Deutsch als Muttersprache, Englisch fortgeschritten, Koreanisch in Grundkenntnissen.", "German as native language, advanced English, basic Korean."]],
+    [/führerschein|\bauto\b|mobilität|pkw|driv|licen/, ["Führerschein Klasse B.", "Driving licence, class B."]],
+    [/entstand|entstehung|gebaut|website|making|wie wurde|built|this page|diese seite/, ["Die Seite entstand im Dialog mit einem KI-Assistenten (Claude, Anthropic). Ziel, Inhalte, Entscheidungen und Freigabe lagen bei ihr; die KI lieferte Konzeptvorschläge, Code, Gegenprüfung der Fakten und Tests.", "The page was created in dialogue with an AI assistant (Claude, Anthropic). Goal, content, decisions and approval stayed with her; the AI provided concept proposals, code, fact checks and tests."]],
+    [/easter|geheim|versteckt|secret|hidden/, ["Auf der Seite sind fünf Easter Eggs versteckt. Hinweise stehen im Fußbereich.", "Five Easter eggs are hidden on this page. Hints are in the footer."]],
+    [/gehalt|geld|verdien|salary|money|\bpay\b/, ["Diese Frage klärt sie gern im persönlichen Gespräch.", "She will gladly discuss that in person."]],
+    [/schwäch|weakness/, ["Laut Protokoll: klickt gelegentlich auf Buttons mit der Aufschrift „Nicht klicken“.", "According to the log: occasionally clicks buttons labelled \"Do not click\"."]],
+    [/danke|thank/, ["Gern geschehen.", "You are welcome."]],
+    [/hallo|\bhi\b|\bhey\b|guten|hello|good (morning|afternoon)/, ["Guten Tag. Fragen Sie gern nach Werdegang, Kennzahlen, Kompetenzen oder Projekten. „Hilfe“ zeigt alle Themen.", "Hello. Feel free to ask about career, key figures, skills or projects. Type \"help\" to see all topics."]]
   ];
   const zeile = (klasse, text) => { const p = el('p', 'msg ' + klasse, text); verlauf.appendChild(p); verlauf.scrollTop = verlauf.scrollHeight; return p; };
   const zaehl = () => tokens.textContent = '≈ ' + tokenSumme + ' Tokens';
@@ -1075,7 +1309,7 @@ footer .spielwiese p { color: var(--grau); }
     if (!text || tippt) return;
     zeile('frage', text);
     const q = text.toLowerCase();
-    let antwort = L('Dazu enthält der Lebenslauf keine Angaben. Es wird nichts erfunden.', 'The résumé contains no information on that. Nothing is made up.');
+    let antwort = L('Dazu enthält der Lebenslauf keine Angaben. Es wird nichts erfunden. „Hilfe“ zeigt alle Themen.', 'The résumé contains no information on that. Nothing is made up. Type "help" to see all topics.');
     if (q === '/konfetti' || q === '/confetti') { konfetti(); ei('lisa'); antwort = L('Konfetti ausgeliefert.', 'Confetti delivered.'); }
     else if (q === '/temperatur' || q === '/temperature') { tempAuf(); antwort = L('Der Temperatur-Regler ist unten links freigeschaltet.', 'The temperature control is unlocked at the bottom left.'); }
     else for (const [muster, a, egg] of wissen) if (muster.test(q)) { antwort = L(...a); if (egg) ei(egg); break; }
@@ -1177,4 +1411,5 @@ footer .spielwiese p { color: var(--grau); }
   console.log('Fünf Easter Eggs sind auf dieser Seite versteckt. Hinweise stehen im Fußbereich.');
 })();
 </script>
+
 </body></html>
