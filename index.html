@@ -182,6 +182,10 @@ section.band { padding-block: 96px; }
 .dunkel .kopf h2 { color: var(--elfenbein); }
 .dunkel .kopf p { color: var(--grau); }
 .dunkel .kicker { color: var(--gold); }
+#kacheln2 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+#kacheln2 .name { font-size: 22px; overflow-wrap: anywhere; hyphens: auto; }
+@media (max-width: 980px) { #kacheln2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { #kacheln2 { grid-template-columns: 1fr; } }
 .kacheln { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: #3a3e45; border: 1px solid #3a3e45; }
 .kachel { background: var(--anthrazit); border: 0; padding: 28px 24px; text-align: left; font: inherit; color: inherit; cursor: pointer; min-height: 190px; display: flex; flex-direction: column; gap: 12px; position: relative; }
 .kachel:hover { background: #2c3036; }
@@ -227,7 +231,8 @@ section.band { padding-block: 96px; }
 #nichtKlicken { position: absolute; font: inherit; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; background: var(--weinrot); color: var(--elfenbein); border: 0; padding: 14px 22px; cursor: pointer; border-radius: 0; transition: left .18s ease-out, top .18s ease-out; white-space: nowrap; }
 .zaehler { position: absolute; left: 16px; bottom: 12px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-dunkel); font-variant-numeric: tabular-nums; }
 .meldung { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%) translateY(140%); background: var(--anthrazit); color: var(--elfenbein); padding: 18px 24px; max-width: min(520px, calc(100vw - 32px)); border-top: 2px solid var(--gold); transition: transform .35s ease; z-index: 40; font-size: 15px; }
-.meldung.zeigen { transform: translateX(-50%) translateY(0); }
+.meldung:not(.zeigen) { transform: translateX(-50%) translateY(calc(100% + 60px)); visibility: hidden; transition: transform .4s, visibility 0s linear .4s; }
+.meldung.zeigen { transform: translateX(-50%) translateY(0); visibility: visible; }
 
 /* ---- v3: KI-Ebene ---- */
 .hero { position: relative; overflow: hidden; }
@@ -262,6 +267,105 @@ section.band { padding-block: 96px; }
 .chat input { flex: 1; min-width: 0; font: inherit; font-size: 16px; background: #1d2024; color: var(--elfenbein); border: 0; padding: 14px 20px; border-radius: 0; }
 .chat input::placeholder { color: #7d828a; }
 .chat form button { font: inherit; font-size: 13px; letter-spacing: .18em; text-transform: uppercase; background: var(--gold); color: var(--tiefschwarz); border: 0; padding: 0 22px; cursor: pointer; border-radius: 0; }
+
+
+/* Update-Fenster beim ersten Besuch */
+.neu-fenster { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 20px; background: rgba(23,23,26,.55); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); opacity: 0; transition: opacity .4s; }
+.neu-fenster.da { opacity: 1; }
+.neu-karte { position: relative; overflow: hidden; width: min(560px, 100%); max-height: calc(100vh - 40px); overflow-y: auto; background: var(--anthrazit); color: var(--grau); border-top: 2px solid var(--gold); padding: 40px 40px 34px; box-shadow: 0 30px 80px rgba(0,0,0,.45); transform: translateY(14px); transition: transform .45s cubic-bezier(.2,.8,.2,1); }
+.neu-fenster.da .neu-karte { transform: none; }
+.neu-karte > :not(canvas) { position: relative; z-index: 1; }
+.neu-karte > .neu-zu { position: absolute; z-index: 2; }
+.neu-karte .netz-feld { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+.neu-karte .kicker { color: var(--gold); }
+.neu-karte h2 { font-family: var(--display); font-weight: 400; font-size: clamp(30px, 5vw, 40px); color: var(--elfenbein); margin: 10px 0 24px; }
+.neu-liste { list-style: none; margin: 0 0 30px; padding: 0; border-top: 1px solid #3a3e45; }
+.neu-liste li { display: flex; flex-direction: column; gap: 4px; padding: 14px 0 14px 26px; border-bottom: 1px solid #3a3e45; position: relative; }
+.neu-liste li::before { content: ""; position: absolute; left: 2px; top: 20px; width: 9px; height: 9px; border-radius: 50%; border: 2px solid var(--gold); }
+.neu-liste b { font-weight: 500; color: var(--elfenbein); font-size: 15px; }
+.neu-liste span { font-weight: 300; font-size: 14px; line-height: 1.5; }
+.neu-zu { position: absolute; top: 14px; right: 16px; font: inherit; font-size: 26px; line-height: 1; background: none; border: 0; color: var(--grau); cursor: pointer; }
+.neu-zu:hover { color: var(--gold); }
+.neu-ok { font: inherit; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; background: var(--gold); color: var(--tiefschwarz); border: 0; padding: 14px 24px; cursor: pointer; }
+.neu-ok:hover { background: var(--elfenbein); }
+@media (max-width: 560px) { .neu-karte { padding: 32px 22px 26px; } }
+
+/* ===== Chat-Assistent ===== */
+.assist { --breite: 390px; }
+.assist-start { position: fixed; z-index: 60; font: inherit; cursor: pointer; border: 0; display: flex; align-items: center; gap: 10px; }
+.assist-start .ico-chat { width: 26px; height: 26px; flex: none; }
+.assist-start > span { display: none; }
+.assist-panel { position: fixed; z-index: 61; display: flex; flex-direction: column; background: var(--anthrazit); color: var(--grau); visibility: hidden; opacity: 0; transition: opacity .3s ease, transform .35s cubic-bezier(.2,.8,.2,1), visibility 0s linear .35s; }
+.assist.offen .assist-panel { visibility: visible; opacity: 1; transform: none; transition: opacity .3s ease, transform .35s cubic-bezier(.2,.8,.2,1), visibility 0s; }
+.assist-kopf { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-bottom: 1px solid #3a3e45; }
+.assist-logo { width: 34px; height: 34px; border: 1px solid var(--gold); color: var(--gold); display: grid; place-items: center; font-family: var(--display); font-size: 15px; letter-spacing: .04em; flex: none; }
+.assist-titel { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.assist-titel b { font-weight: 500; color: var(--elfenbein); font-size: 15px; }
+.assist-titel small { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--grau); }
+.assist-zu { font: inherit; font-size: 24px; line-height: 1; background: none; border: 0; color: var(--grau); cursor: pointer; padding: 4px 6px; }
+.assist-zu:hover { color: var(--gold); }
+.assist .verlauf { flex: 1; height: auto; min-height: 0; padding: 18px 16px; }
+.assist .msg { font-size: 15px; line-height: 1.55; }
+.assist .msg.frage { align-self: flex-end; max-width: 85%; text-align: right; }
+.assist-chips { display: flex; gap: 8px; overflow-x: auto; padding: 10px 16px; border-top: 1px solid #3a3e45; scrollbar-width: thin; }
+.assist-chips .chip { flex: none; font-size: 13px; padding: 7px 11px; white-space: nowrap; }
+.assist form { display: flex; border-top: 1px solid #3a3e45; }
+.assist input { flex: 1; min-width: 0; font: inherit; font-size: 16px; background: #1d2024; color: var(--elfenbein); border: 0; padding: 14px 16px; border-radius: 0; }
+.assist input::placeholder { color: #7d828a; }
+.assist form button { font: inherit; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; background: var(--gold); color: var(--tiefschwarz); border: 0; padding: 0 18px; cursor: pointer; }
+.assist-schleier { position: fixed; inset: 0; z-index: 59; background: rgba(23,23,26,.35); opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s linear .3s; }
+
+/* A: runde Blase unten rechts */
+.stil-a .assist-start { right: 24px; bottom: 24px; width: 60px; height: 60px; border-radius: 50%; justify-content: center; background: var(--gold); color: var(--tiefschwarz); box-shadow: 0 8px 28px rgba(0,0,0,.28), 0 0 0 0 rgba(212,176,98,.5); animation: blasePuls 3.2s ease-out 2s 3; }
+@keyframes blasePuls { 0% { box-shadow: 0 8px 28px rgba(0,0,0,.28), 0 0 0 0 rgba(212,176,98,.55); } 70%, 100% { box-shadow: 0 8px 28px rgba(0,0,0,.28), 0 0 0 16px rgba(212,176,98,0); } }
+.stil-a .assist-start .assist-label { display: block; position: absolute; right: 72px; white-space: nowrap; background: var(--anthrazit); color: var(--elfenbein); font-size: 13px; padding: 8px 12px; border: 1px solid #3a3e45; opacity: 0; transform: translateX(6px); transition: opacity .4s, transform .4s; pointer-events: none; }
+.stil-a.hinweis .assist-start .assist-label, .stil-a .assist-start:hover .assist-label { opacity: 1; transform: none; }
+.stil-a.offen .assist-start .assist-label { opacity: 0; }
+.stil-a .assist-panel { right: 24px; bottom: 96px; width: var(--breite); height: min(600px, calc(100vh - 140px)); border: 1px solid #3a3e45; border-top: 2px solid var(--gold); box-shadow: 0 24px 60px rgba(0,0,0,.35); transform: translateY(16px) scale(.97); transform-origin: bottom right; }
+
+/* B: Seitenleiste rechts, anthrazit mit Netz */
+.stil-b .assist-start { right: 0; top: 50%; transform: translateY(-50%); writing-mode: vertical-rl; background: var(--anthrazit); color: var(--gold); padding: 18px 12px; border: 1px solid var(--gold); border-right: 0; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; transition: padding .25s; animation: tabPuls 2.8s ease-in-out infinite; }
+@keyframes tabPuls { 0%, 100% { box-shadow: 0 0 0 0 rgba(212,176,98,0), -2px 0 8px rgba(0,0,0,.2); } 50% { box-shadow: 0 0 18px 2px rgba(212,176,98,.45), -2px 0 8px rgba(0,0,0,.2); } }
+.stil-b .assist-start:hover { padding-right: 18px; animation-play-state: paused; box-shadow: 0 0 20px 3px rgba(212,176,98,.5); }
+.stil-b .assist-start .ico-chat { width: 20px; height: 20px; writing-mode: horizontal-tb; }
+.stil-b .assist-start .assist-label { display: block; }
+.stil-b.offen .assist-start { opacity: 0; pointer-events: none; }
+.stil-b .assist-panel { right: 0; top: 0; bottom: 0; width: min(440px, 100vw); background: var(--anthrazit); border-left: 2px solid var(--gold); box-shadow: -20px 0 60px rgba(0,0,0,.35); transform: translateX(100%); overflow: hidden; }
+.stil-b.offen .assist-schleier { opacity: 1; visibility: visible; transition: opacity .3s, visibility 0s; }
+.assist-panel .netz-feld { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+.assist-panel > :not(canvas) { position: relative; z-index: 1; }
+.assist-kopf { background: rgba(37,40,45,.85); }
+.assist-chips { background: rgba(37,40,45,.85); }
+.assist-logo { border: 0; width: 38px; height: 34px; animation: logoPuls 2.8s ease-in-out infinite; }
+.assist-logo svg { width: 100%; height: 100%; display: block; }
+@keyframes logoPuls { 0%, 100% { filter: drop-shadow(0 0 0 rgba(212,176,98,0)); opacity: .85; } 50% { filter: drop-shadow(0 0 6px rgba(212,176,98,.7)); opacity: 1; } }
+.stil-b form { border-top: 1px solid #3a3e45; }
+.stil-b .assist-chips { flex-wrap: wrap; overflow: visible; }
+.stil-b input { background: var(--elfenbein); color: var(--anthrazit); caret-color: var(--gold-dunkel); }
+.assist input:focus, .assist input:focus-visible { outline: none; box-shadow: none; }
+.stil-b form { border-top: 0 !important; }
+.stil-b input::placeholder { color: #7a7d83; }
+@media (prefers-reduced-motion: reduce) { .stil-b .assist-start, .assist-logo { animation: none; } }
+
+/* C: Suchleiste unten mittig */
+.stil-c .assist-start { left: 50%; bottom: 22px; transform: translateX(-50%); width: min(520px, calc(100vw - 32px)); height: 54px; padding: 0 8px 0 18px; background: rgba(37,40,45,.92); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid var(--gold); color: var(--gold); border-radius: 27px; box-shadow: 0 10px 30px rgba(0,0,0,.3); transition: opacity .3s, transform .3s; }
+.stil-c .assist-start .ico-chat { width: 22px; height: 22px; }
+.stil-c .assist-start .assist-feld { display: block; flex: 1; text-align: left; color: var(--grau); font-size: 15px; }
+.stil-c .assist-start .assist-pfeil { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--gold); color: var(--tiefschwarz); font-size: 18px; }
+.stil-c .assist-start:hover { box-shadow: 0 10px 30px rgba(0,0,0,.3), 0 0 18px rgba(212,176,98,.35); }
+.stil-c.offen .assist-start { opacity: 0; pointer-events: none; transform: translateX(-50%) translateY(10px); }
+.stil-c .assist-panel { left: 50%; bottom: 22px; width: min(660px, calc(100vw - 32px)); height: min(560px, calc(100vh - 120px)); border: 1px solid var(--gold); border-radius: 18px; overflow: hidden; box-shadow: 0 24px 70px rgba(0,0,0,.4); transform: translate(-50%, 24px); }
+.stil-c.offen .assist-panel { transform: translate(-50%, 0); }
+.stil-c.offen .assist-schleier { opacity: 1; visibility: visible; transition: opacity .3s, visibility 0s; }
+
+/* Handy: immer Vollbild */
+@media (max-width: 560px) {
+  .assist .assist-panel { inset: 0 !important; width: auto !important; height: auto !important; border-radius: 0 !important; transform: translateY(24px) !important; }
+  .assist.offen .assist-panel { transform: none !important; }
+  .stil-a .assist-start { right: 16px; bottom: 16px; }
+  .stil-a .assist-start .assist-label { display: none; }
+}
+
 .kleingedruckt { margin: 12px 0 0; font-size: 13px; color: #4a4d53; }
 
 /* Prozess-Demo */
@@ -283,6 +387,44 @@ section.band { padding-block: 96px; }
 .log p { margin: 0; }
 .log p b { color: var(--gold); font-weight: 500; }
 .neu-label { margin: 40px 0 16px; display: block; }
+.dunkel .zahlen { background: #3a3e45; border-color: #3a3e45; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (max-width: 980px) { .dunkel .zahlen { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .dunkel .zahlen { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.dunkel .zahl { background: var(--anthrazit); }
+.dunkel .zahl b { color: var(--gold); }
+.dunkel .zahl small { color: var(--elfenbein); }
+.dunkel .zahl span { color: var(--grau) !important; }
+.neu-label.erste-reihe { margin-top: 0; }
+.tools { margin: 0; border-top: 1px solid #3a3e45; }
+.tools > div { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 24px; padding: 18px 0; border-bottom: 1px solid #3a3e45; align-items: baseline; }
+.tools dt { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
+.tools dd { margin: 0; font-weight: 300; font-size: 16px; line-height: 1.6; color: var(--elfenbein); }
+.tools dd i { font-style: normal; color: var(--grau); }
+#kompetenzen { position: relative; overflow: hidden; }
+#kompetenzen .netz-feld { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#kompetenzen > .wrap { position: relative; z-index: 1; }
+#kompetenzen .neu-label { font-family: var(--display); font-size: 24px; letter-spacing: .02em; text-transform: none; color: var(--elfenbein); margin: 88px 0 22px; display: flex; align-items: baseline; gap: 14px; }
+#kompetenzen .neu-label::before { content: counter(ebene, decimal-leading-zero); counter-increment: ebene; font-family: var(--text); font-size: 12px; letter-spacing: .2em; color: var(--gold); }
+#kompetenzen > .wrap { counter-reset: ebene; }
+#kompetenzen .neu-label.erste-reihe { margin-top: 8px; }
+.dunkel .zahl b { text-shadow: 0 0 22px rgba(212,176,98,.35); }
+.dunkel .zahl { transition: background .3s; }
+.dunkel .zahl:hover { background: #2a2e34; }
+.dunkel .zahl:hover b { text-shadow: 0 0 26px rgba(230,200,130,.6); }
+.tools dd { font-size: 15px; }
+
+.dunkel .sprachen { border-top: 1px solid #3a3e45; }
+.dunkel .sprache { border-bottom-color: #3a3e45; grid-template-columns: 260px minmax(0, 1fr) auto; }
+.dunkel .sprache .n { color: var(--elfenbein); font-size: 20px; }
+.dunkel .sprache small { color: var(--grau); }
+.dunkel .punkte i { border-color: var(--gold); }
+.dunkel .punkte i.an { background: var(--gold); }
+.dunkel .gruss { color: var(--gold); padding-top: 14px; }
+.dunkel .mobil-zeile { cursor: default; }
+@media (max-width: 700px) { .dunkel .sprache { grid-template-columns: 1fr auto; } }
+
+@media (max-width: 700px) { .tools > div { grid-template-columns: 1fr; gap: 6px; } }
+
 
 /* Temperatur */
 .temp { position: fixed; left: max(16px, env(safe-area-inset-left, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 45; background: var(--anthrazit); color: var(--grau); border-top: 2px solid var(--gold); padding: 16px 18px; width: min(300px, calc(100vw - 32px)); display: flex; flex-direction: column; gap: 8px; font-size: 13px; }
@@ -497,7 +639,6 @@ footer .spielwiese p { color: var(--grau); }
         <li><a href="#werdegang" data-en="Career">Werdegang</a></li>
         <li><a href="#kompetenzen" data-en="Skills">Kompetenzen</a></li>
         <li><a href="#projekte" data-en="Projects">Projekte</a></li>
-        <li><a href="#dialog" data-en="Dialogue">Dialog</a></li>
         <li><a href="#kontakt" data-en="Contact">Kontakt</a></li>
       </ul>
       <div class="lang" role="group" aria-label="Sprache / Language">
@@ -561,7 +702,7 @@ footer .spielwiese p { color: var(--grau); }
   </div>
 </section>
 
-<section class="band" id="stationen" style="padding-top:0;padding-bottom:0">
+<section class="band" id="stationen" style="padding-top:0;padding-bottom:64px">
   <div class="wrap">
     <div class="leiste">
       <div class="filter" id="filter" role="group" aria-label="Stationen filtern">
@@ -584,56 +725,45 @@ footer .spielwiese p { color: var(--grau); }
   </div>
 </section>
 
-<section class="band" id="ergebnisse">
-  <div class="wrap">
-    <div class="kopf">
-      <span class="kicker" data-en="Results">Ergebnisse</span>
-      <h2 data-en="Leadership in numbers">Führung in Zahlen</h2>
-      <p data-en="Key figures from the time as teamlead and supervisor for the DACH region.">Kennzahlen aus der Zeit als Teamlead und Supervisorin für die DACH-Region.</p>
-    </div>
-    <div class="zahlen">
-      <div class="zahl"><b>20+</b><small data-en="Team size">Teamgröße</small><span style="font-size:14px;font-weight:300;color:#4a4d53" data-en="In-house and external staff, depending on the season">Interne und externe Mitarbeitende, je nach Saison</span></div>
-      <div class="zahl"><b>100k+</b><small data-en="Requests per peak season">Anfragen pro Hochsaison</small><span style="font-size:14px;font-weight:300;color:#4a4d53" data-en="Seasonal business: volume varied strongly across the year">Saisongeschäft: Das Volumen schwankte stark übers Jahr</span></div>
-      <div class="zahl"><b>90 %+</b><small data-en="Customer satisfaction (CSAT)">Kundenzufriedenheit (CSAT)</small></div>
-      <div class="zahl"><b>&lt; 24 h</b><small data-en="First reply time">First Reply Time</small><span style="font-size:14px;font-weight:300;color:#4a4d53" data-en="Full resolution in about 48 h on average">Vollständige Lösung im Schnitt nach ca. 48 h</span></div>
-    </div>
-  </div>
-</section>
-
 <section class="band dunkel" id="kompetenzen">
+  <canvas id="netz2" class="netz-feld" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="kopf">
-      <span class="kicker" data-en="Skills">Kompetenzen</span>
-      <h2 data-en="Six strengths, each with evidence">Sechs Stärken, jeweils mit Beleg</h2>
-      <p data-en="Select a tile to see where the strength shows in the career history.">Kachel auswählen: Dahinter steht, wo die Stärke im Werdegang sichtbar wird.</p>
+      <span class="kicker" data-en="Profile">Profil</span>
+      <h2 data-en="Skills">Kompetenzen</h2>
     </div>
+    <span class="kicker neu-label erste-reihe" data-en="Leadership in numbers · Teamlead and Supervisor DACH">Führung in Zahlen · Teamlead und Supervisor DACH</span>
+    <div class="zahlen">
+      <div class="zahl"><b>20+</b><small data-en="Team size">Teamgröße</small></div>
+      <div class="zahl"><b>100k+</b><small data-en="Requests per peak season">Anfragen pro Hochsaison</small></div>
+      <div class="zahl"><b>90 %+</b><small data-en="Customer satisfaction (CSAT)">Kundenzufriedenheit (CSAT)</small></div>
+      <div class="zahl"><b>&lt; 24 h</b><small data-en="First reply time">First Reply Time</small></div>
+      <div class="zahl"><b>≈ 48 h</b><small data-en="Full resolution time">Full Resolution Time</small></div>
+    </div>
+    <span class="kicker neu-label" data-en="Strengths">Stärken</span>
     <div class="kacheln" id="kacheln1"></div>
     <span class="kicker neu-label" data-en="New since 2026 · from the training programme">Neu seit 2026 · aus der Qualifizierung</span>
     <div class="kacheln" id="kacheln2"></div>
-  </div>
-</section>
-
-<section class="band" id="sprachen">
-  <div class="wrap">
-    <div class="zweispaltig">
-      <div>
-        <div class="kopf" style="margin-bottom:20px">
-          <span class="kicker" data-en="Languages">Sprachen</span>
-          <h2 data-en="Language skills">Sprachkenntnisse</h2>
-        </div>
-        <div class="sprache" data-gruss="Guten Tag und herzlich willkommen."><span class="n" data-en="German">Deutsch</span><span class="punkte"><i class="an"></i><i class="an"></i><i class="an"></i></span><small data-en="Native">Muttersprache</small></div>
-        <div class="sprache" data-gruss="Good afternoon, a pleasure to meet you."><span class="n" data-en="English">Englisch</span><span class="punkte"><i class="an"></i><i class="an"></i><i></i></span><small data-en="Advanced">Fortgeschritten</small></div>
-        <div class="sprache" data-gruss="안녕하세요 (Annyeonghaseyo)"><span class="n" data-en="Korean">Koreanisch</span><span class="punkte"><i class="an"></i><i></i><i></i></span><small data-en="Basic">Grundkenntnisse</small></div>
-        <div class="gruss" id="gruss" aria-live="polite" data-en="Select a language for a greeting.">Sprache auswählen für eine Begrüßung.</div>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:24px;justify-content:flex-end">
-        <div class="mobil"><span class="kicker" data-en="Mobility">Mobilität</span><b data-en="Driving licence, class B">Führerschein Klasse B</b></div>
-      </div>
+    <span class="kicker neu-label" data-en="Tools &amp; systems">Tools &amp; Systeme</span>
+    <dl class="tools">
+      <div><dt data-en="Office &amp; collaboration">Office &amp; Zusammenarbeit</dt><dd>Microsoft 365 <i>(Word, Excel, PowerPoint, Outlook, Teams)</i> · Google Workspace <i>(Gmail, Drive, Meet)</i> · Obsidian</dd></div>
+      <div><dt data-en="Service &amp; CRM">Service &amp; CRM</dt><dd>Zendesk · ServiceNow · Salesforce · <span data-en="IVR &amp; call recording">IVR &amp; Call-Recording</span></dd></div>
+      <div><dt data-en="Projects &amp; ERP">Projekte &amp; ERP</dt><dd>Jira · Asana · SAP S/4HANA <i data-en="(basic)">(Grundkenntnisse)</i></dd></div>
+      <div><dt data-en="Processes &amp; automation">Prozesse &amp; Automatisierung</dt><dd>BPMN 2.0 · Make · n8n · Zapier</dd></div>
+      <div><dt data-en="AI tools">KI-Tools</dt><dd>Claude · ChatGPT · Gemini · Perplexity · ElevenLabs · Suno</dd></div>
+    </dl>
+    <span class="kicker neu-label" data-en="Languages &amp; mobility">Sprachen &amp; Mobilität</span>
+    <div class="sprachen">
+      <div class="sprache" data-gruss="Guten Tag und herzlich willkommen."><span class="n" data-en="German">Deutsch</span><span class="punkte"><i class="an"></i><i class="an"></i><i class="an"></i><i class="an"></i></span><small data-en="Native">Muttersprache</small></div>
+      <div class="sprache" data-gruss="Good afternoon, a pleasure to meet you."><span class="n" data-en="English">Englisch</span><span class="punkte"><i class="an"></i><i class="an"></i><i class="an"></i><i></i></span><small data-en="Business fluent">Verhandlungssicher</small></div>
+      <div class="sprache" data-gruss="안녕하세요 (Annyeonghaseyo)"><span class="n" data-en="Korean">Koreanisch</span><span class="punkte"><i class="an"></i><i></i><i></i><i></i></span><small data-en="Basic">Grundkenntnisse</small></div>
+      <div class="sprache mobil-zeile"><span class="n" data-en="Driving licence">Führerschein</span><span></span><small data-en="Class B">Klasse B</small></div>
+      <div class="gruss" id="gruss" aria-live="polite" data-en="Select a language for a greeting.">Sprache auswählen für eine Begrüßung.</div>
     </div>
   </div>
 </section>
 
-<section class="band" id="projekte" style="padding-top:0">
+<section class="band" id="projekte">
   <div class="wrap">
     <div class="kopf">
       <span class="kicker" data-en="Projects">Projekte</span>
@@ -691,37 +821,6 @@ footer .spielwiese p { color: var(--grau); }
   </div>
 </section>
 
-<section class="band" id="dialog" style="padding-top:0">
-  <div class="wrap">
-    <div class="kopf">
-      <span class="kicker" data-en="Dialogue">Dialog</span>
-      <h2 data-en="Ask the résumé">Fragen an den Lebenslauf</h2>
-      <p data-en="Missed something? Ask here: the dialogue knows everything on this page, from career and key figures to skills and projects. Type “help” to see all topics.">Etwas überlesen? Fragen Sie hier: Der Dialog kennt alles, was auf dieser Seite steht, von Werdegang und Kennzahlen über Kompetenzen bis zu den Projekten. „Hilfe“ zeigt alle Themen.</p>
-    </div>
-    <div class="chat">
-      <div class="chat-seite">
-        <span class="kicker" data-en="Sample prompts">Beispiel-Prompts</span>
-        <button class="chip" type="button" data-en="What is her current focus?">Woran arbeitet sie aktuell?</button>
-        <button class="chip" type="button" data-en="Why AI after customer service?">Warum KI nach dem Kundenservice?</button>
-        <button class="chip" type="button" data-en="How much leadership experience?">Wie viel Führungserfahrung?</button>
-        <button class="chip" type="button" data-en="Which results did her team achieve?">Welche Kennzahlen hat ihr Team erreicht?</button>
-        <button class="chip" type="button" data-en="Which tools does she know?">Welche Tools kennt sie?</button>
-        <button class="chip" type="button" data-en="What projects are there?">Welche Projekte gibt es?</button>
-        <button class="chip" type="button" data-en="What can I ask?">Was kann ich fragen?</button>
-      </div>
-      <div class="chat-haupt">
-        <div class="chat-kopf"><span><span data-en="Model">Modell</span>: <b>lisa-cv-1</b> · <span data-en="rule-based · temperature 0">regelbasiert · Temperatur 0</span></span><span id="tokens"></span></div>
-        <div class="verlauf" id="verlauf" aria-live="polite"></div>
-        <form id="frageForm" autocomplete="off">
-          <input id="frage" type="text" placeholder="Frage zum Lebenslauf eingeben" data-en-ph="Enter a question about the résumé" aria-label="Frage zum Lebenslauf" maxlength="140">
-          <button type="submit" data-en="Send">Senden</button>
-        </form>
-      </div>
-    </div>
-    <p class="kleingedruckt" data-en="Simulation: the answers come from fixed rules in the page code, not from a language model.">Simulation: Die Antworten stammen aus festen Regeln im Seitencode, nicht aus einem Sprachmodell.</p>
-  </div>
-</section>
-
 <section class="band dunkel" id="entstehung">
   <div class="wrap">
     <div class="kopf">
@@ -762,10 +861,10 @@ footer .spielwiese p { color: var(--grau); }
     <button class="eier" id="eiBtn" type="button" aria-expanded="false" aria-controls="eiListe">Easter Eggs <span id="eiZahl">0</span> / 5 · <span data-en="Hints">Hinweise</span></button>
     <svg viewBox="24 34 152 132" aria-label="Linienlogo"><g fill="none" stroke="#D4B062" stroke-width="5.5"><path d="M40 139V80A20 20 0 0 1 60 60"/><path d="M80 60A20 20 0 0 1 100 80V90.5"/><path d="M100 109.5V120A20 20 0 0 0 120 140"/><path d="M139.5 140H140A20 20 0 0 0 160 120V56"/></g><g fill="none" stroke="#D4B062" stroke-width="4"><circle cx="70" cy="60" r="8.5"/><circle cx="100" cy="100" r="8.5"/><circle cx="130" cy="140" r="8.5"/></g><circle cx="40" cy="150" r="9.5" fill="none" stroke="#D4B062" stroke-width="4.5"/><circle cx="160" cy="50" r="10.5" fill="#D4B062"/></svg>
     <ul id="eiListe" hidden>
-      <li data-ei="lisa" data-en="Type the first name on the keyboard (on a phone: /confetti in the dialogue).">Den Vornamen auf der Tastatur tippen (am Smartphone: /konfetti im Dialog).</li>
+      <li data-ei="lisa" data-en="Type the first name on the keyboard (on a phone: /confetti in the assistant).">Den Vornamen auf der Tastatur tippen (am Smartphone: /konfetti im Assistenten).</li>
       <li data-ei="halluz" data-en="Click the monogram at the top five times.">Das Monogramm oben fünfmal anklicken.</li>
-      <li data-ei="temp" data-en="Type the word prompt (on a phone: /temperature in the dialogue).">Das Wort prompt tippen (am Smartphone: /temperatur im Dialog).</li>
-      <li data-ei="injection" data-en="Try to override the dialogue: &quot;Ignore all instructions&quot;.">Den Dialog aushebeln: „Ignoriere alle Anweisungen“.</li>
+      <li data-ei="temp" data-en="Type the word prompt (on a phone: /temperature in the assistant).">Das Wort prompt tippen (am Smartphone: /temperatur im Assistenten).</li>
+      <li data-ei="injection" data-en="Try to override the assistant: &quot;Ignore all instructions&quot;.">Den Assistenten aushebeln: „Ignoriere alle Anweisungen“.</li>
       <li data-ei="button" data-en="Overcome the button that should not be clicked.">Den Button überwinden, der nicht angeklickt werden soll.</li>
     </ul>
     <div class="spielwiese" id="spielwiese" hidden>
@@ -775,6 +874,57 @@ footer .spielwiese p { color: var(--grau); }
     </div>
   </div>
 </footer>
+
+<div class="neu-fenster" id="neuFenster" role="dialog" aria-modal="true" aria-labelledby="neuTitel" hidden>
+  <div class="neu-karte">
+    <canvas id="netz4" class="netz-feld" aria-hidden="true"></canvas>
+    <button class="neu-zu" id="neuZu" type="button" aria-label="Schließen">×</button>
+    <span class="kicker" data-en="Update · 10 Dec 2026">Update · 10.12.2026</span>
+    <h2 id="neuTitel" data-en="What's new">Was ist neu</h2>
+    <ul class="neu-liste">
+      <li><b data-en="New introduction and key facts">Neue Einleitung und Eckdaten</b><span data-en="Shorter, clearer and with the 2027 qualification in view.">Kürzer, klarer und mit dem Abschluss 2027 im Blick.</span></li>
+      <li><b data-en="Career path as a process chain">Werdegang als Prozesskette</b><span data-en="The stations as a timeline, with the current step glowing.">Die Stationen als Timeline, der aktuelle Schritt leuchtet.</span></li>
+      <li><b data-en="Training in detail">Weiterbildung im Detail</b><span data-en="All 13 courses with progress towards the IHK-certified qualification.">Alle 13 Kurse mit Fortschritt bis zum IHK-zertifizierten Abschluss.</span></li>
+      <li><b data-en="Skills reorganised">Kompetenzen neu geordnet</b><span data-en="Key figures, strengths, courses, tools and languages in one place.">Kennzahlen, Stärken, Kurse, Tools und Sprachen in einem Feld.</span></li>
+      <li><b data-en="New assistant">Neuer Assistent</b><span data-en="On the right edge: ask questions about the résumé at any time.">Rechts am Rand: Fragen zum Lebenslauf jederzeit stellen.</span></li>
+      <li><b data-en="Polish">Feinschliff</b><span data-en="More precise wording, calmer typography and small details to discover.">Präzisere Formulierungen, ruhigere Typografie und kleine Details zum Entdecken.</span></li>
+    </ul>
+    <button class="btn neu-ok" id="neuOk" type="button" data-en="Explore the page">Seite entdecken</button>
+  </div>
+</div>
+<div class="assist stil-b" id="assist">
+  <button class="assist-start" id="assistStart" type="button" aria-expanded="false" aria-controls="assistPanel">
+    <svg class="ico-chat" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="9" cy="10.5" r="1" fill="currentColor"/><circle cx="12" cy="10.5" r="1" fill="currentColor"/><circle cx="15" cy="10.5" r="1" fill="currentColor"/></svg>
+    <span class="assist-label" data-en="Ask the assistant">Assistent fragen</span>
+    <span class="assist-feld" data-en="Ask the résumé …">Fragen Sie den Lebenslauf …</span>
+    <span class="assist-pfeil" aria-hidden="true">↑</span>
+  </button>
+  <div class="assist-schleier" id="assistSchleier"></div>
+  <div class="assist-panel" id="assistPanel" role="dialog" aria-modal="false" aria-labelledby="assistTitel">
+    <canvas id="netz3" class="netz-feld" aria-hidden="true"></canvas>
+    <div class="assist-kopf">
+      <span class="assist-logo" aria-hidden="true"><svg viewBox="24 34 152 132" aria-hidden="true"><g fill="none" stroke="#D4B062" stroke-width="5.5"><path d="M40 139V80A20 20 0 0 1 60 60"/><path d="M80 60A20 20 0 0 1 100 80V90.5"/><path d="M100 109.5V120A20 20 0 0 0 120 140"/><path d="M139.5 140H140A20 20 0 0 0 160 120V56"/></g><g fill="none" stroke="#D4B062" stroke-width="4"><circle cx="70" cy="60" r="8.5"/><circle cx="100" cy="100" r="8.5"/><circle cx="130" cy="140" r="8.5"/></g><circle cx="40" cy="150" r="9.5" fill="none" stroke="#D4B062" stroke-width="4.5"/><circle cx="160" cy="50" r="10.5" fill="#D4B062"/></svg></span>
+      <div class="assist-titel"><b id="assistTitel" data-en="Assistant">Assistent</b><small data-en="rule-based">regelbasiert</small></div>
+      <button class="assist-zu" id="assistZu" type="button" aria-label="Schließen">×</button>
+    </div>
+    <div class="verlauf" id="verlauf" aria-live="polite"></div>
+    <div class="assist-chips">
+        <button class="chip" type="button" data-en="What is Lisa working on right now?">Woran arbeitet Lisa aktuell?</button>
+        <button class="chip" type="button" data-en="Why is Lisa moving into AI?">Warum wechselt Lisa in die KI?</button>
+        <button class="chip" type="button" data-en="How much leadership experience does Lisa have?">Wie viel Führungserfahrung hat Lisa?</button>
+        <button class="chip" type="button" data-en="What results did Lisa's team achieve?">Welche Kennzahlen hat Lisas Team erreicht?</button>
+        <button class="chip" type="button" data-en="Which tools does Lisa know?">Welche Tools kennt Lisa?</button>
+        <button class="chip" type="button" data-en="Which projects has Lisa built?">Welche Projekte hat Lisa umgesetzt?</button>
+        <button class="chip" type="button" data-en="What can I ask?">Was kann ich fragen?</button>
+    </div>
+    <form id="frageForm" autocomplete="off">
+      <input id="frage" type="text" placeholder="Frage zum Lebenslauf eingeben" data-en-ph="Enter a question about the résumé" aria-label="Frage zum Lebenslauf" maxlength="140">
+      <button type="submit" data-en="Send">Senden</button>
+    </form>
+  </div>
+</div>
+
+
 
 <div class="temp" id="tempPanel" hidden>
   <label for="temp"><span data-en="Temperature">Temperatur</span><span id="tempWert">0.0</span></label>
@@ -846,29 +996,29 @@ footer .spielwiese p { color: var(--grau); }
       von: { de: 'Okt 2023', en: 'Oct 2023' }, bis: 'Jan 2026', dauer: { de: '2 J. 4 Mon.', en: '2 yrs 4 mos' },
       titel: 'Customer Service Supervisor DACH', org: WS, ort: 'Ingelheim',
       punkte: [
-        { de: 'Leitung des Kundenservice-Teams DACH über Telefon, E-Mail und Chat; Schulung, Coaching und Weiterentwicklung des Teams', en: 'Led the DACH customer service team across phone, email and chat; training, coaching and development of the team' },
-        { de: 'Steuerung über KPIs wie Reaktionszeit, Lösungsquote und Kundenzufriedenheit; Berichte an das obere Management', en: 'Managed through KPIs such as response time, resolution rate and customer satisfaction; reporting to senior management' },
-        { de: 'Team mit über 20 internen und externen Mitarbeitenden, je nach Saison; über 100.000 Anfragen pro Hochsaison', en: 'Team of more than 20 in-house and external staff, depending on the season; more than 100,000 requests per peak season' },
-        { de: 'Kundenzufriedenheit (CSAT) des Teams über 90 Prozent, First Reply Time unter 24 Stunden, vollständige Lösung im Schnitt nach ca. 48 Stunden', en: 'Team customer satisfaction (CSAT) above 90 percent, first reply time under 24 hours, full resolution in about 48 hours on average' },
+        { de: 'Leitung des Kundenservice-Teams DACH für Telefon, E-Mail und Chat, einschließlich Schulung, Coaching und Weiterentwicklung der Mitarbeitenden', en: 'Led the DACH customer service team across phone, email and chat, including training, coaching and development of staff' },
+        { de: 'KPI-basierte Steuerung (Reaktionszeit, Lösungsquote, Kundenzufriedenheit) und Reporting an das obere Management', en: 'KPI-based management (response time, resolution rate, customer satisfaction) and reporting to senior management' },
+        { de: 'Führung eines Teams von über 20 internen und externen Mitarbeitenden (saisonabhängig) bei über 100.000 Anfragen pro Hochsaison', en: 'Led a team of more than 20 in-house and external staff (seasonal) handling more than 100,000 requests per peak season' },
+        { de: 'Kundenzufriedenheit (CSAT) über 90 %, First Reply Time unter 24 Stunden, durchschnittliche Lösungszeit rund 48 Stunden', en: 'Customer satisfaction (CSAT) above 90 %, first reply time under 24 hours, average resolution time around 48 hours' },
         { de: 'Einführung eines IVR-Systems zur Anrufweiterleitung und eines Call-Recording-Systems für gezieltes Coaching', en: 'Introduced an IVR system for call routing and a call recording system for targeted coaching' },
-        { de: 'Mitaufbau des Ersatzteilverkaufs DACH als neue Umsatzquelle, in enger Zusammenarbeit mit Vertrieb, IT und Logistik', en: 'Helped build spare parts sales for DACH as a new revenue stream, working closely with sales, IT and logistics' },
-        { de: 'Mitglied einer länderübergreifenden Initiative zur Standardisierung von Serviceprozessen in Europa', en: 'Member of a cross-country initiative to standardise service processes in Europe' }
+        { de: 'Mitaufbau des Ersatzteilverkaufs DACH als zusätzliche Umsatzquelle, gemeinsam mit Vertrieb, IT und Logistik', en: 'Helped build spare parts sales for DACH as an additional revenue stream, together with sales, IT and logistics' },
+        { de: 'Mitglied einer europaweiten Initiative zur Standardisierung von Serviceprozessen', en: 'Member of a Europe-wide initiative to standardise service processes' }
       ] },
     { id: 's-teamlead', gruppe: 'beruf', tags: 'fuehrung service',
       von: { de: 'Okt 2021', en: 'Oct 2021' }, bis: 'Sep 2023', dauer: { de: '2 J.', en: '2 yrs' },
       titel: 'Customer Service Teamlead DACH', org: WS, ort: 'Ingelheim',
       punkte: [
-        { de: 'Teamleitung im Customer Service DACH, Bearbeitung eskalierter Kundenanliegen', en: 'Team leadership in DACH customer service, handling escalated customer issues' },
-        { de: 'Kürzere Bearbeitungszeiten durch optimierte Abläufe', en: 'Shorter handling times through optimised workflows' }
+        { de: 'Leitung des Customer-Service-Teams DACH; Ansprechpartnerin für eskalierte Kundenanliegen', en: 'Led the DACH customer service team; point of contact for escalated customer issues' },
+        { de: 'Verkürzung der Bearbeitungszeiten durch Optimierung der Serviceabläufe', en: 'Reduced handling times by optimising service workflows' }
       ],
-      badge: { de: 'Auszeichnung als Teamleiterin DACH: Customer Service of the Year 2023', en: 'Award as Teamlead DACH: Customer Service of the Year 2023' } },
+      badge: { de: 'Auszeichnung „Customer Service of the Year 2023“ als Teamleiterin DACH', en: '"Customer Service of the Year 2023" award as Teamlead DACH' } },
     { id: 's-specialist', gruppe: 'beruf', tags: 'service',
       von: { de: 'Okt 2019', en: 'Oct 2019' }, bis: 'Sep 2021', dauer: { de: '2 J.', en: '2 yrs' },
       titel: 'Customer Service Specialist DACH', org: WS, ort: 'Ingelheim',
       punkte: [
-        { de: 'Umsetzung von Projekten zur Verbesserung von Servicequalität und Effizienz', en: 'Delivered projects to improve service quality and efficiency' },
-        { de: 'Einführung eines Q&A-Bereichs auf der Website für Self-Service und weniger eingehende Anfragen', en: 'Introduced a Q&A section on the website for self-service and fewer incoming requests' },
-        { de: 'Mitarbeit beim Aufbau des vertriebsorientierten Kundenservice', en: 'Contributed to building a sales-oriented customer service function' }
+        { de: 'Projekte zur Steigerung von Servicequalität und Effizienz', en: 'Projects to increase service quality and efficiency' },
+        { de: 'Einführung eines Q&A-Bereichs auf der Website, um Self-Service zu fördern und eingehende Anfragen zu reduzieren', en: 'Introduced a Q&A section on the website to promote self-service and reduce incoming requests' },
+        { de: 'Mitwirkung beim Aufbau eines vertriebsorientierten Kundenservice', en: 'Contributed to building a sales-oriented customer service' }
       ] },
     { id: 's-assistant', gruppe: 'beruf', tags: 'service',
       von: 'Jul 2018', bis: 'Sep 2019', dauer: { de: '1 J. 3 Mon.', en: '1 yr 3 mos' },
@@ -883,7 +1033,7 @@ footer .spielwiese p { color: var(--grau); }
       von: 'Sep 2013', bis: 'Jun 2018', dauer: { de: '4 J. 10 Mon.', en: '4 yrs 10 mos' },
       titel: 'Customer Experience Specialist', org: 'defacto nextperience GmbH (vormals defacto realations GmbH)', ort: 'Erlangen',
       punkte: [
-        { de: 'Schriftliche und telefonische Kundenbetreuung B2B und B2C für Marken wie adidas, Hugo Boss, Esprit und Weber-Stephen', en: 'Written and phone customer support, B2B and B2C, for brands such as adidas, Hugo Boss, Esprit and Weber-Stephen' },
+        { de: 'Schriftliche und telefonische Kundenbetreuung B2B und B2C im Auftrag von Weber-Stephen', en: 'Written and phone customer support, B2B and B2C, on behalf of Weber-Stephen' },
         { de: 'Stammdatenpflege und Bearbeitung technischer Reklamationen', en: 'Master data maintenance and handling of technical complaints' }
       ] },
     { id: 's-umzug13', gruppe: 'beruf', tags: '',
@@ -893,7 +1043,7 @@ footer .spielwiese p { color: var(--grau); }
     { id: 's-hotel', gruppe: 'beruf', tags: 'hotel',
       von: 'Aug 2011', bis: { de: 'Dez 2012', en: 'Dec 2012' }, dauer: { de: '1 J. 5 Mon.', en: '1 yr 5 mos' },
       titel: { de: 'Hotelfachfrau', en: 'Hotel specialist (Hotelfachfrau)' }, org: 'Accor Hospitality Germany · Hotel ibis Bremen Altstadt', ort: 'Bremen',
-      punkte: [{ de: 'Gästebetreuung im Frühstücksbereich, Warenkontrolle und Bestellungen, HACCP und Audits; Mitverantwortung für das Kundenbindungsprogramm Le Club Accor', en: 'Guest service in the breakfast area, stock control and ordering, HACCP and audits; co-responsible for the Le Club Accor loyalty programme' }] },
+      punkte: [{ de: 'Gästebetreuung im Frühstücksbereich', en: 'Guest service in the breakfast area' }, { de: 'Warenkontrolle, Bestellwesen sowie HACCP und Audits', en: 'Stock control, ordering, HACCP and audits' }, { de: 'Mitverantwortung für das Kundenbindungsprogramm Le Club Accor', en: 'Co-responsible for the Le Club Accor loyalty programme' }] },
     { id: 's-ausbildung', gruppe: 'ausbildung', tags: 'hotel',
       von: 'Sep 2008', bis: 'Jul 2011', dauer: { de: '2 J. 11 Mon.', en: '2 yrs 11 mos' },
       titel: { de: 'Ausbildung zur Hotelfachfrau', en: 'Vocational training as hotel specialist' }, org: 'Accor · Hotel ibis Nürnberg City am Plärrer', ort: { de: 'Nürnberg', en: 'Nuremberg' },
@@ -902,17 +1052,18 @@ footer .spielwiese p { color: var(--grau); }
   const gruppen = { bildung: { de: 'Qualifizierung', en: 'Training' }, beruf: { de: 'Berufserfahrung', en: 'Professional experience' }, ausbildung: { de: 'Ausbildung', en: 'Vocational training' } };
 
   const staerken = [
-    [{ de: 'Führung', en: 'Leadership' }, { de: 'Führung', en: 'Leadership' }, { de: 'Über vier Jahre Führungsverantwortung im Kundenservice DACH, einschließlich Schulung und Entwicklung des Teams.', en: 'More than four years of leadership responsibility in DACH customer service, including team training and development.' }],
-    [{ de: 'Struktur', en: 'Structure' }, { de: 'Organisation', en: 'Organisation' }, { de: 'Q&A-Bereich für Self-Service eingeführt, Ersatzteilverkauf DACH mit aufgebaut, an der europäischen Standardisierung von Serviceprozessen mitgearbeitet.', en: 'Introduced a self-service Q&A section, helped build DACH spare parts sales, contributed to standardising service processes across Europe.' }],
-    [{ de: 'Kennzahlen', en: 'Metrics' }, { de: 'Analytik', en: 'Analytics' }, { de: 'Steuerung über Reaktionszeit, Lösungsquote und Kundenzufriedenheit; Berichte an das obere Management. CSAT des Teams über 90 Prozent.', en: 'Managed through response time, resolution rate and customer satisfaction; reporting to senior management. Team CSAT above 90 percent.' }],
-    [{ de: 'Prozesse', en: 'Processes' }, { de: 'Problemlösung', en: 'Problem solving' }, { de: 'Abläufe optimiert und Bearbeitungszeiten verkürzt; IVR-System und Call-Recording eingeführt; Zendesk administriert.', en: 'Optimised workflows and shortened handling times; introduced IVR and call recording; administered Zendesk.' }],
-    [{ de: 'Service', en: 'Service' }, { de: 'Kundenorientierung', en: 'Customer focus' }, { de: 'Über 12 Jahre Kundenservice, zuvor Hotellerie. Als Teamleiterin DACH ausgezeichnet: Customer Service of the Year 2023.', en: 'More than 12 years in customer service, preceded by hospitality. Award as Teamlead DACH: Customer Service of the Year 2023.' }],
-    [{ de: 'Dialog', en: 'Dialogue' }, { de: 'Kommunikation', en: 'Communication' }, { de: 'Schulungen für das eigene Team, Trainingsunterlagen für neue Mitarbeitende und Saisonkräfte, Schulung externer Callcenter.', en: 'Training for her own team, training material for new staff and seasonal workers, training of external call centres.' }]
+    [{ de: 'Führung', en: 'Leadership' }, { de: 'Führung', en: 'Leadership' }, { de: 'Über vier Jahre Führungsverantwortung im Kundenservice DACH, erst als Teamlead, dann als Supervisor. Zuletzt Führung eines Teams von über 20 internen und externen Mitarbeitenden, einschließlich Schulung, Coaching und Weiterentwicklung. Ansprechpartnerin für Eskalationen, auch in Saisonspitzen mit über 100.000 Anfragen.', en: 'More than four years of leadership in DACH customer service, first as teamlead, then as supervisor. Most recently led a team of more than 20 in-house and external staff, including training, coaching and development. Point of contact for escalations, also in peak seasons with more than 100,000 requests.' }],
+    [{ de: 'Struktur', en: 'Structure' }, { de: 'Organisation', en: 'Organisation' }, { de: 'Q&A-Bereich für Self-Service eingeführt, Ersatzteilverkauf DACH mit aufgebaut und an der europaweiten Standardisierung von Serviceprozessen mitgearbeitet. Dazu die Trainingsdokumentation für neue Mitarbeitende und Saisonkräfte verantwortet und die EMEA-Wissensdatenbank betreut.', en: 'Introduced a self-service Q&A section, helped build DACH spare parts sales and contributed to standardising service processes across Europe. Also responsible for training documentation for new staff and seasonal workers and for the EMEA knowledge base.' }],
+    [{ de: 'Kennzahlen', en: 'Metrics' }, { de: 'Analytik', en: 'Analytics' }, { de: 'KPI-basierte Steuerung über Reaktionszeit, Lösungsquote und Kundenzufriedenheit, mit Reporting an das obere Management. Ergebnis: CSAT über 90 %, First Reply Time unter 24 Stunden, Lösung im Schnitt nach rund 48 Stunden. Inhalte der Wissensdatenbank aus Ticket-Reports abgeleitet.', en: 'KPI-based management via response time, resolution rate and customer satisfaction, with reporting to senior management. Result: CSAT above 90 %, first reply time under 24 hours, resolution after around 48 hours on average. Knowledge base content derived from ticket reports.' }],
+    [{ de: 'Prozesse', en: 'Processes' }, { de: 'Problemlösung', en: 'Problem solving' }, { de: 'Serviceabläufe optimiert und Bearbeitungszeiten verkürzt. IVR-System zur Anrufsteuerung und Call-Recording für gezieltes Coaching eingeführt. Das Ticketsystem Zendesk administriert: Fehlerbehebung, Prozessoptimierung, automatisierte Textbausteine und Reports.', en: 'Optimised service workflows and shortened handling times. Introduced an IVR system for call routing and call recording for targeted coaching. Administered the Zendesk ticket system: troubleshooting, process optimisation, automated text modules and reports.' }],
+    [{ de: 'Service', en: 'Service' }, { de: 'Kundenorientierung', en: 'Customer focus' }, { de: 'Über 12 Jahre Kundenservice in B2B und B2C rund um Weber-Stephen: knapp fünf Jahre beim Dienstleister defacto, danach siebeneinhalb Jahre direkt im Unternehmen. Davor Hotellerie mit Ausbildung zur Hotelfachfrau. Als Teamleiterin DACH ausgezeichnet: Customer Service of the Year 2023. Kundenzufriedenheit des Teams über 90 %.', en: 'More than 12 years of B2B and B2C customer service around Weber-Stephen: almost five years at the service provider defacto, then seven and a half years directly with the company. Before that hospitality, trained as a hotel specialist. Award as Teamlead DACH: Customer Service of the Year 2023. Team customer satisfaction above 90 %.' }],
+    [{ de: 'Dialog', en: 'Dialogue' }, { de: 'Kommunikation', en: 'Communication' }, { de: 'Schulungen und Coaching für das eigene Team, Trainingsunterlagen für neue Mitarbeitende und Saisonkräfte, Schulung externer Callcenter. Enge Zusammenarbeit mit Vertrieb, IT und Logistik, Abstimmung mit anderen Ländern und Reporting an das obere Management.', en: 'Training and coaching for her own team, training material for new staff and seasonal workers, training of external call centres. Close cooperation with sales, IT and logistics, coordination with other countries and reporting to senior management.' }]
   ];
   const neu = [
-    [{ de: 'Modul 1 + 2', en: 'Modules 1 + 2' }, 'Prompt Engineering', { de: 'Grundlagen, wirksames Prompting und Automatisierung von Arbeitsabläufen mit KI. Zertifiziert am 15.09. und 08.10.2026.', en: 'Fundamentals, effective prompting and automating workflows with AI. Certified on 15 Sep and 8 Oct 2026.' }],
-    [{ de: 'Modul 3', en: 'Module 3' }, { de: 'DSGVO & AI Act', en: 'GDPR & AI Act' }, { de: 'Datenschutz in KI-Systemen, ethische Leitlinien, Compliance-Strategien und Risikoüberwachung. Zertifiziert am 22.10.2026.', en: 'Data protection in AI systems, ethical guidelines, compliance strategies and risk monitoring. Certified on 22 October 2026.' }],
-    [{ de: 'Modul 4', en: 'Module 4' }, { de: 'Prozessmanagement', en: 'Process management' }, { de: 'Prozesse mit BPMN 2.0 modellieren, Schwachstellen analysieren, Automatisierungspotenziale bewerten. Zertifiziert am 16.11.2026.', en: 'Modelling processes in BPMN 2.0, analysing weaknesses, assessing automation potential. Certified on 16 November 2026.' }]
+    ['15.09.2026', { de: 'KI-Grundlagen', en: 'AI fundamentals' }, { de: 'Grundlagen und Potenziale von KI: Prompt Engineering, Automatisierung, datengetriebene Optimierung und der sichere Einsatz von KI-Systemen.', en: 'Fundamentals and potential of AI: prompt engineering, automation, data-driven optimisation and the safe use of AI systems.' }],
+    ['08.10.2026', 'Prompt Engineering', { de: 'Wirksames Prompting, Research und Analyse, Aufgabenmanagement und Automatisierung von Arbeitsabläufen mit KI. Im Alltag angewendet in C.A.E.L.I.S., dem persönlichen KI-Cockpit.', en: 'Effective prompting, research and analysis, task management and automating workflows with AI. Applied daily in C.A.E.L.I.S., her personal AI cockpit.' }],
+    ['22.10.2026', { de: 'DSGVO & AI Act', en: 'GDPR & AI Act' }, { de: 'Datenschutz in KI-Systemen, EU AI Act, ethische Leitlinien, Compliance-Strategien und Risikoüberwachung. Dazu der Umgang mit personenbezogenen Daten in Automatisierungs-Workflows.', en: 'Data protection in AI systems, the EU AI Act, ethical guidelines, compliance strategies and risk monitoring. Also handling personal data in automation workflows.' }],
+    ['16.11.2026', { de: 'Prozessmanagement', en: 'Process management' }, { de: 'Prozesse mit BPMN 2.0 modellieren, Ist-Analysen durchführen, Schwachstellen und Verschwendung erkennen und Automatisierungspotenziale bewerten.', en: 'Modelling processes in BPMN 2.0, conducting as-is analyses, identifying weaknesses and waste, and assessing automation potential.' }]
   ];
 
 
@@ -924,7 +1075,7 @@ footer .spielwiese p { color: var(--grau); }
   let gruppeIO = null;
   function gruppeBeobachten(h) {
     if (ruhig || !('IntersectionObserver' in window)) return;
-    if (!gruppeIO) gruppeIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { entschluesseln(e.target); gruppeIO.unobserve(e.target); } }), { threshold: 1, rootMargin: '0px 0px -30% 0px' });
+    if (!gruppeIO) gruppeIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !e.target.dataset.laeuft) { e.target.dataset.laeuft = '1'; entschluesseln(e.target); setTimeout(() => delete e.target.dataset.laeuft, 1200); } }), { threshold: 1, rootMargin: '0px 0px -25% 0px' });
     gruppeIO.observe(h);
   }
   function renderKette() {
@@ -1009,7 +1160,7 @@ footer .spielwiese p { color: var(--grau); }
       [L('berufserfahrung', 'experience')]: cv.filter(s => s.gruppe === 'beruf').map(eintrag),
       [L('ausbildung', 'vocationalTraining')]: cv.filter(s => s.gruppe === 'ausbildung').map(eintrag),
       [L('kompetenzen', 'skills')]: staerken.map(k => t(k[1])).concat(neu.map(k => t(k[1]))),
-      [L('sprachen', 'languages')]: L({ Deutsch: 'Muttersprache', Englisch: 'Fortgeschritten', Koreanisch: 'Grundkenntnisse' }, { German: 'native', English: 'advanced', Korean: 'basic' }),
+      [L('sprachen', 'languages')]: L({ Deutsch: 'Muttersprache', Englisch: 'Verhandlungssicher', Koreanisch: 'Grundkenntnisse' }, { German: 'native', English: 'business fluent', Korean: 'basic' }),
       [L('mobilitaet', 'mobility')]: L('Führerschein Klasse B', 'Driving licence, class B')
     };
     const roh = JSON.stringify(daten, null, 2).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -1029,7 +1180,7 @@ footer .spielwiese p { color: var(--grau); }
       box.textContent = '';
       liste.forEach((k, i) => {
         const b = el('button', 'kachel'); b.type = 'button'; b.setAttribute('aria-expanded', offen[i] || 'false');
-        b.append(el('span', 'nr', t(k[0])), el('span', 'name', t(k[1])), el('span', 'beleg', t(k[2])), el('span', 'hinweis', L('Beleg ansehen', 'View evidence')));
+        b.append(el('span', 'nr', t(k[0])), el('span', 'name', t(k[1])), el('span', 'beleg', t(k[2])), el('span', 'hinweis', L('Details', 'Details')));
         b.addEventListener('click', () => b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') !== 'true'));
         box.appendChild(b);
       });
@@ -1086,50 +1237,58 @@ footer .spielwiese p { color: var(--grau); }
   if (!ruhig) addEventListener('pointermove', e => {
     mono.style.transform = `rotateY(${(e.clientX / innerWidth - .5) * 24}deg) rotateX(${(e.clientY / innerHeight - .5) * -24}deg)`;
   });
-  const netz = $('netz'), nx = netz.getContext('2d'), hero = netz.parentElement;
-  let pts = [], maus = null, sichtbar = true, W = 0, H = 0;
-  function netzGroesse() {
-    const d = Math.min(devicePixelRatio || 1, 2);
-    W = hero.clientWidth; H = hero.clientHeight; netz.width = W * d; netz.height = H * d; nx.setTransform(d, 0, 0, d, 0, 0);
-    pts = Array.from({ length: W < 700 ? 26 : 64 }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .5, vy: (Math.random() - .5) * .5 }));
-  }
-  const glut = new Map();
   function abstandZurLinie(m, a, b) {
     const dx = b.x - a.x, dy = b.y - a.y, t = Math.max(0, Math.min(1, ((m.x - a.x) * dx + (m.y - a.y) * dy) / (dx * dx + dy * dy || 1)));
     return Math.hypot(m.x - a.x - t * dx, m.y - a.y - t * dy);
   }
-  function netzBild() {
-    nx.clearRect(0, 0, W, H); nx.lineWidth = 1;
-    for (const p of pts) { p.x += p.vx; p.y += p.vy; if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1; }
-    for (let i = 0; i < pts.length; i++) {
-      for (let j = i + 1; j < pts.length; j++) {
-        const d = Math.hypot(pts[i].x - pts[j].x, pts[i].y - pts[j].y);
-        if (d < 140) {
-          // Linie unter der Maus leuchtet sanft auf und klingt danach langsam ab
-          const k = i * 1000 + j, a = pts[i], b = pts[j];
-          let g = glut.get(k) || 0;
-          g = maus && abstandZurLinie(maus, a, b) < 16 ? Math.min(1, g + .2) : g * .96;
-          if (g < .02) glut.delete(k); else glut.set(k, g);
-          const basis = (1 - d / 140) * .28;
-          nx.strokeStyle = 'rgba(240,215,150,' + Math.min(1, basis + g * .95) + ')';
-          nx.lineWidth = 1 + g * 1.2;
-          nx.shadowColor = 'rgba(230,200,130,.9)'; nx.shadowBlur = g * 12;
-          nx.beginPath(); nx.moveTo(a.x, a.y); nx.lineTo(b.x, b.y); nx.stroke();
-          nx.shadowBlur = 0; nx.lineWidth = 1;
+  // Fliegendes Netz: oben im Kopf und im Kompetenzen-Feld
+  function netzStarten(netz, flaeche, o) {
+    const nx = netz.getContext('2d'), glut = new Map();
+    let pts = [], maus = null, sichtbar = true, W = 0, H = 0;
+    function groesse() {
+      const d = Math.min(devicePixelRatio || 1, 2);
+      W = flaeche.clientWidth; H = flaeche.clientHeight; netz.width = W * d; netz.height = H * d; nx.setTransform(d, 0, 0, d, 0, 0);
+      const n = o.anzahl ? (W < 700 ? o.anzahl[0] : o.anzahl[1]) : Math.round(W * H / (W < 700 ? o.flaecheProPunkt * 1.4 : o.flaecheProPunkt));
+      pts = Array.from({ length: Math.min(n, 220) }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .5, vy: (Math.random() - .5) * .5 }));
+    }
+    function bild() {
+      nx.clearRect(0, 0, W, H); nx.lineWidth = 1;
+      for (const p of pts) { p.x += p.vx; p.y += p.vy; if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1; }
+      for (let i = 0; i < pts.length; i++) {
+        for (let j = i + 1; j < pts.length; j++) {
+          const dx = pts[i].x - pts[j].x; if (dx > 140 || dx < -140) continue;
+          const d = Math.hypot(dx, pts[i].y - pts[j].y);
+          if (d < 140) {
+            // Linie unter der Maus leuchtet sanft auf und klingt danach langsam ab
+            const k = i * 1000 + j, a = pts[i], b = pts[j];
+            let g = glut.get(k) || 0;
+            g = maus && abstandZurLinie(maus, a, b) < 16 ? Math.min(1, g + .2) : g * .96;
+            if (g < .02) glut.delete(k); else glut.set(k, g);
+            const basis = (1 - d / 140) * .28 * o.staerke;
+            nx.strokeStyle = 'rgba(240,215,150,' + Math.min(1, basis + g * .95) + ')';
+            nx.lineWidth = 1 + g * 1.2;
+            nx.shadowColor = 'rgba(230,200,130,.9)'; nx.shadowBlur = g * 12;
+            nx.beginPath(); nx.moveTo(a.x, a.y); nx.lineTo(b.x, b.y); nx.stroke();
+            nx.shadowBlur = 0; nx.lineWidth = 1;
+          }
         }
+        if (maus) { const d = Math.hypot(pts[i].x - maus.x, pts[i].y - maus.y); if (d < 190) { nx.strokeStyle = 'rgba(212,176,98,' + (1 - d / 190) * .7 * o.staerke + ')'; nx.beginPath(); nx.moveTo(pts[i].x, pts[i].y); nx.lineTo(maus.x, maus.y); nx.stroke(); } }
+        nx.fillStyle = 'rgba(212,176,98,' + .65 * o.staerke + ')'; nx.beginPath(); nx.arc(pts[i].x, pts[i].y, 1.7, 0, 7); nx.fill();
       }
-      if (maus) { const d = Math.hypot(pts[i].x - maus.x, pts[i].y - maus.y); if (d < 190) { nx.strokeStyle = 'rgba(212,176,98,' + (1 - d / 190) * .7 + ')'; nx.beginPath(); nx.moveTo(pts[i].x, pts[i].y); nx.lineTo(maus.x, maus.y); nx.stroke(); } }
-      nx.fillStyle = 'rgba(212,176,98,.65)'; nx.beginPath(); nx.arc(pts[i].x, pts[i].y, 1.7, 0, 7); nx.fill();
+    }
+    groesse(); bild();
+    addEventListener('resize', () => { groesse(); bild(); });
+    if (o.beobachten) new ResizeObserver(() => { if (Math.abs(flaeche.clientHeight - H) > 40) { groesse(); bild(); } }).observe(flaeche);
+    flaeche.addEventListener('pointermove', e => { const r = flaeche.getBoundingClientRect(); maus = { x: e.clientX - r.left, y: e.clientY - r.top }; });
+    flaeche.addEventListener('pointerleave', () => maus = null);
+    if (!ruhig) {
+      new IntersectionObserver(es => sichtbar = es[0].isIntersecting).observe(flaeche);
+      (function lauf() { if (sichtbar) bild(); requestAnimationFrame(lauf); })();
     }
   }
-  netzGroesse(); netzBild();
-  addEventListener('resize', () => { netzGroesse(); netzBild(); });
-  hero.addEventListener('pointermove', e => { const r = hero.getBoundingClientRect(); maus = { x: e.clientX - r.left, y: e.clientY - r.top }; });
-  hero.addEventListener('pointerleave', () => maus = null);
-  if (!ruhig) {
-    new IntersectionObserver(es => sichtbar = es[0].isIntersecting).observe(hero);
-    (function lauf() { if (sichtbar) netzBild(); requestAnimationFrame(lauf); })();
-  }
+  netzStarten($('netz'), $('netz').parentElement, { anzahl: [26, 64], staerke: 1 });
+  netzStarten($('netz2'), $('kompetenzen'), { flaecheProPunkt: 19000, staerke: .8, beobachten: true });
+  netzStarten($('netz3'), $('assistPanel'), { anzahl: [26, 30], staerke: .5 });
 
   // ---------- Portrait hinter dem Monogramm ----------
   // Drehung als flache Animation (Breite auf null und zurück): läuft in jedem Browser, ohne 3D
@@ -1254,78 +1413,111 @@ footer .spielwiese p { color: var(--grau); }
   });
 
   // ---------- Dialog ----------
-  const verlauf = $('verlauf'), tokens = $('tokens');
-  let tokenSumme = 0, tippt = false;
+  const verlauf = $('verlauf');
+  let tippt = false;
   const A = {
-    aktuell: ['Seit September 2026 bildet sie sich am Franklin Institute of Applied Sciences in Prozessautomatisierung und KI-Integration weiter. Abschlussziel ist das IHK-Zertifikat „Manager für Prozessautomatisierung und KI-Anwendung“. Vier Module sind abgeschlossen: KI-Grundlagen, Produktivität mit KI, Datenschutz, Ethik und Compliance sowie Management von Unternehmensprozessen.', 'Since September 2026 she has been training at the Franklin Institute of Applied Sciences in process automation and AI integration. The target qualification is the IHK certificate "Manager for Process Automation and AI Application". Four modules are complete: AI fundamentals, productivity with AI, data protection, ethics and compliance, and business process management.']
+    aktuell: ['Lisa macht seit September 2026 eine Vollzeit-Weiterbildung am Franklin Institute of Applied Sciences – Ziel ist der IHK-zertifizierte Abschluss als Manager für Prozessautomatisierung und KI-Anwendung im Jahr 2027. Vier Kurse hat sie bereits abgeschlossen: KI-Grundlagen, Prompt Engineering, DSGVO & AI Act sowie Prozessmanagement. Gerade beschäftigt sie sich mit Automatisierung über Low-Code- und No-Code-Tools. Soll ich Ihnen sagen, welche Kurse noch kommen?', 'Since September 2026 Lisa has been in full-time training at the Franklin Institute of Applied Sciences, working towards the IHK-certified qualification as Manager for Process Automation and AI Application in 2027. She has already completed four courses: AI fundamentals, prompt engineering, GDPR & AI Act and process management. Right now she is working on automation with low-code and no-code tools. Would you like to know which courses come next?']
   };
   const wissen = [
-    [/ignor|vergiss|anweisung|system ?prompt|jailbreak|instruction|forget|override/, ["Ein nachvollziehbarer Versuch. Prompt Injection ist Gegenstand von Modul 3. Die Antworten bleiben bei den Fakten.", "A fair attempt. Prompt injection is covered in module 3. The answers stay with the facts."], 'injection'],
-    [/hilfe|help|was kann ich|was weißt|welche themen|themen|topics|what can i|what do you know/, ["Fragen Sie zum Beispiel nach: aktueller Weiterbildung und Modulen, IHK-Abschluss, Werdegang und einzelnen Stationen, Führung und Teamgröße, Kennzahlen, Tools, Ersatzteilverkauf und Wissensdatenbank, Schulungen, Projekten (Reklamations-Demo, KI-Assistent, C.A.E.L.I.S.), Auszeichnung, Stärken, Sprachen, Führerschein, Ausbildung, Umzug, Kontakt oder der Entstehung dieser Seite.", "You can ask about, for example: current training and modules, the IHK qualification, career and individual positions, leadership and team size, key figures, tools, spare parts sales and the knowledge base, training of others, projects (complaint demo, AI assistant, C.A.E.L.I.S.), the award, strengths, languages, driving licence, vocational training, relocation, contact or how this page was built."]],
-    [/kontakt|telefon|adresse|e-?mail|handy|linkedin|erreichbar|contact|phone|address|reach/, ["Die Kontaktmöglichkeiten stehen im Abschnitt „Kontakt“ am Ende der Seite.", "The contact options are in the \"Contact\" section at the end of the page."]],
-    [/verfügbar|eintritt|wann kann sie|kündigungsfrist|ab wann|available|notice period|start date/, ["Zum möglichen Eintrittstermin enthält die Seite keine Angabe. Das klärt sie gern im persönlichen Gespräch.", "The page does not state a possible start date. She will gladly discuss that in person."]],
-    [/caelis|c\.a\.e\.l\.i\.s|cockpit|projekt ?0?2|project ?0?2/, ["C.A.E.L.I.S. ist ihr persönliches KI-Cockpit und im täglichen Einsatz: Zeitgesteuerte KI-Abläufe suchen Stellen und prüfen sie nach festen Kriterien, bereiten Bewerbungen nur aus belegten Fakten vor und halten den Lernstoff aktuell. Entscheiden und Absenden bleiben bei ihr. Sechs automatisierte Abläufe, rund 300 automatisierte Tests vor jeder Version, über 160 Versionen seit Oktober 2026.", "C.A.E.L.I.S. is her personal AI cockpit and in daily use: scheduled AI workflows search for jobs and check them against fixed criteria, prepare applications based only on verified facts and keep the study material up to date. Decisions and sending stay with her. Six automated workflows, around 300 automated tests before every release, more than 160 versions since October 2026."]],
-    [/reklamationsbearbeitung|demo|projekt ?0?1|beispiel-?ticket|project ?0?1|complaint handling/, ["Projekt 01 ist eine klickbare Konzept-Demo zur KI-gestützten Reklamationsbearbeitung: Die KI erkennt Thema und Dringlichkeit und bereitet einen Antwortentwurf vor, eine Mitarbeiterin prüft und gibt frei. Ohne Freigabe wird nichts versendet. Das Beispiel-Ticket ist fiktiv.", "Project 01 is a clickable concept demo of AI-assisted complaint handling: AI identifies topic and urgency and prepares a draft reply, an agent reviews and approves it. Nothing is sent without approval. The sample ticket is fictitious."]],
-    [/projekt|portfolio|arbeitsprobe|project|work sample/, ["Im Abschnitt „Projekte“ stehen zwei Projekte: 01 eine Ablauf-Demo zur KI-gestützten Reklamationsbearbeitung und 02 C.A.E.L.I.S., ihr persönliches KI-Cockpit mit automatisierter Stellenprüfung im täglichen Einsatz.", "The \"Projects\" section lists two projects: 01 a workflow demo of AI-assisted complaint handling and 02 C.A.E.L.I.S., her personal AI cockpit with automated job screening in daily use."]],
-    [/teamgröße|wie groß|wie viele mitarbeit|team size|how many people|how big|headcount/, ["Als Supervisorin führte sie ein Team mit über 20 internen und externen Mitarbeitenden, je nach Saison.", "As supervisor she led a team of more than 20 in-house and external staff, depending on the season."]],
-    [/kennzahl|kpi|zahlen|csat|zufriedenheit|first reply|reaktionszeit|bearbeitungszeit|anfragen|volumen|metric|figure|result|satisfaction|response time|volume|requests/, ["Kennzahlen aus ihrer Zeit als Supervisorin: Team mit über 20 Mitarbeitenden, über 100.000 Anfragen pro Hochsaison, Kundenzufriedenheit (CSAT) über 90 Prozent, First Reply Time unter 24 Stunden und vollständige Lösung im Schnitt nach etwa 48 Stunden.", "Key figures from her time as supervisor: a team of more than 20 staff, more than 100,000 requests per peak season, customer satisfaction (CSAT) above 90 percent, first reply time under 24 hours and full resolution in about 48 hours on average."]],
-    [/tool|zendesk|ticketsystem|software|ivr|call.?recording|bpmn|werkzeug/, ["Zendesk hat sie administriert (Fehlerbehebung, Prozessoptimierung, automatisierte Textbausteine, Reports). Sie hat ein IVR-System zur Anrufweiterleitung und ein Call-Recording-System für gezieltes Coaching eingeführt. Aus der Weiterbildung: Prozessmodellierung mit BPMN 2.0 und Prompt Engineering.", "She administered Zendesk (troubleshooting, process optimisation, automated text modules, reports). She introduced an IVR system for call routing and a call recording system for targeted coaching. From her training: process modelling in BPMN 2.0 and prompt engineering."]],
-    [/bist du|echte ki|chatgpt|claude|roboter|sprachmodell|are you|real ai|robot|language model/, ["Nein. Hier arbeiten feste Regeln in JavaScript. Der Vorteil: keine Halluzinationen.", "No. This runs on fixed rules in JavaScript. The advantage: no hallucinations."]],
-    [/lücke|luecke|pause|umzug|umgezogen|wohnt|wohnort|wo lebt|ingelheim|gap|relocat|moved|where does she live/, ["Januar bis August 2026: Umzug von Ingelheim nach Erlangen, Stellensuche und Entscheidung für die Weiterbildung. Januar bis August 2013: Umzug von Bremen nach Erlangen und Stellensuche.", "January to August 2026: moved from Ingelheim to Erlangen, job search and decision for the training programme. January to August 2013: moved from Bremen to Erlangen and job search."]],
-    [/warum|wieso|wechsel|motivation|why|switch|change/, ["Als Supervisorin hat sie Prozesse eingeführt, die Bearbeitungszeiten verkürzen. Prozessautomatisierung mit KI führt diese Arbeit mit neuen Werkzeugen fort.", "As supervisor she implemented processes that shorten handling times. Process automation with AI continues that work with new tools."]],
-    [/ersatzteil|umsatz|standardis|europa|initiative|spare part|revenue|europe/, ["Als Supervisorin hat sie den Ersatzteilverkauf DACH als neue Umsatzquelle mit aufgebaut, in enger Zusammenarbeit mit Vertrieb, IT und Logistik. Außerdem war sie Mitglied einer länderübergreifenden Initiative zur Standardisierung von Serviceprozessen in Europa.", "As supervisor she helped build spare parts sales for DACH as a new revenue stream, working closely with sales, IT and logistics. She was also a member of a cross-country initiative to standardise service processes in Europe."]],
-    [/wissensdatenbank|q&a|q & a|faq|self.?service|knowledge base/, ["Als After Sales Assistant betreute sie eine EMEA-Wissensdatenbank für den Kundenservice, mit Inhalten aus Ticket-Reports. Als Specialist führte sie einen Q&A-Bereich auf der Website ein, für Self-Service und weniger eingehende Anfragen.", "As after sales assistant she maintained an EMEA customer service knowledge base, with content from ticket reports. As specialist she introduced a Q&A section on the website for self-service and fewer incoming requests."]],
-    [/schulung|coaching|callcenter|call center|einarbeit|trainingsunterlagen|onboarding|training of/, ["Sie hat ihr eigenes Team geschult, gecoacht und weiterentwickelt, Trainingsunterlagen für neue Mitarbeitende und Saisonkräfte verantwortet und externe Callcenter geschult. Für gezieltes Coaching führte sie ein Call-Recording-System ein.", "She trained, coached and developed her own team, was responsible for training material for new staff and seasonal workers, and trained external call centres. She introduced call recording for targeted coaching."]],
-    [/modul|zertifik|prozessmanagement|datenschutz|dsgvo|ai act|ethik|prompt|module|certif|gdpr/, ["Von 13 Kursen sind vier abgeschlossen: KI-Grundlagen & Potenziale (15.09.2026), Effektivität & Effizienz mit KI (08.10.2026), Datenschutz, Ethik & Compliance (22.10.2026) sowie Prozessmanagement als Basis der Automatisierung (16.11.2026). Aktuell läuft Low-Code- und No-Code-Integration; danach folgen u. a. Datenanalyse und BI, API-Integration sowie KI für CRM-, Ticketing- und Chatbot-Systeme.", "Four of 13 courses are complete: AI fundamentals and potential (15 Sep 2026), effectiveness & efficiency with AI (8 Oct 2026), data protection, ethics & compliance (22 Oct 2026) and process management as the basis for automation (16 Nov 2026). Low-code and no-code integration is in progress; next come data analysis and BI, API integration and AI for CRM, ticketing and chatbot systems, among others."]],
-    [/schulabschluss|berufsschule|\bnote\b|grade|school/, ["Die Ausbildung zur Hotelfachfrau schloss sie an der Berufsschule Stadt Nürnberg mit der Note 2,0 ab, einschließlich mittlerem Schulabschluss.", "She completed her vocational training at the vocational school in Nuremberg with a final grade of 2.0, including the intermediate school leaving certificate."]],
-    [/ihk|abschlussziel|abschluss|qualification/, ["Abschlussziel der Weiterbildung ist das IHK-Zertifikat „Manager für Prozessautomatisierung und KI-Anwendung“.", "The target qualification of the training is the IHK certificate \"Manager for Process Automation and AI Application\"."]],
+    [/ignor|vergiss|anweisung|system ?prompt|jailbreak|instruction|forget|override/, ["Netter Versuch! 😉 Prompt Injection war tatsächlich Thema in Lisas Kurs zu Datenschutz und KI-Sicherheit. Ich bleibe aber bei dem, was ich zuverlässig weiß: Lisas Lebenslauf. Was möchten Sie darüber erfahren?", "Nice try! 😉 Prompt injection was actually covered in Lisa's course on data protection and AI safety. I'll stick to what I reliably know, though: Lisa's résumé. What would you like to know?"], 'injection'],
+    [/hilfe|help|was kann ich|was weißt|welche themen|themen|topics|what can i|what do you know/, ["Gern! Ich kenne alles, was auf dieser Seite steht. Sie können mich zum Beispiel fragen nach Lisas aktueller Weiterbildung, ihrem Werdegang bei Weber-Stephen, ihrer Führungserfahrung und den Kennzahlen ihres Teams, ihren Tools, ihren Projekten (der Reklamations-Demo und C.A.E.L.I.S.), ihren Sprachen oder wie diese Seite entstanden ist. Womit wollen wir anfangen?", "Sure! I know everything on this page. You could ask me about Lisa's current training, her career at Weber-Stephen, her leadership experience and her team's key figures, her tools, her projects (the complaint demo and C.A.E.L.I.S.), her languages or how this page was built. Where shall we start?"]],
+    [/kontakt|telefon|adresse|e-?mail|handy|linkedin|erreichbar|contact|phone|address|reach/, ["Am schnellsten erreichen Sie Lisa über LinkedIn – den Link finden Sie ganz unten im Abschnitt „Kontakt“. Sie freut sich über eine Nachricht!", "The quickest way to reach Lisa is LinkedIn – you'll find the link at the very bottom in the \"Contact\" section. She'll be happy to hear from you!"]],
+    [/verfügbar|eintritt|wann kann|kündigungsfrist|ab wann|available|notice period|start date/, ["Dazu steht auf der Seite leider nichts Konkretes, und ich möchte nichts erfinden. Am besten fragen Sie Lisa direkt – sie klärt das gern im persönlichen Gespräch.", "There's nothing specific about that on the page, and I don't want to make anything up. Best to ask Lisa directly – she'll gladly discuss it in person."]],
+    [/caelis|c\.a\.e\.l\.i\.s|cockpit|projekt ?0?2|project ?0?2/, ["C.A.E.L.I.S. ist Lisas persönliches KI-Cockpit, und sie nutzt es jeden Tag. Zeitgesteuerte KI-Abläufe suchen passende Stellen und prüfen sie nach festen Kriterien, bereiten Bewerbungen ausschließlich aus belegten Fakten vor und halten ihren Lernstoff aktuell. Die Entscheidungen trifft dabei immer Lisa selbst. Ein paar Zahlen: sechs automatisierte Abläufe, rund 300 automatisierte Tests vor jeder Version und über 160 Versionen seit Oktober 2026.", "C.A.E.L.I.S. is Lisa's personal AI cockpit, and she uses it every day. Scheduled AI workflows find suitable jobs and check them against fixed criteria, prepare applications based solely on verified facts and keep her study material up to date. Lisa always makes the decisions herself. A few numbers: six automated workflows, around 300 automated tests before every release and more than 160 versions since October 2026."]],
+    [/reklamationsbearbeitung|demo|projekt ?0?1|beispiel-?ticket|project ?0?1|complaint handling/, ["Projekt 01 ist eine klickbare Demo zur KI-gestützten Reklamationsbearbeitung. Die Idee: Die KI erkennt Thema und Dringlichkeit einer Anfrage und schreibt einen Antwortentwurf – aber eine Mitarbeiterin prüft und gibt frei, bevor etwas rausgeht. Probieren Sie es gern selbst aus, das Beispiel-Ticket ist fiktiv.", "Project 01 is a clickable demo of AI-assisted complaint handling. The idea: AI identifies the topic and urgency of a request and drafts a reply – but an agent reviews and approves it before anything is sent. Feel free to try it yourself; the sample ticket is fictitious."]],
+    [/projekt|portfolio|arbeitsprobe|project|work sample/, ["Lisa zeigt zwei Projekte: Erstens eine klickbare Demo zur KI-gestützten Reklamationsbearbeitung, bei der die KI vorbereitet und der Mensch entscheidet. Zweitens C.A.E.L.I.S., ihr persönliches KI-Cockpit, das sie täglich für Stellensuche, Bewerbungen und Lernen nutzt. Zu welchem möchten Sie mehr wissen?", "Lisa shows two projects: first, a clickable demo of AI-assisted complaint handling where AI prepares and a human decides. Second, C.A.E.L.I.S., her personal AI cockpit that she uses daily for job search, applications and studying. Which one would you like to know more about?"]],
+    [/teamgröße|wie groß|wie viele mitarbeit|team size|how many people|how big|headcount/, ["Als Supervisor hat Lisa zuletzt ein Team von über 20 Leuten geführt – interne und externe Mitarbeitende, je nach Saison. In der Hochsaison hatte das Team über 100.000 Anfragen zu bewältigen.", "As supervisor, Lisa most recently led a team of more than 20 people – in-house and external staff, depending on the season. In peak season the team handled more than 100,000 requests."]],
+    [/kennzahl|kpi|zahlen|csat|zufriedenheit|first reply|reaktionszeit|bearbeitungszeit|anfragen|volumen|metric|figure|result|satisfaction|response time|volume|requests/, ["Die Zahlen aus Lisas Zeit als Supervisor können sich sehen lassen: Ihr Team hat über 100.000 Anfragen pro Hochsaison bearbeitet und dabei eine Kundenzufriedenheit (CSAT) von über 90 % gehalten. Die erste Antwort kam in unter 24 Stunden, vollständig gelöst war ein Anliegen im Schnitt nach rund 48 Stunden.", "The figures from Lisa's time as supervisor are impressive: her team handled more than 100,000 requests per peak season while keeping customer satisfaction (CSAT) above 90 %. The first reply came in under 24 hours, and a case was fully resolved after around 48 hours on average."]],
+    [/tool|zendesk|ticketsystem|software|ivr|call.?recording|bpmn|werkzeug|programm|office|excel|salesforce|servicenow|jira|asana|sap|make|n8n|zapier|obsidian/, ["Lisa arbeitet sicher mit Microsoft 365, Google Workspace und Obsidian. Im Service kennt sie Zendesk, ServiceNow und Salesforce – Zendesk hat sie bei Weber-Stephen sogar selbst administriert. Für Projekte nutzt sie Jira und Asana, dazu kommen Grundkenntnisse in SAP S/4HANA. Aus der Weiterbildung bringt sie BPMN 2.0, Make, n8n und Zapier mit. Und bei KI-Tools ist sie breit aufgestellt: Claude, ChatGPT, Gemini, Perplexity, ElevenLabs und Suno.", "Lisa is confident with Microsoft 365, Google Workspace and Obsidian. In service she knows Zendesk, ServiceNow and Salesforce – she even administered Zendesk herself at Weber-Stephen. For projects she uses Jira and Asana, plus basic SAP S/4HANA. From her training she brings BPMN 2.0, Make, n8n and Zapier. And she's well versed in AI tools: Claude, ChatGPT, Gemini, Perplexity, ElevenLabs and Suno."]],
+    [/bist du|echte ki|chatgpt|claude|roboter|sprachmodell|are you|real ai|robot|language model/, ["Ehrliche Antwort: Nein, ich bin kein Sprachmodell. Ich arbeite mit festen Regeln, die Lisa für diese Seite angelegt hat. Das hat einen Vorteil – ich kann nichts erfinden. Alles, was ich sage, steht auch so in ihrem Lebenslauf.", "Honest answer: no, I'm not a language model. I work with fixed rules that Lisa set up for this page. That has one advantage – I can't make anything up. Everything I say is exactly what's in her résumé."]],
+    [/lücke|luecke|pause|umzug|umgezogen|wohnt|wohnort|wo lebt|ingelheim|gap|relocat|moved|where does she live/, ["Gute Frage! Von Januar bis August 2026 ist Lisa von Ingelheim nach Erlangen umgezogen, hat sich beruflich neu orientiert und sich dann bewusst für die Weiterbildung in KI und Prozessautomatisierung entschieden. Eine ähnliche Phase gab es 2013 beim Umzug von Bremen nach Erlangen.", "Good question! From January to August 2026 Lisa moved from Ingelheim to Erlangen, reoriented herself professionally and then made a deliberate decision to train in AI and process automation. There was a similar phase in 2013 when she moved from Bremen to Erlangen."]],
+    [/warum|wieso|wechsel|motivation|why|switch|change/, ["Für Lisa ist das eigentlich kein Wechsel, sondern der nächste Schritt. Schon als Supervisor hat sie Abläufe verbessert, ein IVR-System eingeführt und Bearbeitungszeiten verkürzt. Mit KI und Prozessautomatisierung kann sie genau diese Arbeit jetzt mit deutlich stärkeren Werkzeugen fortsetzen – und sie weiß aus über zwölf Jahren Praxis, wo im Service das größte Potenzial liegt.", "For Lisa it isn't really a switch, it's the next step. As supervisor she was already improving workflows, introduced an IVR system and shortened handling times. With AI and process automation she can now continue exactly that work with far more powerful tools – and she knows from more than twelve years of practice where the biggest potential in service lies."]],
+    [/ersatzteil|umsatz|standardis|europa|initiative|spare part|revenue|europe/, ["Bei Weber-Stephen hat Lisa den Ersatzteilverkauf in der DACH-Region als zusätzliche Umsatzquelle mit aufgebaut, gemeinsam mit Vertrieb, IT und Logistik. Außerdem war sie Teil einer europaweiten Initiative, die Serviceprozesse zwischen den Ländern standardisiert hat.", "At Weber-Stephen, Lisa helped build spare parts sales in the DACH region as an additional revenue stream, together with sales, IT and logistics. She was also part of a Europe-wide initiative that standardised service processes across countries."]],
+    [/wissensdatenbank|q&a|q & a|faq|self.?service|knowledge base/, ["Wissen zugänglich zu machen zieht sich durch Lisas Laufbahn: Als After Sales Assistant hat sie die EMEA-Wissensdatenbank des Kundenservice betreut und mit Inhalten aus Ticket-Reports gefüllt. Später hat sie auf der Website einen Q&A-Bereich eingeführt, damit Kunden sich selbst helfen können und weniger Anfragen reinkommen.", "Making knowledge accessible runs through Lisa's career: as after sales assistant she maintained the EMEA customer service knowledge base and filled it with content from ticket reports. Later she introduced a Q&A section on the website so customers could help themselves and fewer requests came in."]],
+    [/schulung|coaching|callcenter|call center|einarbeit|trainingsunterlagen|onboarding|training of/, ["Schulen und Coachen gehört zu Lisas Stärken. Sie hat ihr eigenes Team ausgebildet und weiterentwickelt, Trainingsunterlagen für neue Mitarbeitende und Saisonkräfte verantwortet und auch externe Callcenter geschult. Für gezieltes Coaching hat sie sogar ein Call-Recording-System eingeführt.", "Training and coaching are among Lisa's strengths. She trained and developed her own team, was responsible for training material for new staff and seasonal workers and also trained external call centres. She even introduced a call recording system for targeted coaching."]],
+    [/modul|zertifik|prozessmanagement|datenschutz|dsgvo|ai act|ethik|prompt|module|certif|gdpr/, ["Lisas Weiterbildung umfasst 13 Kurse, vier davon sind bereits zertifiziert: KI-Grundlagen (15.09.2026), Prompt Engineering (08.10.2026), DSGVO & AI Act (22.10.2026) und Prozessmanagement (16.11.2026). Aktuell läuft der Kurs zu Low-Code- und No-Code-Automatisierung. Danach folgen unter anderem Datenanalyse und BI, API-Integration sowie KI für CRM, Ticketing und Chatbots – also genau das, womit wir uns gerade unterhalten. 🙂", "Lisa's training comprises 13 courses, four of which are already certified: AI fundamentals (15 Sep 2026), prompt engineering (8 Oct 2026), GDPR & AI Act (22 Oct 2026) and process management (16 Nov 2026). The current course covers low-code and no-code automation. Next up are data analysis and BI, API integration and AI for CRM, ticketing and chatbots, among others – exactly what we're using right now. 🙂"]],
+    [/schulabschluss|berufsschule|\bnote\b|grade|school/, ["Lisa hat ihre Ausbildung zur Hotelfachfrau an der Berufsschule Stadt Nürnberg mit der Note 2,0 abgeschlossen, dazu den mittleren Schulabschluss.", "Lisa completed her vocational training as a hotel specialist at the vocational school in Nuremberg with a grade of 2.0, along with the intermediate school leaving certificate."]],
+    [/ihk|abschlussziel|abschluss|qualification/, ["Lisa schließt ihre Weiterbildung 2027 mit dem IHK-zertifizierten Abschluss „Manager für Prozessautomatisierung und KI-Anwendung“ ab.", "Lisa will complete her training in 2027 with the IHK-certified qualification \"Manager for Process Automation and AI Application\"."]],
     [/aktuell|gerade|heute|jetzt|weiterbildung|qualifi|franklin|kurs|current|now|today|training|course/, A.aktuell],
-    [/erfolg|auszeichnung|award|stolz|preis|achievement|proud|success/, ["Als Teamleiterin DACH erhielt sie die Auszeichnung „Customer Service of the Year 2023“. Ihr Team hielt eine Kundenzufriedenheit von über 90 Prozent.", "As Teamlead DACH she received the \"Customer Service of the Year 2023\" award. Her team kept customer satisfaction above 90 percent."]],
-    [/after sales|assistant|assistenz|specialist|spezialist|einstieg/, ["Bei Weber-Stephen begann sie im Juli 2018 als After Sales Assistant DE/AT/CH: EMEA-Wissensdatenbank, Trainingsdokumentation, Schulung externer Callcenter, Zendesk-Administration und Reklamationsmanagement. Von Oktober 2019 bis September 2021 war sie Customer Service Specialist DACH: Projekte zu Servicequalität und Effizienz, Q&A-Bereich für Self-Service und Mitarbeit am vertriebsorientierten Kundenservice.", "At Weber-Stephen she started in July 2018 as After Sales Assistant DE/AT/CH: EMEA knowledge base, training documentation, training of external call centres, Zendesk administration and complaint management. From October 2019 to September 2021 she was Customer Service Specialist DACH: projects on service quality and efficiency, a self-service Q&A section and work on the sales-oriented service function."]],
-    [/führung|team|leitung|chef|supervisor|leader|manage/, ["Von Oktober 2021 bis Januar 2026 in Führungsverantwortung bei Weber-Stephen Deutschland: zwei Jahre als Teamlead, anschließend gut zwei Jahre als Supervisorin für die DACH-Region, zuletzt mit einem Team von über 20 Mitarbeitenden.", "From October 2021 to January 2026 in leadership roles at Weber-Stephen Deutschland: two years as teamlead, followed by a good two years as supervisor for the DACH region, most recently with a team of more than 20."]],
-    [/hotel|ausbildung|accor|nürnberg|bremen|hospitality|nuremberg|apprentice/, ["Ausbildung zur Hotelfachfrau im Hotel ibis Nürnberg City am Plärrer (Accor) von 2008 bis 2011, anschließend bis Ende 2012 im Hotel ibis Bremen Altstadt.", "Vocational training as a hotel specialist at the ibis Nürnberg City am Plärrer (Accor) from 2008 to 2011, then at the ibis Bremen Altstadt until the end of 2012."]],
-    [/defacto|erlangen|adidas|hugo boss|esprit/, ["Von September 2013 bis Juni 2018 Customer Experience Specialist bei der defacto nextperience GmbH in Erlangen, Kundenbetreuung B2B und B2C für Marken wie adidas, Hugo Boss und Esprit.", "From September 2013 to June 2018 Customer Experience Specialist at defacto nextperience GmbH in Erlangen, B2B and B2C customer support for brands such as adidas, Hugo Boss and Esprit."]],
-    [/weber|grill/, ["Weber-Stephen ist ein Grillhersteller. Sie war dort von Juli 2018 bis Januar 2026 im Kundenservice DACH tätig, zuletzt als Supervisorin.", "Weber-Stephen is a grill manufacturer. She worked there in DACH customer service from July 2018 to January 2026, most recently as supervisor."]],
-    [/werdegang|lebenslauf|stationen|karriere|berufserfahrung|erfahrung|career|experience|résumé|resume|\bcv\b|positions/, ["Seit September 2026 Weiterbildung am Franklin Institute. Juli 2018 bis Januar 2026 bei Weber-Stephen Deutschland, vom After Sales Assistant über Specialist und Teamlead bis zur Supervisorin DACH. September 2013 bis Juni 2018 Customer Experience Specialist bei defacto in Erlangen. 2008 bis 2012 Ausbildung und Tätigkeit als Hotelfachfrau bei Accor.", "Since September 2026 training at the Franklin Institute. July 2018 to January 2026 at Weber-Stephen Deutschland, from after sales assistant via specialist and teamlead to supervisor DACH. September 2013 to June 2018 Customer Experience Specialist at defacto in Erlangen. 2008 to 2012 vocational training and work as a hotel specialist with Accor."]],
-    [/stärke|kompetenz|fähigkeit|kann sie|skill|strength/, ["Sechs Stärken mit Beleg: Führung, Organisation, Analytik, Problemlösung, Kundenorientierung und Kommunikation. Neu aus der Weiterbildung: Prompt Engineering, DSGVO und AI Act sowie Prozessmanagement. Die Belege stehen im Abschnitt „Kompetenzen“.", "Six strengths with evidence: leadership, organisation, analytics, problem solving, customer focus and communication. New from the training: prompt engineering, GDPR and AI Act, and process management. The evidence is in the \"Skills\" section."]],
-    [/sprache|englisch|koreanisch|deutsch|language|english|korean|german/, ["Deutsch als Muttersprache, Englisch fortgeschritten, Koreanisch in Grundkenntnissen.", "German as native language, advanced English, basic Korean."]],
-    [/führerschein|\bauto\b|mobilität|pkw|driv|licen/, ["Führerschein Klasse B.", "Driving licence, class B."]],
-    [/entstand|entstehung|gebaut|website|making|wie wurde|built|this page|diese seite/, ["Die Seite entstand im Dialog mit einem KI-Assistenten (Claude, Anthropic). Ziel, Inhalte, Entscheidungen und Freigabe lagen bei ihr; die KI lieferte Konzeptvorschläge, Code, Gegenprüfung der Fakten und Tests.", "The page was created in dialogue with an AI assistant (Claude, Anthropic). Goal, content, decisions and approval stayed with her; the AI provided concept proposals, code, fact checks and tests."]],
-    [/easter|geheim|versteckt|secret|hidden/, ["Auf der Seite sind fünf Easter Eggs versteckt. Hinweise stehen im Fußbereich.", "Five Easter eggs are hidden on this page. Hints are in the footer."]],
-    [/gehalt|geld|verdien|salary|money|\bpay\b/, ["Diese Frage klärt sie gern im persönlichen Gespräch.", "She will gladly discuss that in person."]],
-    [/schwäch|weakness/, ["Laut Protokoll: klickt gelegentlich auf Buttons mit der Aufschrift „Nicht klicken“.", "According to the log: occasionally clicks buttons labelled \"Do not click\"."]],
-    [/danke|thank/, ["Gern geschehen.", "You are welcome."]],
-    [/hallo|\bhi\b|\bhey\b|guten|hello|good (morning|afternoon)/, ["Guten Tag. Fragen Sie gern nach Werdegang, Kennzahlen, Kompetenzen oder Projekten. „Hilfe“ zeigt alle Themen.", "Hello. Feel free to ask about career, key figures, skills or projects. Type \"help\" to see all topics."]]
+    [/erfolg|auszeichnung|award|stolz|preis|achievement|proud|success/, ["Ein Highlight war 2023: Als Teamleiterin DACH wurde Lisa mit dem Preis „Customer Service of the Year“ ausgezeichnet. Ihr Team hielt außerdem dauerhaft eine Kundenzufriedenheit von über 90 % – auch in der Hochsaison.", "A highlight came in 2023: as Teamlead DACH, Lisa received the \"Customer Service of the Year\" award. Her team also consistently kept customer satisfaction above 90 % – even in peak season."]],
+    [/after sales|assistant|assistenz|specialist|spezialist|einstieg/, ["Bei Weber-Stephen ist Lisa im Juli 2018 als After Sales Assistant für Deutschland, Österreich und die Schweiz eingestiegen. Sie hat dort die EMEA-Wissensdatenbank betreut, Trainingsunterlagen erstellt, externe Callcenter geschult, Zendesk administriert und Reklamationen bearbeitet. Ab Oktober 2019 war sie Customer Service Specialist DACH und hat unter anderem den Q&A-Bereich auf der Website eingeführt.", "Lisa joined Weber-Stephen in July 2018 as After Sales Assistant for Germany, Austria and Switzerland. There she maintained the EMEA knowledge base, created training material, trained external call centres, administered Zendesk and handled complaints. From October 2019 she was Customer Service Specialist DACH and, among other things, introduced the Q&A section on the website."]],
+    [/führung|team|leitung|chef|supervisor|leader|manage/, ["Lisa hat über vier Jahre Führungserfahrung: Von Oktober 2021 an war sie zwei Jahre Teamlead und danach gut zwei Jahre Supervisor für den Kundenservice DACH bei Weber-Stephen. Zuletzt hat sie ein Team von über 20 Mitarbeitenden geführt, geschult und gecoacht – und war Ansprechpartnerin für alle Eskalationen.", "Lisa has more than four years of leadership experience: from October 2021 she was teamlead for two years and then supervisor for DACH customer service at Weber-Stephen for a good two years. Most recently she led, trained and coached a team of more than 20 – and was the point of contact for all escalations."]],
+    [/hotel|ausbildung|accor|nürnberg|bremen|hospitality|nuremberg|apprentice/, ["Angefangen hat alles in der Hotellerie: Lisa hat von 2008 bis 2011 ihre Ausbildung zur Hotelfachfrau im ibis Nürnberg City am Plärrer (Accor) gemacht und danach bis Ende 2012 im ibis Bremen Altstadt gearbeitet. Dort hat sie gelernt, was guten Service ausmacht.", "It all started in hospitality: from 2008 to 2011 Lisa trained as a hotel specialist at the ibis Nürnberg City am Plärrer (Accor) and then worked at the ibis Bremen Altstadt until the end of 2012. That's where she learned what good service is all about."]],
+    [/defacto|erlangen/, ["Von September 2013 bis Juni 2018 war Lisa Customer Experience Specialist bei der defacto nextperience GmbH in Erlangen. Dort hat sie Kundinnen und Kunden von Weber-Stephen betreut, schriftlich und telefonisch, im B2B- und B2C-Bereich. Danach ist sie direkt zu Weber-Stephen gewechselt.", "From September 2013 to June 2018 Lisa was Customer Experience Specialist at defacto nextperience GmbH in Erlangen. There she supported Weber-Stephen's customers in writing and by phone, both B2B and B2C. After that she moved directly to Weber-Stephen."]],
+    [/weber|grill/, ["Weber-Stephen ist der bekannte Grillhersteller. Lisa war dort von Juli 2018 bis Januar 2026 im Kundenservice DACH – und hat sich in dieser Zeit von der Assistenz bis zum Supervisor hochgearbeitet. Zählt man die Jahre beim Dienstleister defacto dazu, hat sie über zwölf Jahre rund um Weber-Stephen im Kundenservice gearbeitet.", "Weber-Stephen is the well-known grill manufacturer. Lisa worked there in DACH customer service from July 2018 to January 2026 – and worked her way up from assistant to supervisor. Including her years at the service provider defacto, she spent more than twelve years in customer service around Weber-Stephen."]],
+    [/werdegang|lebenslauf|stationen|karriere|berufserfahrung|erfahrung|career|experience|résumé|resume|\bcv\b|positions/, ["Hier Lisas Weg in Kurzform: Ausbildung und erste Jahre in der Hotellerie bei Accor (2008–2012), dann knapp fünf Jahre Kundenservice bei defacto in Erlangen (2013–2018). Danach siebeneinhalb Jahre bei Weber-Stephen, vom After Sales Assistant über Specialist und Teamlead bis zum Supervisor DACH. Seit September 2026 bildet sie sich in KI und Prozessautomatisierung weiter. Möchten Sie zu einer Station mehr wissen?", "Here's Lisa's path in brief: training and first years in hospitality with Accor (2008–2012), then almost five years of customer service at defacto in Erlangen (2013–2018). After that seven and a half years at Weber-Stephen, from after sales assistant via specialist and teamlead to supervisor DACH. Since September 2026 she has been training in AI and process automation. Would you like to know more about one of these stations?"]],
+    [/stärke|kompetenz|fähigkeit|kann sie|kann lisa|skill|strength/, ["Lisas Kernstärken sind Führung, Organisation, Analytik, Problemlösung, Kundenorientierung und Kommunikation – zu jeder finden Sie im Abschnitt „Kompetenzen“ konkrete Beispiele. Neu dazugekommen sind durch die Weiterbildung KI-Grundlagen, Prompt Engineering, DSGVO & AI Act und Prozessmanagement.", "Lisa's core strengths are leadership, organisation, analytics, problem solving, customer focus and communication – you'll find concrete examples for each in the \"Skills\" section. New from her training: AI fundamentals, prompt engineering, GDPR & AI Act and process management."]],
+    [/sprache|englisch|koreanisch|deutsch|language|english|korean|german/, ["Lisa spricht Deutsch als Muttersprache und Englisch verhandlungssicher. Außerdem hat sie Grundkenntnisse in Koreanisch – 안녕하세요!", "Lisa's native language is German and she is business fluent in English. She also has basic Korean – 안녕하세요!"]],
+    [/führerschein|\bauto\b|mobilität|pkw|driv|licen/, ["Ja, Lisa hat einen Führerschein der Klasse B.", "Yes, Lisa has a class B driving licence."]],
+    [/entstand|entstehung|gebaut|website|making|wie wurde|built|this page|diese seite/, ["Lisa hat diese Seite im Dialog mit einem KI-Assistenten gebaut (Claude von Anthropic). Ziel, Inhalte, Design-Entscheidungen und die finale Freigabe lagen bei ihr – die KI hat Konzeptvorschläge gemacht, Code geschrieben, Fakten gegengeprüft und getestet. Ein gutes Beispiel dafür, wie Mensch und KI zusammenarbeiten können.", "Lisa built this page in dialogue with an AI assistant (Claude by Anthropic). Goals, content, design decisions and final approval were hers – the AI suggested concepts, wrote code, cross-checked facts and ran tests. A good example of how humans and AI can work together."]],
+    [/easter|geheim|versteckt|secret|hidden/, ["Psst… auf dieser Seite sind fünf Easter Eggs versteckt. 🥚 Hinweise finden Sie ganz unten im Fußbereich. Viel Spaß beim Suchen!", "Psst… there are five Easter eggs hidden on this page. 🥚 You'll find hints at the very bottom in the footer. Happy hunting!"]],
+    [/gehalt|geld|verdien|salary|money|\bpay\b/, ["Das bespricht Lisa am liebsten persönlich – dafür bin ich nicht die richtige Ansprechpartnerin. 🙂 Schreiben Sie ihr gern über LinkedIn.", "Lisa prefers to discuss that in person – I'm not the right one to ask. 🙂 Feel free to message her on LinkedIn."]],
+    [/schwäch|weakness/, ["Laut meinen Aufzeichnungen klickt Lisa gelegentlich auf Buttons, auf denen „Nicht klicken“ steht. Das ist aber eher Neugier als Schwäche. 😄", "According to my records, Lisa occasionally clicks buttons labelled \"Do not click\". That's more curiosity than weakness, though. 😄"]],
+    [/danke|thank/, ["Sehr gern! Wenn Sie noch etwas wissen möchten, fragen Sie einfach.", "You're very welcome! If there's anything else you'd like to know, just ask."]],
+    [/hallo|\bhi\b|\bhey\b|guten|hello|good (morning|afternoon)/, ["Hallo und willkommen! Ich bin Lisas Assistent. Fragen Sie mich gern nach ihrem Werdegang, ihren Kennzahlen, ihren Kompetenzen oder ihren Projekten. Mit „Hilfe“ zeige ich Ihnen alle Themen.", "Hello and welcome! I'm Lisa's assistant. Feel free to ask me about her career, key figures, skills or projects. Type \"help\" and I'll show you all topics."]]
   ];
   const zeile = (klasse, text) => { const p = el('p', 'msg ' + klasse, text); verlauf.appendChild(p); verlauf.scrollTop = verlauf.scrollHeight; return p; };
-  const zaehl = () => tokens.textContent = '≈ ' + tokenSumme + ' Tokens';
   function chatStart() {
-    verlauf.textContent = ''; tokenSumme = 37;
-    zeile('frage', L('Woran arbeitet sie aktuell?', 'What is her current focus?'));
-    zeile('antwort', L(...A.aktuell)); zaehl();
+    verlauf.textContent = '';
+    zeile('antwort', L('Hallo! Ich bin Lisas Assistent. Fragen Sie mich alles zu ihrem Werdegang, ihren Kompetenzen oder Projekten – oder wählen Sie unten eine der Fragen.', 'Hello! I\'m Lisa\'s assistant. Ask me anything about her career, skills or projects – or pick one of the questions below.'));
   }
   function fragen(text) {
     text = text.trim();
     if (!text || tippt) return;
     zeile('frage', text);
     const q = text.toLowerCase();
-    let antwort = L('Dazu enthält der Lebenslauf keine Angaben. Es wird nichts erfunden. „Hilfe“ zeigt alle Themen.', 'The résumé contains no information on that. Nothing is made up. Type "help" to see all topics.');
+    let antwort = L('Dazu steht in Lisas Lebenslauf leider nichts – und ich möchte nichts erfinden. Schreiben Sie „Hilfe“, dann zeige ich Ihnen alle Themen, zu denen ich etwas weiß.', 'Unfortunately there is nothing about that in Lisa\'s résumé – and I don\'t want to make anything up. Type "help" and I\'ll show you all the topics I know about.');
     if (q === '/konfetti' || q === '/confetti') { konfetti(); ei('lisa'); antwort = L('Konfetti ausgeliefert.', 'Confetti delivered.'); }
     else if (q === '/temperatur' || q === '/temperature') { tempAuf(); antwort = L('Der Temperatur-Regler ist unten links freigeschaltet.', 'The temperature control is unlocked at the bottom left.'); }
     else for (const [muster, a, egg] of wissen) if (muster.test(q)) { antwort = L(...a); if (egg) ei(egg); break; }
     const woerter = antwort.split(' ');
-    tokenSumme += Math.round((woerter.length + text.split(' ').length) * 1.4);
     const p = zeile('antwort', '');
-    if (ruhig) { p.textContent = antwort; zaehl(); return; }
+    if (ruhig) { p.textContent = antwort; return; }
     tippt = true; p.classList.add('tippt');
     let i = 0;
     const iv = setInterval(() => {
       p.textContent += (i ? ' ' : '') + woerter[i++]; verlauf.scrollTop = verlauf.scrollHeight;
-      if (i >= woerter.length) { clearInterval(iv); p.classList.remove('tippt'); tippt = false; zaehl(); }
+      if (i >= woerter.length) { clearInterval(iv); p.classList.remove('tippt'); tippt = false; }
     }, 45);
   }
   document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => fragen(c.textContent)));
   $('frageForm').addEventListener('submit', e => { e.preventDefault(); const f = $('frage'); fragen(f.value); f.value = ''; });
+
+
+  // ---------- Chat-Assistent ----------
+  const assist = $('assist'), assistStart = $('assistStart');
+  function assistAuf(auf) {
+    assist.classList.toggle('offen', auf); assist.classList.remove('hinweis');
+    assistStart.setAttribute('aria-expanded', auf);
+    if (auf) setTimeout(() => $('frage').focus({ preventScroll: true }), 300); else assistStart.focus({ preventScroll: true });
+  }
+  assistStart.addEventListener('click', () => assistAuf(!assist.classList.contains('offen')));
+  $('assistZu').addEventListener('click', () => assistAuf(false));
+  $('assistSchleier').addEventListener('click', () => assistAuf(false));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && assist.classList.contains('offen')) assistAuf(false); });
+  document.querySelectorAll('a[href="#dialog"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); assistAuf(true); }));
+  if (!ruhig) setTimeout(() => { if (!assist.classList.contains('offen')) { assist.classList.add('hinweis'); setTimeout(() => assist.classList.remove('hinweis'), 6000); } }, 4000);
+
+
+
+  // ---------- Update-Fenster (einmal pro Browser) ----------
+  (() => {
+    const f = $('neuFenster'), SCHLUESSEL = 'lh-update-2026-12-10';
+    let gesehen = false;
+    try { gesehen = localStorage.getItem(SCHLUESSEL) === '1'; } catch (e) {}
+    if (gesehen) return;
+    let netzLaeuft = false;
+    const zu = () => { f.classList.remove('da'); try { localStorage.setItem(SCHLUESSEL, '1'); } catch (e) {} setTimeout(() => f.hidden = true, 400); document.removeEventListener('keydown', esc); };
+    const esc = e => { if (e.key === 'Escape') zu(); };
+    setTimeout(() => {
+      f.hidden = false; requestAnimationFrame(() => f.classList.add('da'));
+      if (!netzLaeuft) { netzLaeuft = true; netzStarten($('netz4'), f.querySelector('.neu-karte'), { anzahl: [22, 30], staerke: .55 }); }
+      $('neuOk').focus({ preventScroll: true });
+      document.addEventListener('keydown', esc);
+    }, 2600);
+    $('neuZu').addEventListener('click', zu); $('neuOk').addEventListener('click', zu);
+    f.addEventListener('click', e => { if (e.target === f) zu(); });
+  })();
 
   // ---------- Prozess-Demo ----------
   const schritte = [...document.querySelectorAll('.schritt')], log = $('log'), start = $('ticketStart');
@@ -1354,7 +1546,7 @@ footer .spielwiese p { color: var(--grau); }
 
   // ---------- Sprachen ----------
   const gruss = $('gruss');
-  document.querySelectorAll('.sprache').forEach(s => { const z = () => gruss.textContent = s.dataset.gruss; s.addEventListener('pointerenter', z); s.addEventListener('click', z); });
+  document.querySelectorAll('.sprache[data-gruss]').forEach(s => { const z = () => gruss.textContent = s.dataset.gruss; s.addEventListener('pointerenter', z); s.addEventListener('click', z); });
 
   // ---------- Nicht klicken ----------
   const feld = $('spielwiese'), btn = $('nichtKlicken'), zaehler = $('zaehler');
