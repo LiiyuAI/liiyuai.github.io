@@ -325,6 +325,60 @@ section.band { padding-block: 96px; }
 .v-d .neu-liste li[data-ziel=""] .neu-pfeil { visibility: hidden; }
 @media (max-width: 700px) { .v-d .neu-liste { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
+
+/* Entstehung: Netz + Varianten */
+#entstehung { position: relative; overflow: hidden; }
+#entstehung .netz-feld { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#entstehung > .wrap { position: relative; z-index: 1; }
+.ev { display: none; }
+.ev-wahl-1 .ev-1, .ev-wahl-2 .ev-2, .ev-wahl-3 .ev-3 { display: block; }
+.wer { align-self: flex-start; font-size: 10px; letter-spacing: .18em; text-transform: uppercase; padding: 3px 8px; border: 1px solid #4a4e55; color: var(--grau); }
+.wer.w-mensch, .wer.w-beide { border-color: var(--gold); color: var(--gold); }
+.making.making5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.making5 .mstep { gap: 10px; }
+.making5 .mstep p { line-height: 1.6; font-size: 14px; }
+.rollen2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: #3a3e45; border: 1px solid #3a3e45; margin-top: 40px; }
+.rolle2 { background: var(--anthrazit); padding: 26px 24px; }
+.rolle2 b { display: block; font-family: var(--display); font-weight: 400; font-size: 22px; color: var(--elfenbein); margin: 8px 0 14px; }
+.rolle2 ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.rolle2 li { position: relative; padding-left: 20px; font-weight: 300; font-size: 15px; color: var(--grau); }
+.rolle2 li::before { content: ""; position: absolute; left: 0; top: .55em; width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid var(--gold); }
+.r-mensch li:nth-child(4), .r-mensch li:nth-child(5) { color: var(--elfenbein); }
+.r-mensch li:nth-child(4)::before, .r-mensch li:nth-child(5)::before { background: var(--gold); box-shadow: 0 0 8px rgba(212,176,98,.6); }
+/* V2 Prozesskette */
+.ekette { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 24px; position: relative; }
+.ekette::before { content: ""; position: absolute; left: 12px; right: 12px; top: 11px; height: 2px; background: var(--gold-dunkel); }
+.ekette li { position: relative; display: flex; flex-direction: column; gap: 10px; padding-top: 40px; }
+.eknoten { position: absolute; top: 0; left: 0; width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--gold); background: var(--anthrazit); box-sizing: border-box; transition: background .3s, box-shadow .3s; }
+.ekette li:hover .eknoten { background: var(--gold); box-shadow: 0 0 14px rgba(212,176,98,.7); }
+.ekette li:last-child .eknoten { background: var(--gold); box-shadow: 0 0 12px rgba(212,176,98,.6); }
+.ekette b { font-weight: 500; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--elfenbein); }
+.ekette p { margin: 0; font-weight: 300; font-size: 14px; line-height: 1.6; }
+/* V3 Swimlanes */
+.swim { border: 1px solid #3a3e45; }
+.sl-reihe { display: grid; grid-template-columns: 150px repeat(5, minmax(0, 1fr)); min-height: 150px; }
+.sl-reihe + .sl-reihe { border-top: 1px dashed #4a4e55; }
+.sl-kopf { grid-column: 1; grid-row: 1; padding: 20px 16px; border-right: 1px solid #3a3e45; display: flex; flex-direction: column; gap: 6px; background: rgba(23,23,26,.35); }
+.sl-kopf small { font-size: 13px; font-weight: 300; color: var(--grau); }
+.sl-schritt { grid-row: 1; margin: 14px 8px; padding: 14px; border: 1px solid #4a4e55; background: var(--anthrazit); display: flex; flex-direction: column; gap: 6px; transition: border-color .25s, box-shadow .25s; }
+.sl-schritt:hover { border-color: var(--gold); box-shadow: 0 0 14px rgba(212,176,98,.3); }
+.sl-reihe:first-child .sl-schritt { border-color: rgba(212,176,98,.55); }
+.sl-schritt .mnr { font-family: var(--display); font-size: 22px; color: var(--gold); line-height: 1; }
+.sl-schritt b { font-weight: 500; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--elfenbein); }
+.sl-schritt p { margin: 0; font-weight: 300; font-size: 13px; line-height: 1.55; }
+.sl-hinweis { margin: 14px 0 0; font-size: 13px; font-style: italic; color: #7d828a; }
+@media (max-width: 980px) {
+  .making.making5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ekette { grid-template-columns: 1fr; gap: 26px; padding-left: 40px; }
+  .ekette::before { left: 11px; right: auto; top: 12px; bottom: 12px; width: 2px; height: auto; }
+  .ekette li { padding-top: 0; }
+  .eknoten { left: -40px; }
+  .swim { display: grid; }
+  .sl-reihe { grid-template-columns: 1fr; min-height: 0; }
+  .sl-kopf, .sl-schritt { grid-column: auto !important; grid-row: auto; border-right: 0; }
+}
+@media (max-width: 560px) { .making.making5, .rollen2 { grid-template-columns: 1fr; } }
+
 /* ===== Chat-Assistent ===== */
 .assist { --breite: 390px; }
 .assist-start { position: fixed; z-index: 60; font: inherit; cursor: pointer; border: 0; display: flex; align-items: center; gap: 10px; }
@@ -857,21 +911,17 @@ footer .spielwiese p { color: var(--grau); }
 </section>
 
 <section class="band dunkel" id="entstehung">
+  <canvas id="netz5" class="netz-feld" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="kopf">
       <span class="kicker" data-en="Making of">Entstehung</span>
-      <h2 data-en="How this page was built">So ist diese Seite entstanden</h2>
-      <p data-en="This page is itself a work sample: created in dialogue with an AI assistant (Claude, Anthropic). Content, decisions and approval remained with the human.">Diese Seite ist selbst eine Arbeitsprobe: entstanden im Dialog mit einem KI-Assistenten (Claude, Anthropic). Inhalte, Entscheidungen und Freigabe lagen beim Menschen.</p>
+      <h2 data-en="Human and AI working together">Mensch und KI im Zusammenspiel</h2>
+      <p data-en="This website is a practical example of AI-supported delivery with clearly assigned responsibilities: objectives, concept and requirements were mine, while the technical implementation was carried out with Claude (Anthropic). I was responsible for quality assurance and approval – every statement was cross-checked and every version tested before publication.">Diese Website ist ein Praxisbeispiel für KI-gestützte Umsetzung mit klarer Verantwortungsverteilung: Zielsetzung, Konzept und Anforderungen lagen bei mir, die technische Umsetzung erfolgte mit Claude (Anthropic). Qualitätssicherung und Freigabe habe ich verantwortet – jede Angabe wurde gegengeprüft, jede Version vor der Veröffentlichung getestet.</p>
     </div>
-    <div class="making">
-      <div class="mstep"><span class="mnr">1</span><b data-en="Briefing">Auftrag</b><p data-en="Goal, résumé and personal brand design as input. Private contact details deliberately excluded.">Ziel, Lebenslauf und eigenes Markendesign als Vorgabe. Private Kontaktdaten bewusst ausgeschlossen.</p></div>
-      <div class="mstep"><span class="mnr">2</span><b data-en="Fact check">Faktenprüfung</b><p data-en="Every statement checked against the résumé and certificates, periods recalculated, the institute's name verified against external sources.">Jede Angabe gegen Lebenslauf und Zertifikate geprüft, Zeiträume nachgerechnet, Institutsname mit externen Quellen abgeglichen.</p></div>
-      <div class="mstep"><span class="mnr">3</span><b data-en="Corrections">Korrekturen</b><p data-en="Typos in the source document found and fixed. Simulations and assumptions clearly labelled as such.">Tippfehler in der Vorlage gefunden und behoben. Simulationen und Annahmen klar als solche gekennzeichnet.</p></div>
-      <div class="mstep"><span class="mnr">4</span><b data-en="Iteration">Iteration</b><p data-en="Several feedback rounds on content, tone and interaction. Each version tested before release.">Mehrere Feedbackrunden zu Inhalt, Tonalität und Interaktion. Jede Fassung vor Freigabe getestet.</p></div>
-    </div>
-    <div class="rollen">
-      <div><span class="kicker" data-en="Human">Mensch</span><p data-en="Objective, content, design direction, decisions, final approval">Zielsetzung, Inhalte, Designvorgabe, Entscheidungen, finale Freigabe</p></div>
-      <div><span class="kicker" data-en="AI">KI</span><p data-en="Concept proposals, code, cross-checking of facts, testing">Konzeptvorschläge, Code, Gegenprüfung der Fakten, Tests</p></div>
+    <ol class="ekette"><li class="w-mensch"><span class="eknoten"></span><span class="wer w-mensch" data-en="Human">Mensch</span><b data-en="Idea &amp; briefing">Idee &amp; Auftrag</b><p data-en="I define objectives, target audience and content and specify the brand design and feature scope. Private contact details are deliberately excluded.">Ich definiere Zielsetzung, Zielgruppe und Inhalte und gebe Markendesign und Funktionsumfang vor. Private Kontaktdaten sind bewusst ausgeschlossen.</p></li><li class="w-beide"><span class="eknoten"></span><span class="wer w-beide" data-en="Human + AI">Mensch + KI</span><b data-en="Draft">Entwurf</b><p data-en="Based on my specifications, the AI implements layout variants and code. I select from several drafts and steer the details.">Auf Basis meiner Vorgaben setzt die KI Layout-Varianten und Code um. Ich wähle aus mehreren Entwürfen aus und steuere die Details.</p></li><li class="w-beide"><span class="eknoten"></span><span class="wer w-beide" data-en="Human + AI">Mensch + KI</span><b data-en="Review">Prüfung</b><p data-en="All statements are checked against the résumé and certificates. I independently cross-check every AI statement and correct any discrepancies.">Alle Angaben werden gegen Lebenslauf und Zertifikate abgeglichen. Ich prüfe jede Aussage der KI eigenständig gegen und korrigiere Abweichungen.</p></li><li class="w-mensch"><span class="eknoten"></span><span class="wer w-mensch" data-en="Human">Mensch</span><b data-en="Feedback">Feedback</b><p data-en="In several review rounds I refine content, tone and design, including feedback from my lecturer. Imprecise wording is consistently revised.">In mehreren Abstimmungsrunden schärfe ich Inhalt, Tonalität und Gestaltung, auch auf Basis des Feedbacks meines Dozenten. Unpräzise Formulierungen werden konsequent überarbeitet.</p></li><li class="w-beide"><span class="eknoten"></span><span class="wer w-beide" data-en="Human + AI">Mensch + KI</span><b data-en="Testing &amp; approval">Test &amp; Freigabe</b><p data-en="The AI runs technical tests on desktop and smartphone. I test every version myself and am responsible for approval and publication.">Die KI führt technische Tests auf Desktop und Smartphone durch. Ich teste jede Version selbst und verantworte Freigabe und Veröffentlichung.</p></li></ol>
+    <div class="rollen2">
+      <div class="rolle2 r-mensch"><span class="kicker" data-en="Human">Mensch</span><b data-en="steers, decides, assures quality">steuert, entscheidet, sichert Qualität</b><ul><li data-en="Objectives, concept and requirements">Zielsetzung, Konzept und Anforderungen</li><li data-en="Ideas for design and features">Ideen für Gestaltung und Funktionen</li><li data-en="Selecting and steering the drafts">Auswahl und Steuerung der Entwürfe</li><li data-en="Cross-checking all content and wording">Gegenprüfung aller Inhalte und Formulierungen</li><li data-en="Testing every version before publication">Tests jeder Version vor der Veröffentlichung</li><li data-en="Approval and publication">Freigabe und Veröffentlichung</li></ul></div>
+      <div class="rolle2 r-ki"><span class="kicker" data-en="AI">KI</span><b data-en="implements, suggests, tests technically">setzt um, ergänzt, testet technisch</b><ul><li data-en="Technical implementation in code">Technische Umsetzung in Code</li><li data-en="Layout variants based on my specifications">Layout-Varianten auf Basis meiner Vorgaben</li><li data-en="Wording suggestions">Formulierungsvorschläge</li><li data-en="Checking facts against the résumé and sources">Abgleich der Fakten mit Lebenslauf und Quellen</li><li data-en="Technical tests on desktop and smartphone">Technische Tests auf Desktop und Smartphone</li></ul></div>
     </div>
   </div>
 </section>
@@ -910,18 +960,19 @@ footer .spielwiese p { color: var(--grau); }
   </div>
 </footer>
 
-<div class="neu-fenster v-b" id="neuFenster" data-version="2026-12-10" role="dialog" aria-modal="true" aria-labelledby="neuTitel" hidden>
+<div class="neu-fenster v-b" id="neuFenster" data-version="2026-12-10-2" role="dialog" aria-modal="true" aria-labelledby="neuTitel" hidden>
   <div class="neu-karte">
     <canvas id="netz4" class="netz-feld" aria-hidden="true"></canvas>
     <button class="neu-zu" id="neuZu" type="button" aria-label="Schließen">×</button>
     <span class="kicker" data-en="Update · 10 Dec 2026">Update · 10.12.2026</span>
     <h2 id="neuTitel" data-en="What's new">Was ist neu</h2>
     <ul class="neu-liste">
+      <li data-ziel="entstehung"><svg class="neu-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/><path d="M7.2 12h9.6"/></svg><em class="neu-datum">10.12.</em><b data-en="Human and AI working together">Mensch und KI im Zusammenspiel</b><span data-en="The making-of section as a process chain with clear responsibilities.">Der Abschnitt zur Entstehung als Prozesskette mit klarer Rollenverteilung.</span><i class="neu-pfeil" aria-hidden="true">→</i></li>
+      <li data-ziel="kompetenzen"><svg class="neu-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></svg><em class="neu-datum">10.12.</em><b data-en="Skills reorganised">Kompetenzen neu geordnet</b><span data-en="Key figures, strengths, courses, tools and languages in one place.">Kennzahlen, Stärken, Kurse, Tools und Sprachen in einem Feld.</span><i class="neu-pfeil" aria-hidden="true">→</i></li>
+      <li data-ziel="assistent"><svg class="neu-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><em class="neu-datum">10.12.</em><b data-en="New assistant">Neuer Assistent</b><span data-en="On the right edge: ask questions about the résumé at any time.">Rechts am Rand: Fragen zum Lebenslauf jederzeit stellen.</span><i class="neu-pfeil" aria-hidden="true">→</i></li>
       <li data-ziel="hero"><svg class="neu-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h13"/></svg><em class="neu-datum">09.12.</em><b data-en="New introduction and key facts">Neue Einleitung und Eckdaten</b><span data-en="Shorter, clearer and with the 2027 qualification in view.">Kürzer, klarer und mit dem Abschluss 2027 im Blick.</span><i class="neu-pfeil" aria-hidden="true">→</i></li>
       <li data-ziel="werdegang"><svg class="neu-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="4" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="20" cy="12" r="2.2"/><path d="M6.2 12h3.6M14.2 12h3.6"/></svg><em class="neu-datum">09.12.</em><b data-en="Career path as a process chain">Werdegang als Prozesskette</b><span data-en="The stations as a timeline, with the current step glowing.">Die Stationen als Timeline, der aktuelle Schritt leuchtet.</span><i class="neu-pfeil" aria-hidden="true">→</i></li>
       <li data-ziel="s-franklin"><svg class="neu-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-4 9 4-9 4z"/><path d="M7 11v5c3 2 7 2 10 0v-5"/></svg><em class="neu-datum">09.12.</em><b data-en="Training in detail">Weiterbildung im Detail</b><span data-en="All 13 courses with progress towards the IHK-certified qualification.">Alle 13 Kurse mit Fortschritt bis zum IHK-zertifizierten Abschluss.</span><i class="neu-pfeil" aria-hidden="true">→</i></li>
-      <li data-ziel="kompetenzen"><svg class="neu-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></svg><em class="neu-datum">10.12.</em><b data-en="Skills reorganised">Kompetenzen neu geordnet</b><span data-en="Key figures, strengths, courses, tools and languages in one place.">Kennzahlen, Stärken, Kurse, Tools und Sprachen in einem Feld.</span><i class="neu-pfeil" aria-hidden="true">→</i></li>
-      <li data-ziel="assistent"><svg class="neu-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><em class="neu-datum">10.12.</em><b data-en="New assistant">Neuer Assistent</b><span data-en="On the right edge: ask questions about the résumé at any time.">Rechts am Rand: Fragen zum Lebenslauf jederzeit stellen.</span><i class="neu-pfeil" aria-hidden="true">→</i></li>
       <li data-ziel=""><svg class="neu-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.2 5.6L20 9l-4.5 3.8L17 19l-5-3.2L7 19l1.5-6.2L4 9l5.8-.4z"/></svg><em class="neu-datum">09.–10.12.</em><b data-en="Polish">Feinschliff</b><span data-en="More precise wording, calmer typography and small details to discover.">Präzisere Formulierungen, ruhigere Typografie und kleine Details zum Entdecken.</span><i class="neu-pfeil" aria-hidden="true">→</i></li>
     </ul>
     <button class="neu-ok" id="neuOk" type="button" data-en="Explore the page">Seite entdecken</button>
@@ -1324,6 +1375,8 @@ footer .spielwiese p { color: var(--grau); }
   netzStarten($('netz'), $('netz').parentElement, { anzahl: [26, 64], staerke: 1 });
   netzStarten($('netz2'), $('kompetenzen'), { flaecheProPunkt: 19000, staerke: .8, beobachten: true });
   netzStarten($('netz3'), $('assistPanel'), { anzahl: [26, 30], staerke: .5 });
+  netzStarten($('netz5'), $('entstehung'), { flaecheProPunkt: 19000, staerke: .8, beobachten: true });
+
 
   // ---------- Portrait hinter dem Monogramm ----------
   // Drehung als flache Animation (Breite auf null und zurück): läuft in jedem Browser, ohne 3D
@@ -1484,7 +1537,7 @@ footer .spielwiese p { color: var(--grau); }
     [/stärke|kompetenz|fähigkeit|kann sie|kann lisa|skill|strength/, ["Lisas Kernstärken sind Führung, Organisation, Analytik, Problemlösung, Kundenorientierung und Kommunikation – zu jeder finden Sie im Abschnitt „Kompetenzen“ konkrete Beispiele. Neu dazugekommen sind durch die Weiterbildung KI-Grundlagen, Prompt Engineering, DSGVO & AI Act und Prozessmanagement.", "Lisa's core strengths are leadership, organisation, analytics, problem solving, customer focus and communication – you'll find concrete examples for each in the \"Skills\" section. New from her training: AI fundamentals, prompt engineering, GDPR & AI Act and process management."]],
     [/sprache|englisch|koreanisch|deutsch|language|english|korean|german/, ["Lisa spricht Deutsch als Muttersprache und Englisch verhandlungssicher. Außerdem hat sie Grundkenntnisse in Koreanisch – 안녕하세요!", "Lisa's native language is German and she is business fluent in English. She also has basic Korean – 안녕하세요!"]],
     [/führerschein|\bauto\b|mobilität|pkw|driv|licen/, ["Ja, Lisa hat einen Führerschein der Klasse B.", "Yes, Lisa has a class B driving licence."]],
-    [/entstand|entstehung|gebaut|website|making|wie wurde|built|this page|diese seite/, ["Lisa hat diese Seite im Dialog mit einem KI-Assistenten gebaut (Claude von Anthropic). Ziel, Inhalte, Design-Entscheidungen und die finale Freigabe lagen bei ihr – die KI hat Konzeptvorschläge gemacht, Code geschrieben, Fakten gegengeprüft und getestet. Ein gutes Beispiel dafür, wie Mensch und KI zusammenarbeiten können.", "Lisa built this page in dialogue with an AI assistant (Claude by Anthropic). Goals, content, design decisions and final approval were hers – the AI suggested concepts, wrote code, cross-checked facts and ran tests. A good example of how humans and AI can work together."]],
+    [/entstand|entstehung|gebaut|website|making|wie wurde|built|this page|diese seite/, ["Lisa hat diese Seite im Dialog mit einem KI-Assistenten gebaut (Claude von Anthropic). Konzept, Ideen, Inhalte und Design-Entscheidungen kamen von ihr. Die KI hat ihre Ideen in Code umgesetzt, Varianten zur Auswahl ergänzt und technisch getestet – Lisa hat jede Aussage selbst gegengeprüft, jede Version getestet und erst dann freigegeben. Ein gutes Beispiel dafür, wie Mensch und KI zusammenarbeiten können.", "Lisa built this page in dialogue with an AI assistant (Claude by Anthropic). Concept, ideas, content and design decisions came from her. The AI turned her ideas into code, added variants to choose from and ran technical tests – Lisa cross-checked every statement herself, tested every version and only then approved it. A good example of how humans and AI can work together."]],
     [/easter|geheim|versteckt|secret|hidden/, ["Psst… auf dieser Seite sind fünf Easter Eggs versteckt. 🥚 Hinweise finden Sie ganz unten im Fußbereich. Viel Spaß beim Suchen!", "Psst… there are five Easter eggs hidden on this page. 🥚 You'll find hints at the very bottom in the footer. Happy hunting!"]],
     [/gehalt|geld|verdien|salary|money|\bpay\b/, ["Das bespricht Lisa am liebsten persönlich – dafür bin ich nicht die richtige Ansprechpartnerin. 🙂 Schreiben Sie ihr gern über LinkedIn.", "Lisa prefers to discuss that in person – I'm not the right one to ask. 🙂 Feel free to message her on LinkedIn."]],
     [/schwäch|weakness/, ["Laut meinen Aufzeichnungen klickt Lisa gelegentlich auf Buttons, auf denen „Nicht klicken“ steht. Das ist aber eher Neugier als Schwäche. 😄", "According to my records, Lisa occasionally clicks buttons labelled \"Do not click\". That's more curiosity than weakness, though. 😄"]],
