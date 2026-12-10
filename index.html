@@ -286,9 +286,44 @@ section.band { padding-block: 96px; }
 .neu-liste span { font-weight: 300; font-size: 14px; line-height: 1.5; }
 .neu-zu { position: absolute; top: 14px; right: 16px; font: inherit; font-size: 26px; line-height: 1; background: none; border: 0; color: var(--grau); cursor: pointer; }
 .neu-zu:hover { color: var(--gold); }
-.neu-ok { font: inherit; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; background: var(--gold); color: var(--tiefschwarz); border: 0; padding: 14px 24px; cursor: pointer; }
-.neu-ok:hover { background: var(--elfenbein); }
+.neu-karte .neu-ok { font: inherit; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; background: var(--anthrazit); color: var(--gold); border: 1px solid var(--gold); padding: 14px 24px; cursor: pointer; transition: box-shadow .3s, color .3s, border-color .3s; }
+.neu-karte .neu-ok:hover, .neu-karte .neu-ok:focus-visible { color: var(--elfenbein); border-color: #E6C882; box-shadow: 0 0 0 1px rgba(230,200,130,.35), 0 0 18px rgba(212,176,98,.55); outline: none; }
 @media (max-width: 560px) { .neu-karte { padding: 32px 22px 26px; } }
+
+
+/* Update-Fenster: Varianten */
+.neu-ico, .neu-datum, .neu-pfeil { display: none; }
+.neu-liste li > b, .neu-liste li > span { display: block; }
+/* B: Timeline */
+.v-b .neu-liste { border-top: 0; }
+.v-b .neu-liste li { border-bottom: 0; padding: 0 0 22px 34px; }
+.v-b .neu-liste li::before { left: 0; top: 4px; width: 14px; height: 14px; box-sizing: border-box; background: var(--anthrazit); z-index: 1; }
+.v-b .neu-liste li::after { content: ""; position: absolute; left: 6px; top: 18px; bottom: -4px; width: 2px; background: var(--gold-dunkel); }
+.v-b .neu-liste li:last-child::after { display: none; }
+.v-b .neu-liste li:first-child::before { background: var(--gold); box-shadow: 0 0 12px rgba(212,176,98,.7); }
+.v-b .neu-datum { display: block; font-style: normal; font-size: 11px; letter-spacing: .18em; color: var(--gold); margin-bottom: 2px; }
+/* C: kompakte Karte unten links, ohne Abdunkeln */
+.v-c.neu-fenster { place-items: end start; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; pointer-events: none; }
+.v-c .neu-karte { pointer-events: auto; width: min(380px, 100%); padding: 26px 26px 22px; transform: translateY(30px); }
+.v-c .neu-karte h2 { font-size: 26px; margin: 6px 0 14px; }
+.v-c .neu-liste { margin-bottom: 18px; }
+.v-c .neu-liste li { padding: 9px 0 9px 22px; }
+.v-c .neu-liste li::before { top: 15px; width: 7px; height: 7px; }
+.v-c .neu-liste li > span { display: none; }
+.v-c .neu-liste b { font-weight: 400; font-size: 14px; }
+/* D: Kacheln mit Sprung zum Abschnitt */
+.v-d .neu-karte { width: min(760px, 100%); }
+.v-d .neu-liste { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: #3a3e45; border: 1px solid #3a3e45; }
+.v-d .neu-liste li { background: var(--anthrazit); border: 0; padding: 20px 18px 18px; gap: 8px; cursor: pointer; transition: background .25s; }
+.v-d .neu-liste li::before { display: none; }
+.v-d .neu-liste li:hover { background: #2c3036; }
+.v-d .neu-ico { display: block; width: 26px; height: 26px; fill: none; stroke: var(--gold); stroke-width: 1.5; stroke-linejoin: round; transition: filter .25s; }
+.v-d .neu-liste li:hover .neu-ico { filter: drop-shadow(0 0 5px rgba(212,176,98,.7)); }
+.v-d .neu-pfeil { display: block; font-style: normal; color: var(--gold); margin-top: auto; opacity: .5; transition: opacity .25s, transform .25s; }
+.v-d .neu-liste li:hover .neu-pfeil { opacity: 1; transform: translateX(4px); }
+.v-d .neu-liste li[data-ziel=""] { cursor: default; }
+.v-d .neu-liste li[data-ziel=""] .neu-pfeil { visibility: hidden; }
+@media (max-width: 700px) { .v-d .neu-liste { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* ===== Chat-Assistent ===== */
 .assist { --breite: 390px; }
@@ -875,21 +910,21 @@ footer .spielwiese p { color: var(--grau); }
   </div>
 </footer>
 
-<div class="neu-fenster" id="neuFenster" role="dialog" aria-modal="true" aria-labelledby="neuTitel" hidden>
+<div class="neu-fenster v-b" id="neuFenster" data-version="2026-12-10" role="dialog" aria-modal="true" aria-labelledby="neuTitel" hidden>
   <div class="neu-karte">
     <canvas id="netz4" class="netz-feld" aria-hidden="true"></canvas>
     <button class="neu-zu" id="neuZu" type="button" aria-label="Schließen">×</button>
     <span class="kicker" data-en="Update · 10 Dec 2026">Update · 10.12.2026</span>
     <h2 id="neuTitel" data-en="What's new">Was ist neu</h2>
     <ul class="neu-liste">
-      <li><b data-en="New introduction and key facts">Neue Einleitung und Eckdaten</b><span data-en="Shorter, clearer and with the 2027 qualification in view.">Kürzer, klarer und mit dem Abschluss 2027 im Blick.</span></li>
-      <li><b data-en="Career path as a process chain">Werdegang als Prozesskette</b><span data-en="The stations as a timeline, with the current step glowing.">Die Stationen als Timeline, der aktuelle Schritt leuchtet.</span></li>
-      <li><b data-en="Training in detail">Weiterbildung im Detail</b><span data-en="All 13 courses with progress towards the IHK-certified qualification.">Alle 13 Kurse mit Fortschritt bis zum IHK-zertifizierten Abschluss.</span></li>
-      <li><b data-en="Skills reorganised">Kompetenzen neu geordnet</b><span data-en="Key figures, strengths, courses, tools and languages in one place.">Kennzahlen, Stärken, Kurse, Tools und Sprachen in einem Feld.</span></li>
-      <li><b data-en="New assistant">Neuer Assistent</b><span data-en="On the right edge: ask questions about the résumé at any time.">Rechts am Rand: Fragen zum Lebenslauf jederzeit stellen.</span></li>
-      <li><b data-en="Polish">Feinschliff</b><span data-en="More precise wording, calmer typography and small details to discover.">Präzisere Formulierungen, ruhigere Typografie und kleine Details zum Entdecken.</span></li>
+      <li data-ziel="hero"><svg class="neu-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h13"/></svg><em class="neu-datum">09.12.</em><b data-en="New introduction and key facts">Neue Einleitung und Eckdaten</b><span data-en="Shorter, clearer and with the 2027 qualification in view.">Kürzer, klarer und mit dem Abschluss 2027 im Blick.</span><i class="neu-pfeil" aria-hidden="true">→</i></li>
+      <li data-ziel="werdegang"><svg class="neu-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="4" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="20" cy="12" r="2.2"/><path d="M6.2 12h3.6M14.2 12h3.6"/></svg><em class="neu-datum">09.12.</em><b data-en="Career path as a process chain">Werdegang als Prozesskette</b><span data-en="The stations as a timeline, with the current step glowing.">Die Stationen als Timeline, der aktuelle Schritt leuchtet.</span><i class="neu-pfeil" aria-hidden="true">→</i></li>
+      <li data-ziel="s-franklin"><svg class="neu-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-4 9 4-9 4z"/><path d="M7 11v5c3 2 7 2 10 0v-5"/></svg><em class="neu-datum">09.12.</em><b data-en="Training in detail">Weiterbildung im Detail</b><span data-en="All 13 courses with progress towards the IHK-certified qualification.">Alle 13 Kurse mit Fortschritt bis zum IHK-zertifizierten Abschluss.</span><i class="neu-pfeil" aria-hidden="true">→</i></li>
+      <li data-ziel="kompetenzen"><svg class="neu-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></svg><em class="neu-datum">10.12.</em><b data-en="Skills reorganised">Kompetenzen neu geordnet</b><span data-en="Key figures, strengths, courses, tools and languages in one place.">Kennzahlen, Stärken, Kurse, Tools und Sprachen in einem Feld.</span><i class="neu-pfeil" aria-hidden="true">→</i></li>
+      <li data-ziel="assistent"><svg class="neu-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><em class="neu-datum">10.12.</em><b data-en="New assistant">Neuer Assistent</b><span data-en="On the right edge: ask questions about the résumé at any time.">Rechts am Rand: Fragen zum Lebenslauf jederzeit stellen.</span><i class="neu-pfeil" aria-hidden="true">→</i></li>
+      <li data-ziel=""><svg class="neu-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.2 5.6L20 9l-4.5 3.8L17 19l-5-3.2L7 19l1.5-6.2L4 9l5.8-.4z"/></svg><em class="neu-datum">09.–10.12.</em><b data-en="Polish">Feinschliff</b><span data-en="More precise wording, calmer typography and small details to discover.">Präzisere Formulierungen, ruhigere Typografie und kleine Details zum Entdecken.</span><i class="neu-pfeil" aria-hidden="true">→</i></li>
     </ul>
-    <button class="btn neu-ok" id="neuOk" type="button" data-en="Explore the page">Seite entdecken</button>
+    <button class="neu-ok" id="neuOk" type="button" data-en="Explore the page">Seite entdecken</button>
   </div>
 </div>
 <div class="assist stil-b" id="assist">
@@ -1502,21 +1537,30 @@ footer .spielwiese p { color: var(--grau); }
 
   // ---------- Update-Fenster (einmal pro Browser) ----------
   (() => {
-    const f = $('neuFenster'), SCHLUESSEL = 'lh-update-2026-12-10';
-    let gesehen = false;
-    try { gesehen = localStorage.getItem(SCHLUESSEL) === '1'; } catch (e) {}
-    if (gesehen) return;
+    // Erscheint einmal pro Browser für jede neue Version (data-version am Fenster)
+    const f = $('neuFenster'), SCHLUESSEL = 'lh-update-gesehen', VERSION = f.dataset.version;
     let netzLaeuft = false;
-    const zu = () => { f.classList.remove('da'); try { localStorage.setItem(SCHLUESSEL, '1'); } catch (e) {} setTimeout(() => f.hidden = true, 400); document.removeEventListener('keydown', esc); };
     const esc = e => { if (e.key === 'Escape') zu(); };
-    setTimeout(() => {
-      f.hidden = false; requestAnimationFrame(() => f.classList.add('da'));
+    function zu() { f.classList.remove('da'); try { localStorage.setItem(SCHLUESSEL, VERSION); } catch (e) {} setTimeout(() => f.hidden = true, 400); document.removeEventListener('keydown', esc); }
+    function auf() {
+      f.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => f.classList.add('da')));
       if (!netzLaeuft) { netzLaeuft = true; netzStarten($('netz4'), f.querySelector('.neu-karte'), { anzahl: [22, 30], staerke: .55 }); }
       $('neuOk').focus({ preventScroll: true });
       document.addEventListener('keydown', esc);
-    }, 2600);
+    }
     $('neuZu').addEventListener('click', zu); $('neuOk').addEventListener('click', zu);
     f.addEventListener('click', e => { if (e.target === f) zu(); });
+    f.querySelectorAll('.neu-liste li').forEach(li => li.addEventListener('click', () => {
+      if (!f.classList.contains('v-d') || !li.dataset.ziel) return;
+      zu();
+      if (li.dataset.ziel === 'assistent') { setTimeout(() => assistAuf(true), 450); return; }
+      const z = li.dataset.ziel === 'hero' ? document.querySelector('header.hero') : $(li.dataset.ziel);
+      if (z) setTimeout(() => z.scrollIntoView({ behavior: ruhig ? 'auto' : 'smooth', block: 'start' }), 300);
+    }));
+
+    let gesehen = false;
+    try { gesehen = localStorage.getItem(SCHLUESSEL) === VERSION; } catch (e) {}
+    if (!gesehen) setTimeout(auf, 2600);
   })();
 
   // ---------- Prozess-Demo ----------
