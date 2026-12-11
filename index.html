@@ -771,6 +771,11 @@ footer .spielwiese p { color: var(--grau); }
 @keyframes pfeilAb { 0%, 100% { opacity: .55; transform: translateY(0); text-shadow: none; } 50% { opacity: 1; transform: translateY(3px); text-shadow: 0 0 8px var(--gold); } }
 @media (prefers-reduced-motion: reduce) { .pv-2 .p-link, .p-pfeil { animation: none; } }
 .pv-2 .p-tags { margin-top: 18px; }
+.pv-2 .p-link.p-link-aus { opacity: .5; cursor: default; animation: none; box-shadow: none; }
+.pv-2 .p-link.p-link-aus:hover { color: var(--gold); }
+.pv-2 .p-hinweis { grid-column: 2; margin: 12px 0 0; font-size: 13px; color: #6b6e75; }
+.pv-2 .projekt-in-arbeit { position: relative; }
+@media (max-width: 560px) { .pv-2 .p-hinweis { grid-column: 1; } }
 /* 3: Karte mit dunklem Kopfband */
 .pv-3 .projekt { border: 1px solid var(--linie); padding: 0; background: #fbf9f4; overflow: hidden; transition: box-shadow .35s, border-color .35s; }
 .pv-3 .projekt:hover { border-color: var(--gold-dunkel); box-shadow: 0 16px 40px rgba(23,23,26,.12); }
@@ -1025,14 +1030,24 @@ footer .spielwiese p { color: var(--grau); }
       <ul class="p-tags"><li data-en="Concept &amp; design">Konzept &amp; Design</li><li data-en="Prompting">Prompting</li><li data-en="Quality assurance">Qualitätssicherung</li><li>HTML · CSS · JavaScript</li><li>GitHub Pages</li></ul>
       <a class="p-link" href="#entstehung"><span data-en="How it was built">Zur Entstehung</span><span class="p-pfeil p-pfeil-ab" aria-hidden="true">↓</span></a>
     </article>
-    <aside class="demnaechst demnaechst-ende" aria-label="Projekt in Arbeit">
-      <span class="dn-punkt" aria-hidden="true"></span>
-      <div>
-        <span class="kicker" data-en="In progress">In Arbeit</span>
-        <b data-en="New practical project: AI in customer service">Neues Praxisprojekt: KI im Kundenservice</b>
-        <p data-en="I am currently developing a new project that brings customer service and AI together. It will appear here as soon as it is finished.">Aktuell entwickle ich ein neues Projekt, das Kundenservice und KI verbindet. Es erscheint hier, sobald es fertig ist.</p>
+    <article class="projekt projekt-kompakt projekt-in-arbeit" id="coria">
+      <div class="p-kopf">
+        <span class="p-nr">03</span>
+        <div>
+          <h3>CORIA</h3>
+          <span class="p-unter" data-en="AI in Customer Service">KI im Kundenservice</span>
+          <span class="p-status" data-en="In progress">In Arbeit</span>
+        </div>
       </div>
-    </aside>
+      <div class="p-raster drei">
+        <div><span class="kicker" data-en="Project">Vorhaben</span><p data-en="CORIA (Customer Operations Routing &amp; Intelligence Assistant) is an AI-assisted helpdesk system for the customer service of a fictional manufacturer of fully automatic coffee machines.">CORIA (Customer Operations Routing &amp; Intelligence Assistant) ist ein Helpdesk-System mit KI-Unterstützung für den Kundenservice eines fiktiven Herstellers von Kaffeevollautomaten.</p></div>
+        <div><span class="kicker" data-en="Features">Funktionen</span><p data-en="It sorts incoming requests, fills in ticket fields automatically, pre-checks warranty claims against fixed rules and drafts replies. Decisions that affect customers are always made by a human.">Es sortiert eingehende Anfragen, befüllt Ticketfelder automatisch, prüft Garantiefälle regelbasiert vor und bereitet Antworten vor. Entscheidungen mit Auswirkung auf Kundinnen und Kunden trifft immer ein Mensch.</p></div>
+        <div><span class="kicker" data-en="Background">Grundlage</span><p data-en="It builds on my experience as a supervisor in customer service.">Grundlage ist meine Erfahrung als Supervisorin im Kundenservice.</p></div>
+      </div>
+      <ul class="p-tags"><li>n8n</li><li>Claude</li><li>BPMN 2.0</li><li>Human in the Loop</li></ul>
+      <span class="p-link p-link-aus" role="link" aria-disabled="true"><span data-en="Project profile to follow">Steckbrief folgt</span></span>
+      <p class="p-hinweis" data-en="Project profile expected in February 2027.">Steckbrief folgt voraussichtlich im Februar 2027.</p>
+    </article>
   </div>
 </section>
 
@@ -1084,13 +1099,14 @@ footer .spielwiese p { color: var(--grau); }
   </div>
 </footer>
 
-<div class="neu-fenster v-b" id="neuFenster" data-version="2026-12-11-1" role="dialog" aria-modal="true" aria-labelledby="neuTitel" hidden>
+<div class="neu-fenster v-b" id="neuFenster" data-version="2026-12-11-2" role="dialog" aria-modal="true" aria-labelledby="neuTitel" hidden>
   <div class="neu-karte">
     <canvas id="netz4" class="netz-feld" aria-hidden="true"></canvas>
     <button class="neu-zu" id="neuZu" type="button" aria-label="Schließen">×</button>
     <span class="kicker" data-en="Update · 10 Dec 2026">Update · 10.12.2026</span>
     <h2 id="neuTitel" data-en="What's new">Was ist neu</h2>
     <ul class="neu-liste">
+      <li data-ziel="coria"><svg class="neu-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14"/><path d="M4 10h16"/></svg><em class="neu-datum">11.12.</em><b data-en="Project 03: CORIA">Projekt 03: CORIA</b><span data-en="A first look at my new practical project on AI in customer service.">Ein erster Einblick in mein neues Praxisprojekt zu KI im Kundenservice.</span><i class="neu-pfeil" aria-hidden="true">→</i></li>
       <li data-ziel=""><svg class="neu-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6v12M10 6h3v12h-3zM16 6v12"/></svg><em class="neu-datum">11.12.</em><b data-en="Machine language">Maschinensprache</b><span data-en="A third language next to DE and EN: the page as a computer reads it.">Neben DE und EN eine dritte Sprache: die Seite, wie ein Rechner sie liest.</span><i class="neu-pfeil" aria-hidden="true">→</i></li>
       <li data-ziel=""><svg class="neu-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L11 5h2l6 14M8 13h8"/></svg><em class="neu-datum">10.12.</em><b data-en="New typography">Neue Schriften</b><span data-en="Marcellus for headings, Lato for body text.">Marcellus für Überschriften, Lato für den Fließtext.</span><i class="neu-pfeil" aria-hidden="true">→</i></li>
       <li data-ziel="caelis"><svg class="neu-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/><path d="M7.2 12h2.6M14.2 12h2.6"/></svg><em class="neu-datum">10.12.</em><b data-en="New C.A.E.L.I.S. project brief">Projektsteckbrief C.A.E.L.I.S. neu</b><span data-en="Four process chains, safe use of AI and current screenshots.">Vier Prozessketten, sicherer KI-Einsatz und aktuelle Einblicke.</span><i class="neu-pfeil" aria-hidden="true">→</i></li>
