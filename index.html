@@ -630,6 +630,14 @@ footer .recht { display: flex; gap: 18px; }
 footer .recht a { color: var(--grau); text-decoration: none; border-bottom: 1px solid #3a3e45; }
 footer .recht a:hover { color: var(--gold); border-color: var(--gold); }
 .p-raster.drei { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.p-bpmn { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 26px; }
+.p-bpmn figure { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.p-bpmn a { display: block; background: #fff; border: 1px solid var(--linie); padding: 10px; transition: border-color .2s; }
+.p-bpmn a:hover, .p-bpmn a:focus-visible { border-color: var(--gold-dunkel); }
+.p-bpmn img { display: block; width: 100%; height: auto; }
+.p-bpmn figcaption { font-size: 13px; letter-spacing: .04em; color: #3b3e44; }
+.p-bpmn-text { grid-column: 1 / -1; margin: 0; font-weight: 300; font-size: 14px; color: #5a5e66; }
+@media (max-width: 700px) { .p-bpmn { grid-template-columns: 1fr; } }
 .kontakte.eins { grid-template-columns: minmax(0, 520px) !important; background: transparent; border: 0; }
 .kopier { align-self: flex-start; text-decoration: none; margin-top: 6px; font: inherit; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; background: transparent; color: var(--gold); border: 1px solid var(--gold); padding: 8px 14px; cursor: pointer; border-radius: 0; }
 .kopier:hover { background: var(--gold); color: var(--tiefschwarz); }
@@ -1040,9 +1048,14 @@ footer .spielwiese p { color: var(--grau); }
         </div>
       </div>
       <div class="p-raster drei">
-        <div><span class="kicker" data-en="Project">Vorhaben</span><p data-en="CORIA (Customer Operations Routing &amp; Intelligence Assistant) is an AI-assisted helpdesk system for the customer service of a fictional manufacturer of fully automatic coffee machines.">CORIA (Customer Operations Routing &amp; Intelligence Assistant) ist ein Helpdesk-System mit KI-Unterstützung für den Kundenservice eines fiktiven Herstellers von Kaffeevollautomaten.</p></div>
-        <div><span class="kicker" data-en="Features">Funktionen</span><p data-en="It sorts incoming requests, fills in ticket fields automatically, pre-checks warranty claims against fixed rules and drafts replies. Decisions that affect customers are always made by a human.">Es sortiert eingehende Anfragen, befüllt Ticketfelder automatisch, prüft Garantiefälle regelbasiert vor und bereitet Antworten vor. Entscheidungen mit Auswirkung auf Kundinnen und Kunden trifft immer ein Mensch.</p></div>
-        <div><span class="kicker" data-en="Background">Grundlage</span><p data-en="It builds on my experience as a supervisor in customer service.">Grundlage ist meine Erfahrung als Supervisorin im Kundenservice.</p></div>
+        <div><span class="kicker" data-en="Project">Vorhaben</span><p data-en="CORIA (Customer Operations Routing &amp; Intelligence Assistant) is an AI-assisted helpdesk system for the customer service of Ristra, a fictional manufacturer of fully automatic coffee machines. It builds on my experience as a supervisor in customer service.">CORIA (Customer Operations Routing &amp; Intelligence Assistant) ist ein Helpdesk-System mit KI-Unterstützung für den Kundenservice von Ristra, einem fiktiven Hersteller von Kaffeevollautomaten. Grundlage ist meine Erfahrung als Supervisorin im Kundenservice.</p></div>
+        <div><span class="kicker" data-en="Features">Funktionen</span><p data-en="It sorts incoming requests, fills in ticket fields automatically, pre-checks warranty claims against fixed rules and drafts replies. How much is automated depends on the risk of the case: the AI recognises, fixed rules decide, people control the rules.">Es sortiert eingehende Anfragen, befüllt Ticketfelder automatisch, prüft Garantiefälle regelbasiert vor und bereitet Antworten vor. Wie viel automatisiert wird, richtet sich nach dem Risiko des Falls: Die KI erkennt, feste Regeln entscheiden, der Mensch kontrolliert die Regeln.</p></div>
+        <div><span class="kicker" data-en="Status">Stand</span><p data-en="Concept phase completed. Current and target process in BPMN 2.0, case types with a level of automation based on risk, warranty rules and key figures are in place. Next come the rulebook and implementation with n8n.">Konzeptphase abgeschlossen. Ist- und Soll-Prozess in BPMN 2.0, Falltypen mit Automatisierungsgrad nach Risiko, Garantieregeln und Kennzahlen stehen. Als Nächstes folgen Regelwerk und Umsetzung mit n8n.</p></div>
+      </div>
+      <div class="p-bpmn">
+        <figure><a href="coria/ist-prozess.svg" target="_blank" rel="noopener"><img src="coria/ist-prozess.svg" alt="BPMN-Diagramm des Ist-Prozesses: fast alle Schritte von Hand" loading="lazy" width="2465" height="1280"></a><figcaption data-en="Current process">Ist-Prozess</figcaption></figure>
+        <figure><a href="coria/soll-prozess.svg" target="_blank" rel="noopener"><img src="coria/soll-prozess.svg" alt="BPMN-Diagramm des Soll-Prozesses mit CORIA: KI, Regeln und Mensch farblich getrennt" loading="lazy" width="3435" height="1790"></a><figcaption data-en="Target process with CORIA">Soll-Prozess mit CORIA</figcaption></figure>
+        <p class="p-bpmn-text" data-en="Current and target process compared: red shows manual work, green rules and system, blue AI. Click to enlarge. The current process is simplified and based on practical experience; company and data are fictional.">Ist- und Soll-Prozess im Vergleich: Rot zeigt Handarbeit, Grün Regeln und System, Blau KI. Zum Vergrößern anklicken. Der Ist-Prozess ist vereinfacht und an Praxiserfahrung angelehnt, Firma und Daten sind fiktiv.</p>
       </div>
       <ul class="p-tags"><li>n8n</li><li>Claude</li><li>BPMN 2.0</li><li>Human in the Loop</li></ul>
       <span class="p-link p-link-aus" role="link" aria-disabled="true"><span data-en="Project profile to follow">Steckbrief folgt</span></span>
@@ -1099,13 +1112,14 @@ footer .spielwiese p { color: var(--grau); }
   </div>
 </footer>
 
-<div class="neu-fenster v-b" id="neuFenster" data-version="2026-12-14-1" role="dialog" aria-modal="true" aria-labelledby="neuTitel" hidden>
+<div class="neu-fenster v-b" id="neuFenster" data-version="2026-12-16-1" role="dialog" aria-modal="true" aria-labelledby="neuTitel" hidden>
   <div class="neu-karte">
     <canvas id="netz4" class="netz-feld" aria-hidden="true"></canvas>
     <button class="neu-zu" id="neuZu" type="button" aria-label="Schließen">×</button>
-    <span class="kicker" data-en="Update · 14 Dec 2026">Update · 14.12.2026</span>
+    <span class="kicker" data-en="Update · 16 Dec 2026">Update · 16.12.2026</span>
     <h2 id="neuTitel" data-en="What's new">Was ist neu</h2>
     <ul class="neu-liste">
+      <li data-v="2026-12-16-1" data-ziel="coria"><svg class="neu-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14"/><path d="M4 10h16"/></svg><em class="neu-datum">16.12.</em><b data-en="Project 03: concept in place">Projekt 03: Konzept steht</b><span data-en="Current and target process of CORIA in BPMN, now with Ristra as the fictional company.">Ist- und Soll-Prozess von CORIA in BPMN, jetzt mit Ristra als fiktiver Firma.</span><i class="neu-pfeil" aria-hidden="true">→</i></li>
       <li data-v="2026-12-14-1" data-ziel="s-franklin"><svg class="neu-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-4 9 4-9 4z"/><path d="M7 11v5c3 2 7 2 10 0v-5"/></svg><em class="neu-datum">14.12.</em><b data-en="Low-code &amp; no-code completed">Low-Code &amp; No-Code abgeschlossen</b><span data-en="The fifth course of the training is complete.">Der fünfte Kurs der Weiterbildung ist abgeschlossen.</span></li>
       <li data-v="2026-12-11-2" data-ziel="coria"><svg class="neu-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14"/><path d="M4 10h16"/></svg><em class="neu-datum">11.12.</em><b data-en="Project 03: CORIA">Projekt 03: CORIA</b><span data-en="A first look at my new practical project on AI in customer service.">Ein erster Einblick in mein neues Praxisprojekt zu KI im Kundenservice.</span><i class="neu-pfeil" aria-hidden="true">→</i></li>
       <li data-v="2026-12-11-1" data-ziel=""><svg class="neu-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6v12M10 6h3v12h-3zM16 6v12"/></svg><em class="neu-datum">11.12.</em><b data-en="Machine language">Maschinensprache</b><span data-en="A third language next to DE and EN: the page as a computer reads it.">Neben DE und EN eine dritte Sprache: die Seite, wie ein Rechner sie liest.</span><i class="neu-pfeil" aria-hidden="true">→</i></li>
