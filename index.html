@@ -186,7 +186,8 @@ section.band { padding-block: 96px; }
 #kacheln2 .name { font-size: 22px; overflow-wrap: anywhere; hyphens: auto; }
 @media (max-width: 980px) { #kacheln2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { #kacheln2 { grid-template-columns: 1fr; } }
-.kacheln { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: #3a3e45; border: 1px solid #3a3e45; }
+.kacheln { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 1px solid #3a3e45; border-left: 1px solid #3a3e45; }
+.kacheln > .kachel { border-right: 1px solid #3a3e45; border-bottom: 1px solid #3a3e45; }
 .kachel { background: var(--anthrazit); border: 0; padding: 28px 24px; text-align: left; font: inherit; color: inherit; cursor: pointer; min-height: 190px; display: flex; flex-direction: column; gap: 12px; position: relative; }
 .kachel:hover { background: #2c3036; }
 .kachel .nr { font-size: 12px; letter-spacing: .2em; color: var(--gold); }
@@ -1349,7 +1350,7 @@ footer .spielwiese p { color: var(--grau); }
     ['08.10.2026', 'Prompt Engineering', { de: 'Wirksames Prompting, Research und Analyse, Aufgabenmanagement und Automatisierung von Arbeitsabläufen mit KI. Im Alltag angewendet in C.A.E.L.I.S., dem persönlichen KI-Cockpit.', en: 'Effective prompting, research and analysis, task management and automating workflows with AI. Applied daily in C.A.E.L.I.S., her personal AI cockpit.' }],
     ['22.10.2026', { de: 'DSGVO & AI Act', en: 'GDPR & AI Act' }, { de: 'Datenschutz in KI-Systemen, EU AI Act, ethische Leitlinien, Compliance-Strategien und Risikoüberwachung. Dazu der Umgang mit personenbezogenen Daten in Automatisierungs-Workflows.', en: 'Data protection in AI systems, the EU AI Act, ethical guidelines, compliance strategies and risk monitoring. Also handling personal data in automation workflows.' }],
     ['16.11.2026', { de: 'Prozessmanagement', en: 'Process management' }, { de: 'Prozesse mit BPMN 2.0 modellieren, Ist-Analysen durchführen, Schwachstellen und Verschwendung erkennen und Automatisierungspotenziale bewerten.', en: 'Modelling processes in BPMN 2.0, conducting as-is analyses, identifying weaknesses and waste, and assessing automation potential.' }],
-    ['14.12.2026', { de: 'Low-Code & No-Code', en: 'Low-code & no-code' }, { de: 'Automatisierung mit Zapier, Make und n8n: Daten formatieren und transformieren, KI-Agenten einbinden, Fehler und Bruchstellen absichern, Tools nach Kosten, Anforderungen und Compliance auswählen, hybride Architekturen per Webhook und Governance für den unternehmensweiten Einsatz.', en: 'Automation with Zapier, Make and n8n: formatting and transforming data, integrating AI agents, handling errors and break points, selecting tools by cost, requirements and compliance, hybrid architectures via webhooks and governance for company-wide use.' }]
+    ['14.12.2026', { de: 'Low\u2011Code & No\u2011Code', en: 'Low\u2011code & no\u2011code' }, { de: 'Automatisierung mit Zapier, Make und n8n: Daten formatieren und transformieren, KI-Agenten einbinden, Fehler und Bruchstellen absichern, Tools nach Kosten, Anforderungen und Compliance auswählen, hybride Architekturen per Webhook und Governance für den unternehmensweiten Einsatz.', en: 'Automation with Zapier, Make and n8n: formatting and transforming data, integrating AI agents, handling errors and break points, selecting tools by cost, requirements and compliance, hybrid architectures via webhooks and governance for company-wide use.' }]
   ];
 
 
