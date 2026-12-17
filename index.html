@@ -743,6 +743,9 @@ footer .recht a:hover { color: var(--gold); border-color: var(--gold); }
 .cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 32px; }
 .cta a { font-size: 13px; letter-spacing: .18em; text-transform: uppercase; text-decoration: none; padding: 13px 22px; background: var(--gold); color: var(--tiefschwarz); border: 1px solid var(--gold); }
 .cta a.zweit { background: transparent; color: var(--gold); }
+.cta a.cv-link { display: inline-flex; align-items: center; gap: 8px; }
+.cv-ico { width: 15px; height: 15px; flex: none; }
+.kontakt-cv { justify-content: flex-start; margin-top: 28px; }
 .ph { display: inline-block; align-self: flex-start; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--weinrot); border: 1px dashed var(--weinrot); padding: 2px 8px; font-weight: 500; }
 .dunkel .ph, .kontakt .ph { color: var(--gold); border-color: var(--gold); }
 .zahlen { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--linie); border: 1px solid var(--linie); }
@@ -915,6 +918,7 @@ footer .spielwiese p { color: var(--grau); }
       <div class="cta">
         <a href="#projekte" data-en="View projects">Projekte ansehen</a>
         <a class="zweit" href="#kontakt" data-en="Contact">Kontakt</a>
+        <a class="cv-link zweit" href="lebenslauf/Lisa-Huzejrovic-Lebenslauf.pdf" data-href-de="lebenslauf/Lisa-Huzejrovic-Lebenslauf.pdf" data-href-en="lebenslauf/Lisa-Huzejrovic-CV-EN.pdf" target="_blank" rel="noopener"><svg class="cv-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span data-en="CV (PDF)">Lebenslauf (PDF)</span></a>
       </div>
       <div class="eckdaten">
         <div><b>12+</b><small data-en="Years in customer service">Jahre Kundenservice</small></div>
@@ -1110,6 +1114,7 @@ footer .spielwiese p { color: var(--grau); }
       <p data-en="Open to roles in service management, process automation and AI adoption – I look forward to hearing from you.">Offen für Positionen in Service-Management, Prozessautomatisierung und KI-Einführung – ich freue mich auf Ihre Nachricht.</p>
     </div>
     <div class="kv-karte"><button class="vk-wende" type="button" aria-label="Visitenkarte umdrehen" data-en-aria="Turn business card"><div class="vk vk-vorder"><svg class="vk-mono" viewBox="44 24 112 152" aria-hidden="true"><g fill="none" stroke="#D4B062" stroke-width="6.5"><path d="M56 36V164H98"/><path d="M98 36V167.25"/><path d="M144 36V167.25"/><path d="M98 100H110"/><path d="M132 100H144"/></g><circle cx="121" cy="100" r="9.5" fill="none" stroke="#D4B062" stroke-width="5"/></svg><span class="vk-sub" data-en="Process automation &amp; AI">Prozessautomatisierung &amp; KI</span></div><div class="vk vk-rueck"><svg viewBox="24 34 152 132" class="vk-logo" aria-hidden="true"><g fill="none" stroke="#D4B062" stroke-width="5.5"><path d="M40 139V80A20 20 0 0 1 60 60"/><path d="M80 60A20 20 0 0 1 100 80V90.5"/><path d="M100 109.5V120A20 20 0 0 0 120 140"/><path d="M139.5 140H140A20 20 0 0 0 160 120V56"/></g><g fill="none" stroke="#D4B062" stroke-width="4"><circle cx="70" cy="60" r="8.5"/><circle cx="100" cy="100" r="8.5"/><circle cx="130" cy="140" r="8.5"/></g><circle cx="40" cy="150" r="9.5" fill="none" stroke="#D4B062" stroke-width="4.5"/><circle cx="160" cy="50" r="10.5" fill="#D4B062"/></svg><span class="vk-name">Lisa Huzejrovic</span><span class="vk-sub" data-en="Process automation &amp; AI">Prozessautomatisierung &amp; KI</span><span class="vk-trenn"></span><a class="vk-link" href="https://www.linkedin.com/in/lisa-huzejrovic-14200a391/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h3v10H5zM6.5 4.5a1.75 1.75 0 1 1 0 3.5 1.75 1.75 0 0 1 0-3.5zM10 9h2.9v1.4c.4-.8 1.5-1.6 3.1-1.6 3.2 0 3.8 2 3.8 4.7V19h-3v-4.9c0-1.2 0-2.6-1.6-2.6s-1.9 1.2-1.9 2.5v5H10z" fill="currentColor"/></svg><span data-en="Connect on LinkedIn">Auf LinkedIn vernetzen</span></a></div></button></div>
+    <div class="cta kontakt-cv"><a class="cv-link" href="lebenslauf/Lisa-Huzejrovic-Lebenslauf.pdf" data-href-de="lebenslauf/Lisa-Huzejrovic-Lebenslauf.pdf" data-href-en="lebenslauf/Lisa-Huzejrovic-CV-EN.pdf" target="_blank" rel="noopener"><svg class="cv-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span data-en="CV (PDF)">Lebenslauf (PDF)</span></a></div>
   </div>
 </section>
 
@@ -1152,13 +1157,14 @@ footer .spielwiese p { color: var(--grau); }
   <div class="bf-fuss"><div class="bf-blaettern"><button class="bf-knopf" type="button" id="bfZurueck">‹</button><span class="bf-zaehler" id="bfZaehler">1 / 2</span><button class="bf-knopf" type="button" id="bfWeiter">›</button></div><span class="bf-hilfe" data-en="Mouse wheel to zoom, drag to move, double-click to zoom in, arrow keys to switch">Mausrad zum Zoomen, Ziehen zum Verschieben, Doppelklick zum Heranzoomen, Pfeiltasten zum Wechseln</span></div>
 </div>
 
-<div class="neu-fenster v-b" id="neuFenster" data-version="2026-12-16-1" role="dialog" aria-modal="true" aria-labelledby="neuTitel" hidden>
+<div class="neu-fenster v-b" id="neuFenster" data-version="2026-12-17-1" role="dialog" aria-modal="true" aria-labelledby="neuTitel" hidden>
   <div class="neu-karte">
     <canvas id="netz4" class="netz-feld" aria-hidden="true"></canvas>
     <button class="neu-zu" id="neuZu" type="button" aria-label="Schließen">×</button>
-    <span class="kicker" data-en="Update · 16 Dec 2026">Update · 16.12.2026</span>
+    <span class="kicker" data-en="Update · 17 Dec 2026">Update · 17.12.2026</span>
     <h2 id="neuTitel" data-en="What's new">Was ist neu</h2>
     <ul class="neu-liste">
+      <li data-v="2026-12-17-1" data-ziel="kontakt"><svg class="neu-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><em class="neu-datum">17.12.</em><b data-en="CV to download">Lebenslauf zum Download</b><span data-en="My CV as a PDF, in German and English, at the top and in the contact section.">Mein Lebenslauf als PDF, auf Deutsch und Englisch, oben im Kopfbereich und im Kontakt.</span><i class="neu-pfeil" aria-hidden="true">→</i></li>
       <li data-v="2026-12-16-1" data-ziel="coria"><svg class="neu-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14"/><path d="M4 10h16"/></svg><em class="neu-datum">16.12.</em><b data-en="Project 03: concept in place">Projekt 03: Konzept steht</b><span data-en="Current and target process of CORIA in BPMN, now with Ristra as the fictional company.">Ist- und Soll-Prozess von CORIA in BPMN, jetzt mit Ristra als fiktiver Firma.</span><i class="neu-pfeil" aria-hidden="true">→</i></li>
       <li data-v="2026-12-14-1" data-ziel="s-franklin"><svg class="neu-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-4 9 4-9 4z"/><path d="M7 11v5c3 2 7 2 10 0v-5"/></svg><em class="neu-datum">14.12.</em><b data-en="Low-code &amp; no-code completed">Low-Code &amp; No-Code abgeschlossen</b><span data-en="The fifth course of the training is complete.">Der fünfte Kurs der Weiterbildung ist abgeschlossen.</span></li>
       <li data-v="2026-12-11-2" data-ziel="coria"><svg class="neu-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14"/><path d="M4 10h16"/></svg><em class="neu-datum">11.12.</em><b data-en="Project 03: CORIA">Projekt 03: CORIA</b><span data-en="A first look at my new practical project on AI in customer service.">Ein erster Einblick in mein neues Praxisprojekt zu KI im Kundenservice.</span><i class="neu-pfeil" aria-hidden="true">→</i></li>
@@ -1308,7 +1314,7 @@ footer .spielwiese p { color: var(--grau); }
       ] },
     { id: 's-assistant', gruppe: 'beruf', tags: 'service',
       von: 'Jul 2018', bis: 'Sep 2019', dauer: { de: '1 J. 3 Mon.', en: '1 yr 3 mos' },
-      titel: 'After Sales Assistant DE/AT/CH', org: WS, ort: 'Ingelheim',
+      titel: 'After Sales Assistant DACH', org: WS, ort: 'Ingelheim',
       punkte: [
         { de: 'Betreuung einer EMEA-Wissensdatenbank für den Kundenservice: Inhalte aus Ticket-Reports, Abstimmung mit anderen Ländern, Analyse externer Dienstleister', en: 'Maintained an EMEA customer service knowledge base: content from ticket reports, alignment with other countries, analysis of external service providers' },
         { de: 'Verantwortung für die Trainingsdokumentation neuer Mitarbeitender und Saisonkräfte; Schulung externer Callcenter', en: 'Responsible for training documentation for new staff and seasonal workers; trained external call centres' },
@@ -1948,6 +1954,7 @@ footer .spielwiese p { color: var(--grau); }
     document.querySelectorAll('[data-en-ph]').forEach(e => { e.placeholder = l === 'en' ? e.dataset.enPh : e.dataset.dePh; e.setAttribute('aria-label', e.placeholder); });
     h2s.forEach(h => h.dataset.t = h.textContent);
     document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
+    document.querySelectorAll('a.cv-link').forEach(x => x.href = l === 'en' ? x.dataset.hrefEn : x.dataset.hrefDe);
     renderKette(); renderKacheln(); renderMaschine(); chatStart(); btnText(); rolleStart();
     tempSetzen(+temp.value);
     if (!init) { mitte(); try { localStorage.setItem('lh-lang', l); } catch (e) {} }
